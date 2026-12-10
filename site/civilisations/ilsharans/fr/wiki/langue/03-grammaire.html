@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammaire et formation des mots · Les Ilsharans</title>
+<style>
+/* Thème « Sous le blanc, le bleu » : jaune des briques, blanc du sel, bleu de l'argile cuite. */
+:root {
+  --salt: #f6f0e2;
+  --salt-deep: #ebe0c8;
+  --honey: #d8a748;
+  --honey-dark: #a8772a;
+  --cobalt: #1f4a86;
+  --cobalt-deep: #132d55;
+  --lapis: #2c5fa8;
+  --ink: #2e2318;
+  --ochre: #9a5b2a;
+  --clay: #c99f66;
+  --wool: #3a2a22;
+  --serif: "Palatino Linotype", "Book Antiqua", Palatino, "Iowan Old Style", Georgia, serif;
+  --star-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%231f4a86' stroke='%23d8a748' stroke-width='5' stroke-linejoin='round'%3E%3Crect x='20' y='20' width='60' height='60'/%3E%3Crect x='20' y='20' width='60' height='60' transform='rotate(45 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='13' fill='none' stroke='%23d8a748' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23d8a748'/%3E%3C/svg%3E");
+  --star-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%231f4a86'%3E%3Crect x='22' y='22' width='56' height='56'/%3E%3Crect x='22' y='22' width='56' height='56' transform='rotate(45 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='10' fill='%23d8a748'/%3E%3C/svg%3E");
+  --chevrons: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Crect width='24' height='14' fill='%23d8a748'/%3E%3Cpath d='M0 10 L6 4 L12 10 L18 4 L24 10' fill='none' stroke='%231f4a86' stroke-width='2.6'/%3E%3C/svg%3E");
+  --bricks-yellow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='24'%3E%3Crect width='64' height='24' fill='%23a8772a'/%3E%3Crect x='1' y='1' width='62' height='10' fill='%23d9a94e'/%3E%3Crect x='-31' y='13' width='62' height='10' fill='%23cf9d42'/%3E%3Crect x='33' y='13' width='62' height='10' fill='%23dcae55'/%3E%3C/svg%3E");
+  --bricks-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='40'%3E%3Crect width='96' height='40' fill='%230f2546'/%3E%3Crect x='1.5' y='1.5' width='45' height='17' fill='%231f4a86'/%3E%3Crect x='49.5' y='1.5' width='45' height='17' fill='%231c4480'/%3E%3Crect x='-22.5' y='21.5' width='45' height='17' fill='%23204d8c'/%3E%3Crect x='25.5' y='21.5' width='45' height='17' fill='%231a427b'/%3E%3Crect x='73.5' y='21.5' width='45' height='17' fill='%23204d8c'/%3E%3C/svg%3E");
+  --stars-scatter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='384' height='320'%3E%3Cg fill='none' stroke='%23d8a748' stroke-width='2' opacity='.55'%3E%3Cg transform='translate(96 80)'%3E%3Crect x='-14' y='-14' width='28' height='28'/%3E%3Crect x='-14' y='-14' width='28' height='28' transform='rotate(45)'/%3E%3C/g%3E%3Cg transform='translate(288 240)'%3E%3Crect x='-14' y='-14' width='28' height='28'/%3E%3Crect x='-14' y='-14' width='28' height='28' transform='rotate(45)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --salt-crystals: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='%23e4d7bb' opacity='.6'%3E%3Crect x='10' y='12' width='4' height='4' transform='rotate(45 12 14)'/%3E%3Crect x='40' y='38' width='3' height='3' transform='rotate(45 41.5 39.5)'/%3E%3Crect x='46' y='8' width='2' height='2'/%3E%3Crect x='20' y='46' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--cobalt-deep); }
+
+body {
+  margin: 0;
+  padding: 48px 16px;
+  min-height: 100vh;
+  background-image: var(--stars-scatter), var(--bricks-blue);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.72;
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: var(--salt);
+  background-image: var(--salt-crystals);
+  box-shadow: 0 0 0 6px var(--honey-dark), 0 0 0 8px var(--cobalt-deep), 0 18px 50px rgba(0, 0, 0, .55);
+}
+
+/* Frise d'en-tête : briques jaunes, bandeau, chevrons des canaux. */
+.bricks { height: 24px; background: var(--bricks-yellow); }
+.chevrons { height: 14px; background: var(--chevrons) repeat-x; }
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 32px;
+  background: linear-gradient(180deg, #24548f, var(--cobalt) 55%, #193d70);
+  border-top: 2px solid var(--honey-dark);
+  border-bottom: 2px solid var(--honey-dark);
+}
+.banner .emblem {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  background: var(--star-gold) center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .4));
+}
+.banner-text { display: flex; flex-direction: column; line-height: 1.2; }
+.banner .people {
+  color: #f3dc9e;
+  font-size: 1.5em;
+  font-variant: small-caps;
+  letter-spacing: .18em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+}
+.banner .motto { color: #c9d7ee; font-style: italic; letter-spacing: .06em; }
+.banner .motto-trad { color: #8fa6c8; font-size: .74em; font-style: italic; letter-spacing: .04em; }
+
+.crumbs {
+  padding: 10px 48px 0;
+  font-size: .82em;
+  font-variant: small-caps;
+  letter-spacing: .08em;
+  color: var(--ochre);
+}
+.crumbs a { color: var(--cobalt); text-decoration: none; border: 0; }
+.crumbs a:hover { text-decoration: underline; background: none; }
+.crumbs .sep { margin: 0 .5em; color: var(--honey-dark); }
+
+.content { padding: 12px 64px 40px; }
+
+/* Titres */
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: normal; line-height: 1.25; }
+
+h1 {
+  margin: 28px 0 32px;
+  text-align: center;
+  color: var(--cobalt-deep);
+  font-size: 2.3em;
+  font-variant: small-caps;
+  letter-spacing: .08em;
+}
+h1::before {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 14px;
+  background: var(--star-gold) center / contain no-repeat;
+}
+h1::after {
+  content: "";
+  display: block;
+  width: 216px;
+  height: 14px;
+  margin: 16px auto 0;
+  background: var(--chevrons) repeat-x;
+  border-radius: 2px;
+}
+
+h2 {
+  margin: 2.2em 0 .8em;
+  padding-bottom: .3em;
+  color: var(--cobalt);
+  font-size: 1.6em;
+  letter-spacing: .03em;
+  border-bottom: 2px solid var(--honey);
+  box-shadow: 0 3px 0 -1px var(--salt), 0 4px 0 -1px rgba(168, 119, 42, .35);
+}
+h2::before {
+  content: "";
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  margin-right: .45em;
+  vertical-align: -.05em;
+  background: var(--star-small) center / contain no-repeat;
+}
+
+h3 {
+  margin: 1.8em 0 .5em;
+  color: var(--ochre);
+  font-size: 1.12em;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+h4 { margin: 1.5em 0 .4em; color: var(--cobalt); font-style: italic; font-size: 1.05em; }
+
+p { margin: 0 0 1em; }
+strong { color: #4a2c14; }
+
+a {
+  color: var(--cobalt);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--lapis);
+}
+a:hover { color: var(--cobalt-deep); background: rgba(216, 167, 72, .25); border-bottom-style: solid; }
+
+/* Liens du lexique : définition au survol */
+a.lex { color: inherit; border-bottom: 1px dotted var(--cobalt); }
+a.lex:hover { color: var(--cobalt-deep); background: rgba(216, 167, 72, .22); }
+.lex-tip {
+  position: fixed;
+  z-index: 1000;
+  max-width: 300px;
+  padding: .55em .8em;
+  color: #f3e7cc;
+  background: var(--cobalt-deep);
+  border: 1px solid var(--honey);
+  border-radius: 3px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .3);
+  font-family: var(--serif);
+  font-size: .8rem;
+  line-height: 1.45;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.lex-tip.show { opacity: 1; }
+
+/* Listes : cristaux de sel */
+ul { list-style: none; padding-left: 1.4em; }
+ul > li { position: relative; margin: .25em 0; }
+ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.05em;
+  top: .62em;
+  width: .42em;
+  height: .42em;
+  background: var(--cobalt);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 2px var(--salt), 0 0 0 3px var(--honey);
+}
+ol { padding-left: 1.6em; }
+ol > li { margin: .25em 0; }
+ol > li::marker { color: var(--ochre); font-weight: bold; }
+
+hr {
+  height: 14px;
+  margin: 2.5em auto;
+  width: 60%;
+  border: 0;
+  background: var(--chevrons) repeat-x;
+}
+
+/* Citations simples : dictons et paroles */
+blockquote {
+  margin: 1.4em 0;
+  padding: .9em 1.3em;
+  background: rgba(255, 255, 255, .55);
+  border-left: 5px solid var(--cobalt);
+  box-shadow: inset 0 0 0 1px var(--salt-deep);
+}
+blockquote p:last-child { margin-bottom: 0; }
+blockquote .source {
+  display: block;
+  margin-top: .45em;
+  font-size: .85em;
+  font-style: normal;
+  font-variant: small-caps;
+  letter-spacing: .06em;
+  color: var(--ochre);
+  text-align: right;
+}
+blockquote.grave .source, blockquote.chante .source { text-align: center; }
+blockquote .source::before { content: "— "; }
+
+/* Gravé : la tablette d'argile cuite des Murs */
+.tablet {
+  width: 88%;
+  margin: 2em auto;
+}
+blockquote.grave {
+  margin: 0;
+  padding: 1.8em 2.4em 1.6em;
+  text-align: center;
+  color: #2a1204;
+  font-size: 1.04em;
+  background-color: #bd7f4e;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Ccircle cx='71.2' cy='33.2' r='0.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='180.7' cy='20.7' r='1.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='200.1' cy='47.2' r='0.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='92.0' cy='52.9' r='1.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='13.0' cy='124.4' r='0.8' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='208.5' cy='127.0' r='1.2' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='214.8' cy='10.2' r='0.8' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='92.2' cy='119.0' r='1.6' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='123.3' cy='150.0' r='0.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='125.7' cy='41.3' r='0.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='156.7' cy='124.2' r='1.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='109.2' cy='117.0' r='1' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='128.8' cy='99.7' r='1' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='174.8' cy='153.8' r='0.8' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='126.4' cy='115.5' r='1' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='63.3' cy='215.6' r='0.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='92.0' cy='166.6' r='0.8' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='92.8' cy='211.6' r='0.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='126.1' cy='192.6' r='1' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='153.0' cy='130.8' r='1.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='15.1' cy='20.6' r='1' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='153.3' cy='14.3' r='1' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='218.5' cy='180.8' r='1' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='195.1' cy='76.3' r='1.2' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='37.0' cy='25.8' r='0.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='169.0' cy='28.5' r='0.8' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='86.0' cy='191.7' r='0.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='98.8' cy='120.9' r='0.8' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='190.1' cy='61.3' r='1.2' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='150.2' cy='83.7' r='0.8' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='18.3' cy='33.3' r='0.8' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='106.7' cy='129.6' r='1' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='0.9' cy='92.2' r='1' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='124.6' cy='209.7' r='1.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='144.1' cy='162.8' r='1.2' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='86.3' cy='87.8' r='0.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='139.5' cy='13.7' r='0.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='96.9' cy='24.2' r='1.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='22.5' cy='124.7' r='1.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='208.8' cy='135.0' r='0.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='135.1' cy='32.7' r='1' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='132.5' cy='104.3' r='0.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='218.5' cy='102.5' r='1.2' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='18.9' cy='22.5' r='1' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='105.3' cy='152.3' r='1.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='45.1' cy='209.4' r='1' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='151.8' cy='201.1' r='1.6' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='215.3' cy='189.9' r='1' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='80.7' cy='36.7' r='0.8' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='119.1' cy='110.6' r='0.8' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='178.5' cy='216.7' r='0.8' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='180.0' cy='162.8' r='0.8' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='113.9' cy='78.2' r='0.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='173.8' cy='103.9' r='0.8' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='210.4' cy='98.4' r='1' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='17.7' cy='22.5' r='1.2' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='74.3' cy='106.2' r='1.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='105.5' cy='143.7' r='0.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='200.2' cy='172.1' r='0.8' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='195.6' cy='95.5' r='1' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='176.2' cy='213.8' r='1.2' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='88.3' cy='208.3' r='0.8' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='218.5' cy='6.1' r='1.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='177.4' cy='32.2' r='1.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='144.6' cy='77.1' r='1.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='28.8' cy='3.1' r='0.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='164.9' cy='30.6' r='0.8' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='6.2' cy='46.8' r='1.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='168.0' cy='71.7' r='1.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='183.5' cy='13.4' r='1' fill='%233e1a08' opacity='.7'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22  0 0 0 0 .09  0 0 0 0 .02  0 0 0 1.6 -.75'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .85  0 0 0 0 .66  0 0 0 1.5 -.78'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .15  0 0 0 0 .05  0 0 0 .9 -.35'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(0 2%, 1.5% 0, 34% .6%, 67% 0, 98.6% .4%, 100% 3%, 99.5% 48%, 100% 96%, 98% 100%, 62% 99.3%, 28% 100%, 1.2% 99.4%, 0 95%, .5% 50%);
+  box-shadow: inset 0 0 0 2px rgba(90, 40, 12, .35);
+}
+blockquote.grave p { text-wrap: balance; }
+blockquote.grave em { font-style: normal; letter-spacing: .03em; }
+blockquote.grave .source { color: #3e1606; }
+
+/* Chanté : l'étoffe de laine des Routes */
+blockquote.chante {
+  position: relative;
+  text-align: center;
+  padding: 1.5em 1.6em 1.3em;
+  color: #f0e4c8;
+  background-color: var(--wool);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .035) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, .12) 0 2px, transparent 2px 5px);
+  border: 0;
+  box-shadow: 0 6px 14px rgba(20, 10, 5, .35);
+}
+blockquote.chante::before,
+blockquote.chante::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, #8b3a1e 0 12px, var(--honey) 12px 16px, var(--cobalt) 16px 28px, var(--honey) 28px 32px);
+}
+blockquote.chante::before { top: 0; }
+blockquote.chante::after { bottom: 0; }
+blockquote.chante strong { color: #f3d68f; }
+blockquote.chante .source { color: #d8b77a; }
+blockquote.chante a { color: #f3d68f; border-bottom-color: #f3d68f; }
+
+/* Tableaux : en-tête d'argile bleue cuite */
+table {
+  display: block;
+  overflow-x: auto;
+  margin: 1.5em 0;
+  border-collapse: collapse;
+  font-size: .92em;
+  line-height: 1.5;
+  border: 2px solid var(--honey-dark);
+}
+th {
+  padding: .6em .9em;
+  color: #f3dc9e;
+  background: linear-gradient(180deg, #2a5a9c, var(--cobalt));
+  font-weight: normal;
+  font-variant: small-caps;
+  letter-spacing: .08em;
+  text-align: left;
+  border: 1px solid var(--cobalt-deep);
+}
+td { padding: .5em .9em; vertical-align: top; border: 1px solid #d9c9a6; }
+tbody tr:nth-child(odd) { background: rgba(255, 255, 255, .6); }
+tbody tr:nth-child(even) { background: rgba(216, 167, 72, .12); }
+
+code { padding: .1em .35em; background: var(--salt-deep); border-radius: 3px; font-size: .88em; }
+
+/* Pages précédente et suivante : les étapes de la route */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 48px 28px;
+}
+.pager a {
+  flex: 1 1 0;
+  max-width: 48%;
+  padding: .7em 1em;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .6);
+  border: 1px solid var(--honey);
+  border-radius: 4px;
+  line-height: 1.35;
+}
+.pager a:hover { background: rgba(216, 167, 72, .25); border-color: var(--honey-dark); }
+.pager .label {
+  display: block;
+  font-size: .75em;
+  font-variant: small-caps;
+  letter-spacing: .1em;
+  color: var(--ochre);
+}
+.pager .title { color: var(--cobalt); }
+.pager .next { margin-left: auto; text-align: right; }
+
+@media (max-width: 700px) {
+  body { padding: 0; font-size: 17px; }
+  .page { box-shadow: none; }
+  .content { padding: 8px 22px 30px; }
+  .crumbs, .pager { padding-left: 22px; padding-right: 22px; }
+  .banner { padding: 12px 18px; }
+  h1 { font-size: 1.8em; }
+  .pager { flex-direction: column; }
+  .pager a { max-width: none; }
+}
+
+@media print {
+  html, body { background: #fff; padding: 0; }
+  .page { box-shadow: none; }
+  .pager, .crumbs { display: none; }
+  blockquote.chante { color: var(--ink); background: #f1e9d8; }
+  blockquote.chante strong { color: #4a2c14; }
+}
+
+/* Prières bilingues : français à gauche, ilsharan à droite */
+blockquote.bilingue table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin: 0;
+  font-size: 1em;
+  border: 0;
+  background: transparent;
+}
+blockquote.bilingue th {
+  padding: 0 .9em .5em;
+  color: var(--ochre);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  font-size: .78em;
+}
+blockquote.bilingue td {
+  padding: .12em .9em;
+  border: 0;
+  background: transparent;
+}
+blockquote.bilingue tbody tr:nth-child(n) { background: transparent; }
+blockquote.bilingue td:empty { height: .9em; padding: 0; }
+blockquote.bilingue th:first-child,
+blockquote.bilingue td:first-child { border-right: 1px solid rgba(30, 75, 140, .35); }
+blockquote.bilingue td:last-child { color: var(--cobalt-deep); }
+blockquote.bilingue td:last-child em { letter-spacing: .02em; }
+blockquote.bilingue.grave th { color: #3e1606; }
+blockquote.bilingue.grave td:first-child,
+blockquote.bilingue.grave th:first-child { border-right-color: rgba(60, 22, 6, .45); }
+blockquote.bilingue.grave td:last-child { color: #3e1606; }
+blockquote.bilingue.chante th { color: #d8b77a; }
+blockquote.bilingue.chante td:first-child,
+blockquote.bilingue.chante th:first-child { border-right-color: rgba(243, 214, 143, .4); }
+blockquote.bilingue.chante td:last-child { color: #f3d68f; }
+@media (max-width: 640px) {
+  blockquote.bilingue td { padding: .12em .45em; }
+}
+
+/* Citation en ilsharan, traduction française discrète dessous */
+.ilsharan, blockquote .ilsharan {
+  font-style: italic;
+  font-size: 1.08em;
+  letter-spacing: .02em;
+  color: var(--cobalt-deep);
+}
+.trad, blockquote .trad {
+  display: inline-block;
+  margin-top: .25em;
+  font-size: .86em;
+  font-style: italic;
+  color: #6f6a62;
+}
+blockquote.grave .ilsharan { color: #2a1204; }
+blockquote.grave .trad { color: #4e2a12; }
+blockquote.chante .ilsharan { color: #f3e6c4; }
+blockquote.chante .trad { color: #cdbb98; }
+.ilsharan { font-style: italic; color: var(--cobalt-deep); }
+.trad-bloc { display: inline; margin-left: .3em; }
+td .trad-bloc { display: block; margin: .1em 0 0; }
+td .ilsharan { font-size: 1em; }
+td .trad { font-size: .84em; }
+
+</style>
+</head><body>
+<div class="page">
+<header>
+<div class="bricks"></div>
+<div class="banner"><a class="emblem" href="../../../../../fr/ilsharans-wiki-00-accueil.html" target="_top" title="Accueil"></a><div class="banner-text"><span class="people">Les Ilsharans</span><span class="motto" title="Sous le blanc, le bleu">Shabal shar ak na, uqnu</span><span class="motto-trad">Sous le blanc, le bleu</span></div></div>
+<div class="chevrons"></div>
+</header>
+<nav class="crumbs"><a href="../../../../../fr/ilsharans-wiki-00-accueil.html" target="_top">Accueil</a><span class="sep">◆</span>Langue<span class="sep">◆</span>Grammaire et formation des mots</nav>
+<main class="content">
+<h1 id="grammaire-et-formation-des-mots">Grammaire et formation des mots</h1>
+<blockquote>
+<p><span class="ilsharan">« Mim sha mu zarab, la bataru. »</span><br />
+<span class="trad">« Ce qui est cuit ne se défait pas. »</span><br />
+<span class="source">Dicton des Ubrekai</span></p>
+</blockquote>
+<p>Le parler de l'<a href="../../../../../fr/ilsharans-wiki-histoire-03-mort-du-lac.html#lilshar" target="_top" class="lex" data-def="L'Ilshar, « la Blanche » : la plaine de sel née de l'Azhmel asséché, au cœur du pays.">Ilshar</a>, tel qu'on l'entend en jeu, est une phrase française dans laquelle viennent se placer des mots ilsharans. Cette page explique comment ces mots se comportent dans la phrase, et comment ils sont faits.</p>
+<h2 id="le-principe">Le principe</h2>
+<p>Le parler de l'Ilshar s'entend de deux façons.</p>
+<ul>
+<li><strong>Dans la conversation</strong>, c'est une phrase française dans laquelle viennent se placer des mots ilsharans : des noms de choses, de lieux, de gens et de titres. Les verbes, les articles et les liaisons restent français.</li>
+<li><strong>Dans les prières, les serments, les dictons et les chants</strong>, on emploie la langue entière, avec ses propres verbes et ses propres petits mots. C'est elle qu'on entend au pied de l'<a href="../../../../../fr/ilsharans-wiki-religion-08-ezgar.html" target="_top" class="lex" data-def="Le temple-montagne : la ziggourat de briques jaunes, coiffée de bleu.">ezgar</a>, au bord d'une tombe ou devant le sel d'un serment. Elle est décrite plus bas, dans <a href="../../../../../fr/ilsharans-wiki-langue-03-grammaire.html#la-langue-enti%C3%A8re" target="_top">La langue entière</a>.</li>
+</ul>
+<blockquote>
+<p><em>« Le velraz est parti au matin, et les Dumvar ont laissé l'eau au tavrune. »</em></p>
+</blockquote>
+<p>Les sections qui suivent, jusqu'au suffixe <em>-ai</em>, décrivent les mots ilsharans tels qu'ils vivent dans la phrase française.</p>
+<h2 id="les-mots-ne-changent-pas-de-forme">Les mots ne changent pas de forme</h2>
+<p>Un mot ilsharan ne prend <strong>jamais</strong> de marque de pluriel ni de féminin. C'est l'article qui dit le nombre et le genre :</p>
+<table>
+<thead>
+<tr>
+<th>Singulier</th>
+<th>Pluriel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>le <a href="../../../../../fr/ilsharans-wiki-societe-06-velraz.html" target="_top" class="lex" data-def="La caravane.">velraz</a></td>
+<td>les velraz</td>
+</tr>
+<tr>
+<td>la <a href="../../../../../fr/ilsharans-wiki-societe-01-les-parts.html#la-tente-et-la-tribu" target="_top" class="lex" data-def="La tente, et la famille qui y vit.">tolvar</a></td>
+<td>les tolvar</td>
+</tr>
+<tr>
+<td>un <a href="../../../../../fr/ilsharans-wiki-societe-01-les-parts.html#la-tente-et-la-tribu" target="_top" class="lex" data-def="La tribu, faite de plusieurs tentes liées par serment.">turvai</a></td>
+<td>des turvai</td>
+</tr>
+<tr>
+<td>une <a href="../../../../../fr/ilsharans-wiki-histoire-04-pacte-des-routes.html#le-pacte" target="_top" class="lex" data-def="Varesh : la Main. Les deux pouvoirs nés du Pacte, la Varesh des Ubrekai et celle des Velrai, sous le Kelnar.">Varesh</a></td>
+<td>deux Varesh</td>
+</tr>
+<tr>
+<td>un <a href="../../../../../fr/ilsharans-wiki-religion-07-clerge.html#les-tirvai" target="_top" class="lex" data-def="Tirvai : les Graveurs, « ceux des tablettes ». Les scribes des Kelvai.">Tirvai</a></td>
+<td>des Tirvai</td>
+</tr>
+</tbody>
+</table>
+<p>Les titres ne changent pas non plus pour une femme. <a href="../../../../../fr/ilsharans-wiki-histoire-05-champs-blancs.html#obrevi-et-la-loi-des-eaux" target="_top" class="lex" data-def="Le Kelnar des Champs Blancs, qui fit graver la loi des eaux.">Obrevi</a> fut <a href="../../../../../fr/ilsharans-wiki-religion-07-clerge.html#le-kelnar" target="_top" class="lex" data-def="Kelnar : l'Œil du Ciel. Le chef des Kelvai, choisi par les Azhvai, au-dessus des deux Varesh.">Kelnar</a>, comme <a href="../../../../../fr/ilsharans-wiki-histoire-02-temps-des-canaux.html#irzane-et-la-première-ezgar" target="_top" class="lex" data-def="Le premier Kelnar. Elle lut le ciel et annonça la crue.">Irzane</a> avant elle. Une femme <a href="../../../../../fr/ilsharans-wiki-religion-07-clerge.html#les-azhvai" target="_top" class="lex" data-def="Azhvai : les Lecteurs du ciel, « ceux des azhvene ». Les prêtres et prêtresses.">Azhvai</a> vaut un homme Azhvai.</p>
+<p><strong>Une seule exception :</strong> le nom du peuple. On dit un Ilsharan, une Ilsharane, des Ilsharans, et il sert d'adjectif comme un mot français : l'histoire ilsharane, le peuple ilsharan.</p>
+<h2 id="le-genre">Le genre</h2>
+<p>Dans la phrase française, chaque mot a un genre, fixé par l'usage.</p>
+<table>
+<thead>
+<tr>
+<th>Masculin</th>
+<th>Féminin</th>
+<th>Pluriel seulement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>le Kelnar</td>
+<td>l'<a href="../../../../../fr/ilsharans-wiki-religion-09-azhvene.html" target="_top" class="lex" data-def="Une figure d'étoiles, une constellation. Douze d'entre elles ouvrent les temps de l'année.">azhvene</a></td>
+<td>les <a href="../../../../../fr/ilsharans-wiki-societe-01-les-parts.html#les-kelvai" target="_top" class="lex" data-def="Kelvai : le Temple, « ceux du ciel ». Le clergé souverain, au-dessus des trois parts.">Kelvai</a></td>
+</tr>
+<tr>
+<td>le <a href="../../../../../fr/ilsharans-wiki-societe-04-nuvreth.html" target="_top" class="lex" data-def="Le droit de l'hôte.">nuvreth</a></td>
+<td>la <a href="../../../../../fr/ilsharans-wiki-religion-06-non-ecrit-et-dumrai.html#la-dumrai" target="_top" class="lex" data-def="L'ombre, celle qui protège du soleil. Elle sauva la caravane de Zarhune.">dumrai</a></td>
+<td>les <a href="../../../../../fr/ilsharans-wiki-societe-01-les-parts.html#les-qorvai" target="_top" class="lex" data-def="Qorvai : les Champs, « ceux de la terre noire ». La part des rives irriguées.">Qorvai</a></td>
+</tr>
+<tr>
+<td>le <a href="../../../../../fr/ilsharans-wiki-religion-06-non-ecrit-et-dumrai.html#la-dette" target="_top" class="lex" data-def="La dette des Velrai envers la dumrai. Elle ne se rembourse jamais.">qeshtal</a></td>
+<td>l'ezgar</td>
+<td>les <a href="../../../../../fr/ilsharans-wiki-societe-01-les-parts.html#les-ubrekai" target="_top" class="lex" data-def="Ubrekai : les Murs, « ceux de la brique ». La part de la ville et de la loi écrite.">Ubrekai</a></td>
+</tr>
+<tr>
+<td>le <a href="../../../../../fr/ilsharans-wiki-religion-06-non-ecrit-et-dumrai.html#les-tavrune" target="_top" class="lex" data-def="Le carrefour, la croisée des pistes : le seul lieu saint des Velrai.">tavrune</a></td>
+<td>la tolvar</td>
+<td>les <a href="../../../../../fr/ilsharans-wiki-societe-01-les-parts.html#les-velrai" target="_top" class="lex" data-def="Velrai : les Routes, « ceux des caravanes ». La part des steppes, des pistes et du serment.">Velrai</a></td>
+</tr>
+<tr>
+<td>le <a href="../../../../../fr/ilsharans-wiki-societe-05-metiers.html#les-sauniers" target="_top" class="lex" data-def="Le sel.">tazel</a></td>
+<td>la Varesh</td>
+<td></td>
+</tr>
+<tr>
+<td>le <a href="../../../../../fr/ilsharans-wiki-histoire-02-temps-des-canaux.html#la-naissance-de-lécriture" target="_top" class="lex" data-def="La tablette d'argile.">tirvas</a></td>
+<td>l'Ilshar</td>
+<td></td>
+</tr>
+<tr>
+<td>le turvai</td>
+<td><a href="../../../../../fr/ilsharans-wiki-00-accueil.html#le-pays" target="_top" class="lex" data-def="Tazrubek : la Ville Jaune, « sel-et-brique ». La ville de briques jaunes entre la Vireth et la Durhane.">Tazrubek</a></td>
+<td></td>
+</tr>
+<tr>
+<td>le velraz</td>
+<td>la <a href="../../../../../fr/ilsharans-wiki-00-accueil.html#le-pays" target="_top" class="lex" data-def="Vireth : la Claire, « la vive ». Le bras rapide, froid et clair du fleuve.">Vireth</a></td>
+<td></td>
+</tr>
+<tr>
+<td>le <a href="../../../../../fr/ilsharans-wiki-folklore-02-esprits-des-lieux.html#les-gardiennes-des-puits" target="_top" class="lex" data-def="Le puits.">yazhel</a></td>
+<td>la <a href="../../../../../fr/ilsharans-wiki-00-accueil.html#le-pays" target="_top" class="lex" data-def="Durhane : la Lente, « la lourde ». Le bras large et chargé de limon du fleuve.">Durhane</a></td>
+<td></td>
+</tr>
+<tr>
+<td>l'<a href="../../../../../fr/ilsharans-wiki-histoire-01-rives-claires.html#lazhmel" target="_top" class="lex" data-def="Azhmel : le Lac, « la grande eau ». Le lac salé que les Ilsharans ont asséché ; l'Ilshar a pris sa place.">Azhmel</a></td>
+<td>l'<a href="../../../../../fr/ilsharans-wiki-histoire-02-temps-des-canaux.html#la-première-brique" target="_top" class="lex" data-def="La brique.">ubrek</a></td>
+<td></td>
+</tr>
+<tr>
+<td>l'<a href="../../../../../fr/ilsharans-wiki-histoire-05-champs-blancs.html#obrevi-et-la-loi-des-eaux" target="_top" class="lex" data-def="Azhmi : le Petit Lac, « la petite eau ». Le marais né de la part de la Vireth rendue à l'Ilshar.">Azhmi</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>le <a href="../../../../../fr/ilsharans-wiki-societe-02-lois-et-justice.html#le-morzek" target="_top" class="lex" data-def="Morzek : la cour close, « le lieu fermé ». Le lieu de garde au pied de l'ezgar, pour ceux qui attendent d'être jugés.">Morzek</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>l'<a href="../../../../../fr/ilsharans-wiki-societe-03-serments.html" target="_top" class="lex" data-def="Le serment parlé, prêté sur le sel devant témoins.">ozdre</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>le <a href="../../../../../fr/ilsharans-wiki-religion-11-mort-et-au-dela.html#les-nevhrel" target="_top" class="lex" data-def="Nevhrel : les Lits Blancs, « les lits de Nevhra ». Les tombes creusées dans le sel, à la lisière de l'Ilshar.">Nevhrel</a>, surtout au pluriel</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>le shiqil</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong><a href="../../../../../fr/ilsharans-wiki-societe-04-nuvreth.html#la-règle" target="_top" class="lex" data-def="La salutation. Sans elle, pas de nuvreth.">Hezvar</a></strong> est une interjection, un mot qu'on crie ou qu'on dit seul. Quand on en parle, on dit « le salut hezvar », ou on le cite entre guillemets : « il dit hezvar ».</p>
+<p>Les azhvene, les figures du ciel, prennent le genre de leur mot ilsharan quand il est fixé : le <a href="../../../../../fr/ilsharans-wiki-religion-09-azhvene.html#le-temps-des-fours" target="_top" class="lex" data-def="Velraz : la Caravane. Azhvene des Velrai, au Temps des Fours. Les départs et les voyages.">Velraz</a>, le <a href="../../../../../fr/ilsharans-wiki-religion-09-azhvene.html#le-temps-des-fours" target="_top" class="lex" data-def="Yazhel : le Puits. Azhvene de Qorveth, au Temps des Fours. L'eau et l'hospitalité.">Yazhel</a>, la <a href="../../../../../fr/ilsharans-wiki-religion-09-azhvene.html#le-temps-des-semailles" target="_top" class="lex" data-def="Tolvar : la Tente. Azhvene du Temps des Semailles. L'abri, le nuvreth, la famille.">Tolvar</a>, l'<a href="../../../../../fr/ilsharans-wiki-religion-09-azhvene.html#le-temps-des-fours" target="_top" class="lex" data-def="Ubrek : la Brique. Azhvene du Temps des Fours, de Korvesh. La construction et les fours.">Ubrek</a>. Sinon, ils prennent le genre de leur nom français. Un nom composé prend toujours le genre du nom français : la <a href="../../../../../fr/ilsharans-wiki-religion-09-azhvene.html#le-temps-du-sel" target="_top" class="lex" data-def="Tazel-laqat : la Saunière, « la ramasse-sel ». Azhvene de Nevhra et Korvesh, au Temps du Sel. C'est Nashtel.">Tazel-laqat</a>, « la <a href="../../../../../fr/ilsharans-wiki-societe-05-metiers.html#les-sauniers" target="_top" class="lex" data-def="Ceux qui récoltent et raffinent le sel de l'Ilshar.">Saunière</a> ».</p>
+<p>Les noms de fonctions (Azhvai, <a href="../../../../../fr/ilsharans-wiki-religion-07-clerge.html#les-tazlai" target="_top" class="lex" data-def="Tazlai : les Lecteurs du sel. Ils lisent les cristaux de sel séchés dans une coupe d'argile bleue.">Tazlai</a>, Tirvai, <a href="../../../../../fr/ilsharans-wiki-religion-07-clerge.html#la-formation" target="_top" class="lex" data-def="Kuvrai : les Apprentis de la coupe. Les futurs Azhvai, en formation.">Kuvrai</a>, <a href="../../../../../fr/ilsharans-wiki-religion-06-non-ecrit-et-dumrai.html#les-dumvar" target="_top" class="lex" data-def="Dumvar : les porteurs d'ombre. Gardiens des tavrune et de la balance de la tribu, ils ne sont pas prêtres.">Dumvar</a>, <a href="../../../../../fr/ilsharans-wiki-societe-05-metiers.html#les-tavren" target="_top" class="lex" data-def="Tavren : les liseurs de piste. Ceux qui savent lire les pistes des Velrai.">Tavren</a>) désignent des personnes, hommes ou femmes. On dit « un Tirvai », « une Azhvai », selon la personne.</p>
+<h2 id="les-articles-et-lélision">Les articles et l'élision</h2>
+<p>Les règles sont celles du français :</p>
+<ul>
+<li>Devant une voyelle, l'article s'élide : **l'**ezgar, **l'**Ilshar, **l'**Azhmel, **l'**azhvene, **l'**ozdre, **l'**ubrek.</li>
+<li>Avec « de » et « à », il se contracte : la Mort **de l'**Azhmel, le Jour **de l'**Azhmel, aller <strong>au</strong> Morzek, laisser l'eau <strong>au</strong> tavrune.</li>
+<li><strong>Tazrubek</strong> se dit sans article, comme un nom de ville : « à Tazrubek », « les murs de Tazrubek ».</li>
+<li><strong>Les rivières</strong> prennent l'article : la Vireth, la Durhane.</li>
+<li><strong>Devant un <em>h</em></strong>, qui se dit toujours, on n'élide pas : le hezvar, le Chant de <a href="../../../../../fr/ilsharans-wiki-histoire-04-pacte-des-routes.html#hadrevan-au-pied-de-lezgar" target="_top" class="lex" data-def="Chef des Yazhel-shalash, venu seul au pied de l'ezgar pendant la Saison Vide.">Hadrevan</a>, telle que Hadrevan.</li>
+</ul>
+<h2 id="les-noms-composés">Les noms composés</h2>
+<p>Quand un mot ilsharan entre dans un nom plus long, on le construit à la française, avec « de » ou « des » :</p>
+<ul>
+<li>la Varesh <strong>des</strong> Ubrekai, la Varesh <strong>des</strong> Velrai ;</li>
+<li>le <a href="../../../../../fr/ilsharans-wiki-histoire-04-pacte-des-routes.html" target="_top" class="lex" data-def="L'accord qui créa les deux Varesh, sous le Kelnar.">Pacte</a> <strong>des</strong> Velrai, la Liste <strong>des</strong> Kelnar ;</li>
+<li>la Mort **de l'**Azhmel, les <a href="../../../../../fr/ilsharans-wiki-histoire-06-la-nuit.html#la-faute-de-lazhmel" target="_top" class="lex" data-def="Ceux pour qui la Nuit fut un châtiment, la punition de la mort de l'Azhmel.">Pleureurs</a> **de l'**Azhmel, la Lamentation **de l'**Azhmel ;</li>
+<li>la <a href="../../../../../fr/ilsharans-wiki-histoire-06-la-nuit.html" target="_top" class="lex" data-def="La nuit où la vague de chair submergea le pays.">Nuit</a> <strong>de</strong> <a href="../../../../../fr/ilsharans-wiki-histoire-03-mort-du-lac.html#zarhune-et-la-dette-de-lombre" target="_top" class="lex" data-def="Guide de velraz des Yazhel-shalash, sauvée avec sa caravane par l'ombre.">Zarhune</a>, le Chant <strong>de</strong> Zarhune.</li>
+</ul>
+<p>Les adjectifs restent français, et se placent comme en français : <strong>le vieux</strong> sel, <strong>la Seconde</strong> Ilshar, <strong>les deux</strong> Varesh.</p>
+<p>Un <strong>titre suivi d'un nom</strong> s'écrit comme en français : le Kelnar Obrevi, comme on dit « le roi Louis ».</p>
+<p>Un <strong>nom composé</strong> prend un trait d'union, pour qu'on ne le traduise pas mot à mot : <em>Mush-itu-itu</em>, la <a href="../../../../../fr/ilsharans-wiki-religion-10-calendrier.html#la-nuit-des-signes" target="_top" class="lex" data-def="Mush-itu-itu : la Nuit des Signes, « la nuit des signes ». La fête qui ouvre l'année, à la fin des grandes chaleurs.">Nuit des Signes</a> ; <em>vesh-mel</em>, le grand-père. Il se traite comme un seul nom : l'adjectif et le petit mot viennent après lui tout entier (<em>Mush-itu-itu arku na</em>, « à la prochaine <a href="../../../../../fr/ilsharans-wiki-religion-10-calendrier.html#la-nuit-des-signes" target="_top" class="lex" data-def="Mush-itu-itu : la Nuit des Signes, « la nuit des signes ». La fête qui ouvre l'année, à la fin des grandes chaleurs.">Nuit des Signes</a> »).</p>
+<p>Les noms anciens, fondus depuis longtemps en un seul mot, restent d'un bloc : <a href="../../../../../fr/ilsharans-wiki-religion-02-kelvashe.html" target="_top" class="lex" data-def="Kelvashe, la Mère du Ciel, souveraine des nuits et des tempêtes.">Kelvashe</a>, Tazrubek, Azhmel.</p>
+<h2 id="les-racines">Les racines</h2>
+<p>Les mots ilsharans sont faits de racines qu'on retrouve d'un mot à l'autre. Ces racines sont celles des choses qui comptent pour le peuple.</p>
+<table>
+<thead>
+<tr>
+<th>Racine</th>
+<th>Sens</th>
+<th>Mots qui en viennent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ubrek-</strong></td>
+<td>la brique</td>
+<td>ubrek (la brique), Ubrekai (ceux de la brique), Tazrubek (sel-et-brique)</td>
+</tr>
+<tr>
+<td><strong>taz-</strong></td>
+<td>le sel</td>
+<td>tazel (le sel), Tazlai (ceux du sel), Tazrubek (sel-et-brique)</td>
+</tr>
+<tr>
+<td><strong>azh-</strong></td>
+<td>l'eau</td>
+<td>yazhel (le puits), Azhmel (la grande eau), Azhmi (la petite eau)</td>
+</tr>
+<tr>
+<td><strong>kel-</strong></td>
+<td>le ciel</td>
+<td>Kelvashe (la Mère du Ciel), Kelvai (ceux du ciel), Kelnar (l'œil du ciel)</td>
+</tr>
+<tr>
+<td><strong>tir-</strong></td>
+<td>la tablette</td>
+<td>tirvas (la tablette), Tirvai (ceux des tablettes)</td>
+</tr>
+<tr>
+<td><strong>dum-</strong></td>
+<td>l'ombre</td>
+<td>dumrai (l'ombre), Dumvar (les porteurs d'ombre)</td>
+</tr>
+<tr>
+<td><strong>tav-</strong></td>
+<td>la piste, la croisée</td>
+<td>tavrune (le carrefour), Tavren (les liseurs de piste)</td>
+</tr>
+<tr>
+<td><strong>velr-</strong></td>
+<td>la caravane</td>
+<td>velraz (la caravane), Velrai (ceux des caravanes)</td>
+</tr>
+<tr>
+<td><strong>qorv-</strong></td>
+<td>la terre noire</td>
+<td><a href="../../../../../fr/ilsharans-wiki-religion-05-qorveth.html" target="_top" class="lex" data-def="La fille sombre : l'argile bleue, le limon et les eaux du dessous.">Qorveth</a> (la fille sombre), Qorvai (ceux de la terre noire)</td>
+</tr>
+<tr>
+<td><strong>nevhr-</strong></td>
+<td><a href="../../../../../fr/ilsharans-wiki-religion-04-nevhra.html" target="_top" class="lex" data-def="La fille pâle : le sel, qui conserve, purifie et garde les morts.">Nevhra</a>, le sel qui garde les morts</td>
+<td>Nevhra (la fille pâle), Nevhrel (les lits de Nevhra)</td>
+</tr>
+<tr>
+<td><strong>azhv-</strong></td>
+<td>les étoiles qu'on lit</td>
+<td>azhvene (la constellation), Azhvai (ceux des azhvene)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="le-suffixe--ai-ceux-de">Le suffixe -ai : « ceux de »</h2>
+<p>Le suffixe <strong>-ai</strong> désigne un groupe de personnes : « ceux de ». C'est sur ce modèle que sont faits le nom de la tribu, <strong>turvai</strong>, et ceux des parts et des fonctions :</p>
+<table>
+<thead>
+<tr>
+<th>Mot</th>
+<th>Formé sur</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ubrekai</td>
+<td>ubrek, la brique</td>
+<td>ceux de la brique</td>
+</tr>
+<tr>
+<td>Qorvai</td>
+<td>Qorveth, la terre noire</td>
+<td>ceux de la terre noire</td>
+</tr>
+<tr>
+<td>Velrai</td>
+<td>velraz, la caravane</td>
+<td>ceux des caravanes</td>
+</tr>
+<tr>
+<td>Kelvai</td>
+<td>kel-, le ciel</td>
+<td>ceux du ciel</td>
+</tr>
+<tr>
+<td>Azhvai</td>
+<td>azhvene, les étoiles</td>
+<td>ceux des azhvene</td>
+</tr>
+<tr>
+<td>Tazlai</td>
+<td>tazel, le sel</td>
+<td>ceux du sel</td>
+</tr>
+<tr>
+<td>Tirvai</td>
+<td>tirvas, la tablette</td>
+<td>ceux des tablettes</td>
+</tr>
+<tr>
+<td>Kuvrai</td>
+<td>la coupe de lecture</td>
+<td>ceux de la coupe</td>
+</tr>
+</tbody>
+</table>
+<h2 id="les-finales--el-et--var">Les finales -el et -var</h2>
+<p>Deux finales reviennent dans les mots anciens et gardent un sens :</p>
+<table>
+<thead>
+<tr>
+<th>Finale</th>
+<th>Sens</th>
+<th>Mots</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>-el</strong></td>
+<td>ce qui garde au fond</td>
+<td><strong>tazel</strong>, le sel, ce qui reste au fond de l'eau bue ; <strong>yazhel</strong>, le puits, qui garde l'eau ; les <strong>Nevhrel</strong>, les lits où Nevhra garde les morts</td>
+</tr>
+<tr>
+<td><strong>-var</strong></td>
+<td>l'abri</td>
+<td><strong>tolvar</strong>, la tente ; les <strong>Dumvar</strong>, ceux qui portent l'abri d'ombre ; <strong>hezvar</strong>, le salut : les Velrai y entendent une offre d'abri, « viens sous la tente », mais le mot est plus vieux que les tentes et voulait sans doute dire « je te vois »</td>
+</tr>
+</tbody>
+</table>
+<p>Les <a href="../../../../../fr/ilsharans-wiki-societe-05-metiers.html#les-chanteurs" target="_top" class="lex" data-def="Chez les Velrai, ceux qui gardent les chants des morts, les histoires et les serments.">chanteurs</a> entendent aussi dans <strong>Azhmel</strong> « le grand fond de l'eau », en plus de « la grande eau ».</p>
+<p>D'autres fins de mots ne sont pas des finales : dans <strong>Kelnar</strong> et <strong>Ilshar</strong>, <em>-ar</em> est la fin d'un mot entier, <em>nar</em> (œil) et <em>shar</em> (blanc).</p>
+<h2 id="la-langue-entière">La langue entière</h2>
+<p>C'est la langue des prières, des serments, des dictons et des chants. Elle obéit à quelques règles simples, que tout Ilsharan connaît pour les avoir entendues depuis l'enfance.</p>
+<h3 id="les-sons">Les sons</h3>
+<p>On n'écrit le parler qu'avec ces lettres : <strong>a, e, i, o, u, k, q, g, t, d, b, m, n, l, v, r, z, zh, s, sh, th, h, y</strong>. Il n'y a ni « p », ni « f », ni son « eu », ni son nasal.</p>
+<table>
+<thead>
+<tr>
+<th>Lettre</th>
+<th>Se dit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>e</td>
+<td>toujours prononcé, comme « é », même en fin de mot : <em>Kelvashe</em>, <em>tavrune</em></td>
+</tr>
+<tr>
+<td>u</td>
+<td>comme « ou » : <em>ubrek</em>, <em>turvai</em></td>
+</tr>
+<tr>
+<td>g</td>
+<td>toujours dur, comme dans « gare » : <em>ezgar</em></td>
+</tr>
+<tr>
+<td>q</td>
+<td>un « k » pris au fond de la gorge : <em>qeshtal</em></td>
+</tr>
+<tr>
+<td>r</td>
+<td>roulé : <em>Varesh</em></td>
+</tr>
+<tr>
+<td>s</td>
+<td>toujours « ss »</td>
+</tr>
+<tr>
+<td>zh</td>
+<td>comme le « j » de « jour » : <em>yazhel</em></td>
+</tr>
+<tr>
+<td>sh</td>
+<td>comme le « ch » de « chant » : <em>Kelvashe</em></td>
+</tr>
+<tr>
+<td>th</td>
+<td>un souffle entre les dents : <em>nuvreth</em>, <em>Qorveth</em></td>
+</tr>
+<tr>
+<td>h</td>
+<td>soufflé, toujours entendu : <em>hezvar</em>, <em>Nevhra</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Toutes les lettres se disent</strong>, en fin de mot aussi : <em>shas</em> se dit « chass », <em>velraz</em> « velraz », <em>nah</em> « na » suivi d'un souffle. Une voyelle devant <em>n</em> ou <em>m</em> ne devient jamais nasale : <em>nin</em> se dit comme « Nine », <em>dumrai</em> « doum-raï ». Le groupe <em>ai</em> se dit « aï », comme dans « aïe ».</p>
+<p><strong>L'accent</strong> tombe sur la dernière syllabe : ub-<strong>REK</strong>, tav-<strong>REN</strong>, ub-re-<strong>KAÏ</strong>. Quand le mot finit par <em>-e</em>, il tombe sur l'avant-dernière : kel-<strong>VA</strong>-she, tav-<strong>RU</strong>-ne. Les petits mots (<em>ak</em>, <em>ra</em>, <em>na</em>, <em>mu</em>, <em>lu</em>, <em>la</em>, <em>u</em>, les pronoms courts) ne portent pas d'accent : ils se collent au mot voisin.</p>
+<p>Pour bien dire chaque son, voir <a href="../../../../../fr/ilsharans-wiki-langue-07-prononciation.html" target="_top">La prononciation</a>.</p>
+<h3 id="rien-ne-change-de-forme">Rien ne change de forme</h3>
+<p>Aucun mot ne change jamais : ni nom, ni verbe, ni pronom. Il n'y a <strong>pas d'article</strong> : <em>tazel</em> veut dire « le sel », « du sel » ou « un sel », selon la phrase. La langue n'a <strong>pas de genre</strong> : le genre donné au dictionnaire est celui de la phrase française.</p>
+<p>Il n'y a <strong>pas de verbe « être »</strong>. On pose les deux mots côte à côte, avec une pause, que l'écrit marque d'une virgule ou de deux-points : <em>nuvreth, nuvreth</em>, « le nuvreth est le nuvreth ». Avec un adjectif, sa place en fin de phrase suffit : <em>tazel shar</em>, « le sel est blanc ». Sans pause, le mot doublé veut dire « tous » (voir <a href="../../../../../fr/ilsharans-wiki-langue-03-grammaire.html#le-pluriel-solennel" target="_top">Le pluriel solennel</a>).</p>
+<p><strong>Un même mot sert de nom et de verbe.</strong> C'est sa place qui le dit : en fin de phrase, c'est un verbe. <em>Mashu</em> veut dire « l'oubli » ou « oublier ».</p>
+<p>Il n'y a <strong>pas non plus de verbe « avoir »</strong>. On dit à qui est la chose, avec <em>ak</em> : <em>igar igar attun ak</em>, « les murs sont à vous », c'est-à-dire « vous avez les murs ». Ce qu'on avait et qu'on n'a plus prend <em>mu</em> à la fin : <em>Azhmel nin ak mu</em>, « nous avions l'Azhmel ».</p>
+<h3 id="lordre-des-mots">L'ordre des mots</h3>
+<p>Le verbe vient toujours <strong>en dernier</strong>. La phrase suit cet ordre :</p>
+<blockquote>
+<p>celui qui agit · ce qui est touché · le verbe</p>
+</blockquote>
+<p>Le lieu, le moment et la manière se placent avant le verbe, avant ou après ce qui est touché. L'usage le plus ancien les met d'abord : <em>dum muzlal na at lu katam</em>, « que l'ombre te couvre à midi » ; les chants les mettent souvent après : <em>Vesh at muzlal na lu kashad</em>.</p>
+<p>Dans un groupe de mots autour d'un nom, l'ordre est fixe : le nom, puis l'adjectif, puis le nombre, puis le possessif, puis le petit mot qui dit sa place dans la phrase. Quand un nom a à la fois un possessif et un complément en <em>ak</em>, le possessif vient d'abord : <em>zit ya azh ak</em>, « ma part d'eau ».</p>
+<p><strong>Les noms anciens</strong> font l'inverse et placent le complément devant : <em>Kelnar</em>, le ciel-œil, « l'œil du ciel » ; <em>Kelvashe</em>, « la Mère du Ciel » ; <em>Tazrubek</em>, sel-et-brique. Dans une phrase, le complément vient toujours après, avec <em>ak</em>. Certains mots se forment aussi d'un nom et d'un adjectif, comme <em>Azhmel</em>, la grande eau : <em>vesh-mel</em>, le père grand, « le grand-père » ; <em>vashe-mel</em>, « la grand-mère ».</p>
+<p><strong>Les mots composés</strong> de la langue entière s'écrivent avec un trait d'union : <em>vesh-mel</em>, <em>amat-shib</em> (« parole ancienne », le proverbe), <em>sahar-azh-ak</em> (« le tour de l'eau », le tour d'eau).</p>
+<h3 id="les-petits-mots-après-le-nom">Les petits mots après le nom</h3>
+<table>
+<thead>
+<tr>
+<th>Mot</th>
+<th>Sens</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ak</strong></td>
+<td>de (ce qui appartient)</td>
+<td><em>tolvar Zarhune ak</em> : la tente de Zarhune</td>
+</tr>
+<tr>
+<td><strong>ra</strong></td>
+<td>à, vers, pour quelqu'un</td>
+<td><em>Kelvashe ra</em> : à la Mère du Ciel</td>
+</tr>
+<tr>
+<td><strong>ta</strong></td>
+<td>de, depuis, hors de</td>
+<td><em>Ilshar ta</em> : depuis l'Ilshar</td>
+</tr>
+<tr>
+<td><strong>da</strong></td>
+<td>avec</td>
+<td><em>tazel da</em> : avec le sel</td>
+</tr>
+<tr>
+<td><strong>na</strong></td>
+<td>dans, sur, chez</td>
+<td><em>tolvar na</em> : dans la tente</td>
+</tr>
+<tr>
+<td><strong>eli</strong></td>
+<td>au-delà de, au-dessus de, plus que</td>
+<td><em>kush ze eli</em> : au-delà de ta peau ; <em>tolvar shu nin eli</em> : sa tente au-dessus de nous</td>
+</tr>
+<tr>
+<td><strong>arki</strong></td>
+<td>derrière, à la suite de</td>
+<td><em>azh shu arki mu alak</em> : l'eau le suivit</td>
+</tr>
+<tr>
+<td><strong>bal</strong></td>
+<td>sans</td>
+<td><em>tav bal</em> : sans chemins</td>
+</tr>
+<tr>
+<td><strong>lam</strong></td>
+<td>avant</td>
+<td><em>um mahru lam</em> : avant le premier jour</td>
+</tr>
+<tr>
+<td><strong>birit</strong></td>
+<td>entre</td>
+<td><em>shina birit</em> : entre les deux</td>
+</tr>
+<tr>
+<td><strong>adi</strong></td>
+<td>jusqu'à, tant que</td>
+<td><em>tur shu adi</em> : jusqu'à son retour</td>
+</tr>
+<tr>
+<td><strong>qerub</strong></td>
+<td>près de</td>
+<td><em>anak qerub</em> : tout près de moi</td>
+</tr>
+<tr>
+<td><strong>mahar</strong></td>
+<td>devant</td>
+<td><em>avil iku ak mahar</em> : devant les gens du canal</td>
+</tr>
+<tr>
+<td><strong>lami</strong></td>
+<td>autour de</td>
+<td><em>yazhel lami</em> : autour du puits</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sous</strong> se dit <em>shabal … ak na</em>, « dans le dessous de » : <em>shabal shar ak na</em>, « sous le blanc » ; <em>shabal tolvar ya ak na</em>, « sous ma tente ».</p>
+<h3 id="les-pronoms">Les pronoms</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Pronom</th>
+<th>Possessif, après le nom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>je, moi</td>
+<td><strong>anak</strong></td>
+<td><strong>ya</strong> : mon, ma</td>
+</tr>
+<tr>
+<td>tu, toi, à qui l'on a partagé le sel</td>
+<td><strong>at</strong></td>
+<td><strong>ka</strong> : ton, ta</td>
+</tr>
+<tr>
+<td>vous, à qui l'on n'a pas partagé le sel, ou à plusieurs</td>
+<td><strong>attun</strong></td>
+<td><strong>kun</strong> : votre</td>
+</tr>
+<tr>
+<td>tu, toi, aux dieux et aux morts</td>
+<td><strong>ze</strong></td>
+<td><strong>ze</strong> : ton, ta</td>
+</tr>
+<tr>
+<td>il, elle</td>
+<td><strong>shu</strong></td>
+<td><strong>shu</strong> : son, sa</td>
+</tr>
+<tr>
+<td>nous</td>
+<td><strong>nin</strong></td>
+<td><strong>ni</strong> : notre</td>
+</tr>
+<tr>
+<td>ils, elles, eux</td>
+<td><strong>shun</strong></td>
+<td><strong>shun</strong> : leur</td>
+</tr>
+</tbody>
+</table>
+<p>Le pronom de celui qui agit peut s'omettre quand on sait de qui l'on parle. <em>Tolvar ya na</em> : « dans ma tente ».</p>
+<p>Dans les serments entre deux personnes, on dit <strong>at</strong>, puisque le serment se conclut en partageant le sel. Le serment d'entrée, qui s'adresse à toute une tribu, dit <strong>attun</strong>.</p>
+<p>Le <strong>at</strong> suit la règle du sel (voir <a href="../../../../../fr/ilsharans-wiki-langue-01-parler-de-l-ilshar.html#vous-et-tu" target="_top">Vous et tu</a>). Le dire à quelqu'un dont on n'a pas partagé le sel est une insulte grave. Le parjure perd le <strong>at</strong> : on ne lui dit plus que <strong>attun</strong>. Les dieux et les morts ont leur propre <strong>ze</strong>, qu'on rend en français par « tu ». Le « tu » des proverbes et des maximes est <strong>at</strong> : on les dit entre gens du même sel.</p>
+<p>Pour parler à <strong>plusieurs morts ou plusieurs dieux</strong>, on double le mot : <strong>ze ze</strong>, qui sert aussi de possessif : <em>Nin shum shum ze ze la idu</em>, « nous ne savons pas vos noms ».</p>
+<h3 id="les-verbes">Les verbes</h3>
+<p>Le verbe n'a qu'une forme. Ce sont de petits mots placés <strong>devant</strong> lui qui en donnent le sens :</p>
+<table>
+<thead>
+<tr>
+<th>Devant le verbe</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rien</td>
+<td>ce qui se fait, se fait toujours, ou va se faire</td>
+</tr>
+<tr>
+<td><strong>mu</strong></td>
+<td>c'est fait, c'est arrivé</td>
+</tr>
+<tr>
+<td><strong>lu</strong></td>
+<td>que… ! : le souhait, la bénédiction, la malédiction</td>
+</tr>
+<tr>
+<td><strong>la</strong></td>
+<td>ne… pas ; et, pour un ordre, « ne fais pas »</td>
+</tr>
+<tr>
+<td>le verbe seul, en fin de phrase</td>
+<td>l'ordre : fais !</td>
+</tr>
+</tbody>
+</table>
+<p>Ils se suivent toujours dans cet ordre : <strong>lu</strong>, <strong>la</strong>, <strong>mu</strong>, puis le verbe. <em>Lu la</em> devant un verbe veut dire « que… ne… pas » : c'est la forme des protections et des malédictions. <em>La mu</em> veut dire « n'a pas fait ».</p>
+<p><strong>Lu</strong> et <strong>mu</strong> se placent aussi devant un nom ou un adjectif : <em>ze lu tab</em>, « sois doux » ; <em>at mu ubar ya</em>, « tu as été mon hôte ».</p>
+<p><strong>La</strong> a deux places. Devant le verbe, il nie toute la phrase : <em>kal la shatu</em>, « ne pas tout boire ». Juste après un mot, il nie ce mot seul : <em>shu tab la</em>, « il n'est pas bon » ; <em>nur la</em>, « pas de lumière » ; <em>ahu la</em>, « pas un frère ».</p>
+<p>Un mot qui dit quand ou comment se place devant toute la chaîne : <em>Shu dar lu zamar</em>, « qu'on le chante longtemps » ; <em>arhish eli lu la tir</em>, « qu'on ne le grave pas trop vite ».</p>
+<p><strong>Un verbe placé juste après un nom</strong> lui sert d'adjectif : <em>hit katam</em>, « un défaut caché » ; <em>shu tah nazar</em>, « je le garde ouvert ».</p>
+<p><strong>Tur</strong>, devant un verbe, veut dire « de nouveau » : <em>tur eresh</em>, « redemander ». <strong>La tur</strong> veut dire « ne… plus » : <em>la tur qab</em>, « ne dit plus ».</p>
+<p>Un verbe suivi de <strong>ra</strong> se rend par « pour » : <em>alak ra</em>, « pour marcher ». <em>Alak ra la alak. Zabal ra alak.</em> : « On ne marche pas pour marcher. On marche pour porter. » Une phrase entière suivie de <strong>ra</strong> veut dire « pour que » : <em>shu la mashu ra</em>, « pour qu'elle n'oublie pas ».</p>
+<p>Le parler ne connaît pas de passé ni de futur comme le français. Il distingue seulement ce qui est fait (<strong>mu</strong>) et ce qui ne l'est pas encore, ou qui se fait toujours. Dans un récit, ce qui durait ou se répétait se dit sans <em>mu</em> ; ce qui est arrivé une fois prend <em>mu</em> : <em>vesh ni namar na shet taraz</em>, « nos pères tendaient les filets à l'aube » ; <em>Tahvesh naqlab u hatu mu leq</em>, « <a href="../../../../../fr/ilsharans-wiki-histoire-02-temps-des-canaux.html#tahvesh-qui-ouvrit-la-terre" target="_top" class="lex" data-def="« Celui qui ouvrit la terre » : il creusa le premier canal.">Tahvesh</a> prit une omoplate et un bâton ». Mais ce qui durait et qui n'existe plus aujourd'hui prend <em>mu</em>, parce que c'est fini : <em>Vesh-mel ya annu na mu baru</em>, « mon grand-père pêchait ici » ; <em>Azhmel mu mel</em>, « l'Azhmel était grand ».</p>
+<p>Pour <strong>vouloir, pouvoir, savoir, apprendre</strong>, le verbe se place tel quel devant <em>hashah</em>, <em>leyu</em>, <em>idu</em>, <em>lamad</em> : <em>alak la hashah</em>, « ne pas vouloir aller » ; <em>shu na ereb la leyu</em>, « sans pouvoir y entrer ». Pour <strong>laisser faire</strong>, le verbe prend <em>ra</em> devant <em>ezeb</em> : <em>Anak shum ya tir ra la ezeb</em>, « je ne laisserai pas graver mon nom ».</p>
+<p><strong>« Sans »</strong> devant un verbe se dit par une phrase niée : <em>Vesh at lu kor, at la qamu</em>, « que le <a href="../../../../../fr/ilsharans-wiki-religion-03-korvesh.html" target="_top" class="lex" data-def="Korvesh, le Père Brûlant : le soleil.">Père</a> te chauffe sans te brûler ».</p>
+<p>Les mots du temps : <strong>adini</strong>, encore, à présent ; <strong>dar</strong>, toujours, longtemps ; <strong>tur</strong> devant le verbe, de nouveau.</p>
+<p><strong>Ce qui va se faire</strong> se dit sans petit mot. Pour dire quand, on ajoute un mot du temps : <em>Nin uram alak</em>, « nous partirons demain » ; <em>arku</em>, prochain ; <em>adan annu na</em>, au terme fixé.</p>
+<p><strong>Lu mu</strong> devant le verbe dit ce qui aurait pu être : <em>kima ke lu mu tir ?</em>, « comment aurait-elle gravé ? ». Avec <em>shumma</em> : <em>shumma …, lu mu …</em>, « si…, il aurait… ».</p>
+<p><strong>Devoir, falloir</strong> : ce qu'on doit faire par devoir prend <em>lu</em>, comme un souhait. Ce qui est nécessaire se dit par la phrase, suivie de <em>hishih</em>, « besoin » : <em>um mishil alak, hishih</em>, « il faut partir à midi ».</p>
+<p><strong>Se</strong> : on reprend le sujet comme objet : <em>shu shu amar</em>, « il se voit ». <strong>L'un l'autre</strong> se dit <em>ishten shanu</em> : <em>ishten shanu ra qab</em>, « ils se parlent ».</p>
+<p><strong>Rapporter des paroles</strong> se fait sans « que » : <em>qab</em>, deux-points, puis les paroles telles quelles : <em>Shu qab : « Azh annu. »</em>, « il dit qu'il y a de l'eau ».</p>
+<p><strong>Avil suivi d'un verbe</strong> nomme celui qui fait : <em>avil baru</em>, « l'homme qui pêche », le pêcheur. <strong>Sinnish suivi d'un verbe</strong> nomme celle qui fait : <em>sinnish nazar</em>, « la gardienne ».</p>
+<p>Dans les chants du peuple, <strong>« on »</strong> se dit <em>nin</em>, « nous ».</p>
+<h3 id="appeler-lier-demander">Appeler, lier, demander</h3>
+<ul>
+<li><strong>e</strong> devant un nom appelle celui à qui l'on parle : <em>e Kelvashe</em>, « ô Mère du Ciel ». On appelle ainsi les dieux et les morts, et dans les chants l'Azhmel ou l'Ilshar. Pour appeler quelqu'un d'autre, on dit son nom seul, suivi d'une virgule : <em>Zalal, mi</em>, « Dors, petit ». Pour donner un ordre à plusieurs, on met l'appel en tête : <em>Attun, la baku</em>, « ne pleurez pas ».</li>
+<li><strong>u</strong> : et · <strong>bari</strong> : mais · <strong>ulu</strong> : ou.</li>
+<li><strong>ashum</strong> : car, à cause de · <strong>shumma</strong> : si · <strong>kima</strong> : comme. <em>Nin la baku, ashum Azhmel nin ak mu</em>, « nous ne pleurons pas, car nous avions l'Azhmel ».</li>
+<li><strong>sha</strong> : qui, que. <em>Kelvashe sha…</em> : « la Mère qui… ». Quand il faut un petit mot dans la relative, on reprend le nom par un pronom : <em>shun ra, sha shu ta shatu</em>, « à ceux qui en boivent ».</li>
+<li><strong>inum</strong> : quand. <em>Inum annu</em>, alors ; <em>inum annu na</em>, en ce temps-là ; <em>inum annu edu</em>, alors seulement.</li>
+<li><strong>annu</strong>, après le nom : ce, cette, voici. En fin de phrase, il veut dire « il y a, il y aura » : <em>Varesh shina shabal Kelnar ak na annu</em>, « il y aura deux Varesh sous le Kelnar ».</li>
+<li><strong>shuat</strong>, après le nom : cela, celui-là. <em>At shuat anak ra nadan</em>, « tu me donnes cela ».</li>
+<li><strong>ke</strong>, en fin de phrase, en fait une question. <em>Man … ke</em> demande « qui ? », <em>mim … ke</em> demande « quoi ? » : <em>vath ya, mim kin ke ?</em>, « mon fils, que fera-t-il ? ». <em>Ali … ke</em> demande « où ? » : <em>tav ali alak ke ?</em>, « où va la piste ? ». <em>Kima ke</em> demande « comment ? » (« comme quoi ? »). <em>Inum … ke</em> demande « quand ? », <em>masi … ke</em> demande « combien ? » : <em>bul shun masi ke ?</em>, « leurs bêtes, combien ? ». <em>Ayu … ke</em>, après le nom, demande « quel ? » : <em>velraz ayu ke ?</em>, « quelle caravane ? ». <strong>Ammin</strong> veut dire « pourquoi ».</li>
+<li><strong>Une question rapportée</strong> se dit sans <em>ke</em> : <em>shun man idu</em>, « tu sauras qui ils sont ».</li>
+<li><strong>Demander</strong> : on pose une question à quelqu'un avec <em>ra</em> (<em>Ilsharan ra shu man eresh</em>, « demande à un Ilsharan qui il est ») ; on demande une chose à quelqu'un avec <em>ta</em> (<em>sher na shu ze ta tur eresh</em>, « je te le redemanderai au matin »).</li>
+<li><strong>Ul</strong>, seul, répond « non » : <em>Ul, veth ya</em>, « Non, ma fille ». <strong>Kiyam</strong>, seul, répond « oui » (« ainsi »). <strong>Shi, shi</strong> veut dire « chut ».</li>
+<li><strong>Sha</strong> sans nom devant lui : suivi d'un verbe seul, il veut dire « ce qui est fait » : <em>mim sha mu tir</em>, « ce qui a été gravé ». Avec un objet, il veut dire « celui qui » : <em>sha kal shatu, Azhmel shatu</em>, « qui boit tout boit l'Azhmel ». Sinon, « celui qui fait » se dit <em>avil</em> suivi du verbe : <em>avil redu</em>, « le guide ».</li>
+<li><strong>Eli</strong> a deux emplois, que sa place distingue. Placé après un mot, juste avant une virgule ou le verbe, il veut dire « trop » : <em>tazel eli</em>, « trop de sel » ; <em>madu eli mu</em>, « nous étions trop nombreux » ; <em>arhish eli</em>, « trop vite ». Suivi d'un adjectif, il compare : on dit le nom comparé, <em>eli</em>, puis l'adjectif : <em>Azhmel eli maru</em>, « plus amer que l'Azhmel ». Après un nom de lieu ou de personne, c'est le petit mot de lieu « au-delà de, au-dessus de » (voir le tableau des petits mots) : <em>kush ze eli</em>, « au-delà de ta peau ».</li>
+<li><strong>Arki</strong>, en tête de phrase, veut dire « puis ». <strong>Abun</strong>, après un mot, veut dire « même, aussi » : <em>Ilshar abun</em>, « l'Ilshar aussi ».</li>
+<li><strong>« Ni… ni »</strong> : chaque terme est suivi de <em>la</em> : <em>avil la, sinnish la</em>, « ni homme ni femme ».</li>
+<li><strong>« Assez … pour »</strong> : l'adjectif, puis la phrase suivie de <em>ra</em> : <em>shabal, nin shu na nah ra</em>, « assez profonde pour qu'on y tienne couché ».</li>
+<li><strong>Sortir de</strong> se dit <em>… ta alak</em>, « marcher depuis » : <em>bilish ta mu alak</em>, « ils sortirent de la faille ».</li>
+<li><strong>Avoir</strong> se dit avec <em>ak</em> : la chose, puis le possesseur suivi de <em>ak</em> : <em>Azhmel nin ak mu</em>, « nous avions l'Azhmel ». <strong>Ne pas avoir</strong> finit par <em>la</em> : <em>shum tav ak la</em>, « les pistes n'ont pas de nom ». Les dictons disent aussi « X, Y <em>bal</em> », « X est sans Y » : <em>Tumu, tirvas bal</em>, « le vent n'a pas de tablette ».</li>
+<li><strong>Plusieurs « de »</strong> s'empilent : les <em>ak</em> se suivent à la fin : <em>vath ahu vashe ya ak ak</em>, « le fils du frère de ma mère ». À l'oral, on peut couper : <em>vashe ya, ahu shu, vath shu</em>.</li>
+<li><strong>Rien</strong> et <strong>personne</strong> se disent avec <em>la</em> devant le verbe : <em>mim … la</em>, rien ; <em>avil … la</em>, personne. <em>Inum avil shum kun la tur qab, mat</em> : « on meurt quand plus personne ne dit votre nom ».</li>
+</ul>
+<h3 id="compter">Compter</h3>
+<p>Les nombres se placent après le nom : <em>ahat shina</em>, « deux sœurs ». Les nombres sont <em>ishten</em> (un), <em>shina</em> (deux), <em>shalash</em> (trois), <em>erbe</em> (quatre), <em>hamish</em> (cinq), <em>sheshet</em> (six), <em>sebe</em> (sept), <em>samane</em> (huit), <em>tishe</em> (neuf), <em>esher</em> (dix), <em>eshra</em> (vingt), <em>shushi</em> (soixante), <em>meyat</em> (cent) et <em>lim</em> (mille).</p>
+<p>On les assemble du plus grand au plus petit :</p>
+<ul>
+<li><strong>un grand nombre puis un petit</strong>, on les additionne : <em>esher ishten</em>, dix-un, « onze » ; <em>meyat shalash</em>, « cent trois » ;</li>
+<li><strong>un petit nombre puis un grand</strong>, on les multiplie : <em>shalash esher</em>, « trente » ; <em>shalash meyat</em>, « trois cents » ; <em>esher lim</em>, « dix mille » ;</li>
+<li>les deux ensemble : <em>shalash meyat esher shina</em>, « trois cent douze ».</li>
+</ul>
+<p><strong>La durée</strong> se dit avec le nom et le nombre, sans petit mot : <em>um shina, mush shina</em>, « deux jours, deux nuits ».</p>
+<p>Un nombre suivi de <strong>na</strong> dit « la énième fois » : <em>shalash na</em>, « la troisième fois » ; <em>esher na</em>, « la dixième ». Après un nom, il en donne le rang : <em>Kelnar erbe na</em>, « le quatrième Kelnar » ; <em>Kelnar esher hamish na</em>, « le quinzième Kelnar ».</p>
+<p><strong>Les dates</strong> se disent avec l'année ou le jour, et un rang : <em>shanat Kelnar Obrevi ak</em>, « l'année du Kelnar Obrevi » ; <em>um shalash na, Tazel-laqat na</em>, « le troisième jour, au temps de la Saunière ».</p>
+<p><strong>« L'un… l'autre »</strong> se dit <em>ishten … shanu</em> : <em>ishten Ubrekai ra, shanu Velrai ra</em>, « l'une pour les Ubrekai, l'autre pour les Velrai ». <strong>« Chacun »</strong> se dit <em>ishten ishten</em>.</p>
+<h3 id="le-pluriel-solennel">Le pluriel solennel</h3>
+<p>Le pluriel ne se marque pas : <em>velraz</em> veut dire une caravane ou plusieurs. Mais dans les prières, les serments et les chants, on <strong>double le mot</strong> pour dire « tous » ou « chaque » avec gravité : <em>ubrek ubrek</em>, « les briques, toutes les briques » ; <em>yazhel yazhel</em>, « chaque puits ». <em>Isu isu</em>, « un peu, un peu », veut dire « par petits morceaux » ; <em>ashar ashar na</em>, « partout » ; <em>mim mim</em>, « n'importe quoi ».</p>
+<h3 id="les-expressions">Les expressions</h3>
+<p>Dans les chants, <strong>le monde</strong> se dit <em>ki</em>, la terre. <strong>Qeshtal</strong>, la dette qui ne se rembourse pas, sert aussi de verbe : <em>nin dumrai ra qeshtal</em>, « nous devons à l'ombre ». De même, <strong>ozdre</strong>, le serment parlé, veut dire « jurer » : <em>tazel na ozdre</em>, « je jure sur le sel ».</p>
+<p>Les expressions toutes faites se disent sans sujet : l'objet, puis le verbe. <em>Tazel zit</em> : « partager le sel ». <em>Ubrek shakan</em> : « poser son ubrek ». <em>Qeshtal qalal</em> : « alléger le qeshtal ».</p>
+<h2 id="ce-qui-nest-pas-encore-fixé">Ce qui n'est pas encore fixé</h2>
+<p>Le parler de l'Ilshar n'est connu qu'en partie. Ces points restent ouverts :</p>
+<ul>
+<li><strong>Le vocabulaire de la langue entière</strong> n'est connu qu'en partie : il s'enrichit au fil des prières et des chants qu'on transcrit.</li>
+<li><strong>La fin de l'ezgar</strong> : on ne sait pas si son <em>-ar</em> a un sens. Les Tirvai disent qu'il marque « ce qui se voit de loin », comme le Kelnar et l'Ilshar, sans que personne en soit sûr.</li>
+</ul>
+<hr />
+<p><em>Navigation : <a href="../../../../../fr/ilsharans-wiki-00-accueil.html" target="_top">Accueil</a> · Précédent : <a href="../../../../../fr/ilsharans-wiki-langue-02-dictionnaire.html" target="_top">Dictionnaire</a> · Suivant : <a href="../../../../../fr/ilsharans-wiki-langue-04-expressions.html" target="_top">Expressions, saluts et formules</a></em></p>
+
+</main>
+<nav class="pager"><a class="prev" href="../../../../../fr/ilsharans-wiki-langue-02-dictionnaire.html" target="_top"><span class="label">‹ Page précédente</span><span class="title">Dictionnaire</span></a><a class="next" href="../../../../../fr/ilsharans-wiki-langue-04-expressions.html" target="_top"><span class="label">Page suivante ›</span><span class="title">Expressions, saluts et formules</span></a></nav>
+<footer><div class="chevrons"></div><div class="bricks"></div></footer>
+</div>
+<script>
+(function () {
+  var tip = document.createElement("div");
+  tip.className = "lex-tip";
+  tip.setAttribute("role", "tooltip");
+  document.body.appendChild(tip);
+  function show(a) {
+    tip.textContent = a.getAttribute("data-def");
+    tip.classList.add("show");
+    var r = a.getBoundingClientRect(), t = tip.getBoundingClientRect(), m = 8;
+    var x = Math.min(Math.max(r.left + r.width / 2 - t.width / 2, m), window.innerWidth - t.width - m);
+    var y = r.top - t.height - m;
+    if (y < m) y = r.bottom + m;
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+  }
+  function hide() { tip.classList.remove("show"); }
+  document.addEventListener("mouseover", function (e) { var a = e.target.closest("a.lex"); if (a) show(a); });
+  document.addEventListener("mouseout", function (e) { if (e.target.closest("a.lex")) hide(); });
+  document.addEventListener("focusin", function (e) { var a = e.target.closest("a.lex"); if (a) show(a); });
+  document.addEventListener("focusout", hide);
+  window.addEventListener("scroll", hide, { passive: true });
+})();
+</script>
+</body></html>

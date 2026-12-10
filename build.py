@@ -613,14 +613,15 @@ CHROME = {
     },
 }
 # Civilisations: Lore > Civilisations (an index page, theme/civilisations.*.html) and the Ilsharans
-# example (theme/ilsharans.*.html), which links to the Ilsharan sheet and wiki copied from ILSHARANS.
+# example (theme/ilsharans.*.html), which leads to the Ilsharan sheet and wiki, shown inside the site frame.
 CIVS = {
     "fr": {"title": "Civilisations", "desc": "Les peuples de la terre d'arrivée",
            "items": [("Exemple : les Ilsharans", "Une civilisation complète, présentée comme modèle")],
            "hint": "<strong>Un exemple : les Ilsharans.</strong> Pour voir à quoi peut ressembler une proposition complète et détaillée, "
                    'découvre <a href="civilisation-ilsharans.html">l\'exemple des Ilsharans</a> : leur fiche et le wiki de leur civilisation.',
            "banner": ("Exemple de civilisation : ces pages montrent ce qu'il est possible de construire et de développer.",
-                      "Retour au wiki des Exilés"),
+                      "Présentation de l'exemple"),
+           "parts": ("Fiche de civilisation", "Wiki de la civilisation"),
            "lost": ("Page introuvable", "Cette page a été engloutie.",
                     "Le lien que tu as suivi ne mène plus nulle part : la page a été déplacée, renommée, ou n'est pas encore écrite.",
                     "Retourner à l'accueil")},
@@ -628,6 +629,9 @@ CIVS = {
            "items": [("Example: the Ilsharans", "A complete civilisation, shown as a model")],
            "hint": "<strong>An example: the Ilsharans.</strong> To see what a complete and detailed proposal can look like, "
                    'explore <a href="civilisation-ilsharans.html">the Ilsharans example</a>: their sheet and the wiki of their civilisation.',
+           "banner": ("Civilisation example, in French: these pages show what can be built and developed.",
+                      "About this example"),
+           "parts": ("Civilisation sheet", "Civilisation wiki"),
            "lost": ("Page not found", "This page has been swallowed by the sea.",
                     "The link you followed leads nowhere: the page has been moved, renamed or has not been written yet.",
                     "Back to the home page")},
@@ -637,28 +641,140 @@ LOST_SVG = (THEME / "lost.svg")
 ILSHARANS = HERE.parent.parent / "conception" / "lore" / "ilsharans" / "html"
 
 
-def copy_ilsharans(src: Path, out: Path):
-    """Copies the Ilsharan pages as they are, with one strip at the top of each page that marks them as an
-    example and leads back to the wiki."""
-    text, back = CIVS["fr"]["banner"]
-    dest = out / "civilisations" / "ilsharans"
-    n = 0
-    for f in sorted(src.rglob("*.html")):
-        rel = f.relative_to(src)
-        up = "../" * (len(rel.parts) + 1)  # back to the site root
-        # The Ilsharan body has a 48px 16px padding (none under 700px): the strip cancels it to span the top.
-        strip = ('<style>.eos-exemple{margin:-48px -16px 32px}@media (max-width:700px){.eos-exemple{margin:0}}</style>'
-                 '<div class="eos-exemple" style="position:relative;z-index:50;padding:9px 16px;background:#1a0b0e;color:#e9dcc4;'
-                 'font:14px/1.4 Georgia,serif;text-align:center;border-bottom:2px solid #6b1f26">'
-                 f'{html.escape(text)} <a href="{up}fr/civilisation-ilsharans.html" style="color:#f0b27a;'
-                 f'margin-left:.6em">{html.escape(back)}</a></div>')
-        page = f.read_text(encoding="utf-8")
-        page, k = re.subn(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + strip, page, count=1)
-        assert k == 1, f"no <body> in {rel}"
-        (dest / rel).parent.mkdir(parents=True, exist_ok=True)
-        (dest / rel).write_text(page, encoding="utf-8", newline="\n")
-        n += 1
-    return n
+def ilsharan_slug(rel: str) -> str:
+    return "ilsharans-" + rel[:-len(".html")].replace("/", "-")
+
+
+_ILSH = None
+
+
+def ilsharan_pages():
+    """The Ilsharan pages (French, self-contained HTML with their own style), in reading order: the sheet,
+    the wiki home, then the wiki pages by folder. Each is shown on the site inside the site frame."""
+    global _ILSH
+    if _ILSH is None:
+        _ILSH = []
+        if ILSHARANS.is_dir():
+            rels = sorted(p.relative_to(ILSHARANS).as_posix() for p in ILSHARANS.rglob("*.html"))
+            rels.sort(key=lambda r: (r != "fiche.html", r != "wiki/00-accueil.html", r))
+            for rel in rels:
+                page = (ILSHARANS / rel).read_text(encoding="utf-8")
+                m = re.search(r"<title>(.*?)</title>", page, re.S)
+                title = html.unescape(m.group(1)).split(" · ")[0].strip() if m else rel
+                main = re.search(r"<main[^>]*>(.*?)</main>", page, re.S)
+                _ILSH.append({"rel": rel, "slug": ilsharan_slug(rel), "title": title, "html": page,
+                              "text": plain(main.group(1) if main else page)[:4000]})
+    return _ILSH
+
+
+def ilsharan_tree(lang):
+    """Menu entries under the Ilsharans example: the sheet, and the wiki home with every wiki page."""
+    pages = ilsharan_pages()
+    if not pages:
+        return []
+    names = CIVS[lang]["parts"]
+    node = lambda p, title=None: {"title": title or p["title"], "slug": p["slug"], "url": p["slug"] + ".html", "children": []}
+    by = {p["rel"]: p for p in pages}
+    out = []
+    if "fiche.html" in by:
+        out.append(node(by["fiche.html"], names[0]))
+    if "wiki/00-accueil.html" in by:
+        home = node(by["wiki/00-accueil.html"], names[1])
+        home["children"] = [node(p) for p in pages if p["rel"].startswith("wiki/") and p["rel"] != "wiki/00-accueil.html"]
+        out.append(home)
+    return out
+
+
+def copy_ilsharans(out: Path):
+    """Copies the Ilsharan pages once per language to civilisations/ilsharans/<lang>/. Their links open the
+    framed page of the site (target _top), so the address bar, the menu and the language stay right."""
+    pages = ilsharan_pages()
+    known = {p["rel"]: p["slug"] for p in pages}
+    for lang in ("fr", "en"):
+        for p in pages:
+            rel = p["rel"]
+            up = "../" * (rel.count("/") + 3)  # civilisations/ilsharans/<lang>/ + the page's own folders
+
+            def link(m):
+                attrs, href = m.group(1), m.group(2)
+                if re.match(r"[a-z]+:|//", href):
+                    return m.group(0)
+                path, _, frag = href.partition("#")
+                target = posixpath.normpath(posixpath.join(posixpath.dirname(rel), path)) if path else rel
+                if target not in known:
+                    return m.group(0)
+                new = f'{up}{lang}/{known[target]}.html' + (f"#{frag}" if frag else "")
+                return f'<a{attrs}href="{new}" target="_top"'
+            page = re.sub(r'<a(\s[^>]*?)href="([^"]*)"', link, p["html"])
+            dest = out / "civilisations" / "ilsharans" / lang / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(page, encoding="utf-8", newline="\n")
+    return len(pages)
+
+
+# Fits the frame to the page it shows (same origin on the web; a local file:// copy keeps a scrolling frame),
+# and scrolls to the anchor of the address.
+EMBED_JS = """<script>
+(function () {
+  var f = document.getElementById("cadre");
+  function doc() { try { return f.contentDocument; } catch (e) { return null; } }
+  function fit() { var d = doc(); if (d && d.body) { f.style.height = d.body.scrollHeight + "px"; f.classList.add("fitted"); } }
+  function go() {
+    var d = doc(), h = decodeURIComponent(location.hash.slice(1)), el = d && h && d.getElementById(h);
+    if (el) window.scrollTo(0, f.getBoundingClientRect().top + window.scrollY + el.getBoundingClientRect().top - 12);
+  }
+  var ready = false;
+  function init() {
+    var d = doc();
+    if (ready || !d || !d.body || d.readyState !== "complete" || d.location.href === "about:blank") return;
+    ready = true;
+    d.documentElement.style.overflow = "hidden";
+    fit(); go();
+    setTimeout(function () { fit(); go(); }, 300);  // after web fonts
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(d.body);
+  }
+  f.addEventListener("load", init);
+  init();
+  window.addEventListener("hashchange", go);
+})();
+</script>"""
+
+
+def embed_html(lang, p, frame):
+    """One Ilsharan page inside the site frame: the top menu, a strip that marks it as an example, the page."""
+    ui = UI[lang]
+    top, sidebar, _, _, _, _, bottom = frame
+    text, back = CIVS[lang]["banner"]
+    return f"""<!DOCTYPE html>
+<html lang="{HTML_LANG[lang]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0f14">
+<title>{E(p["title"])} · The Exiles of Shadowland</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/themes.css">
+<link rel="stylesheet" href="../assets/civ-kit.css">
+<link rel="stylesheet" href="../assets/theme-sombreterre.css">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="{p["slug"]}" class="theme-practical civ civ-sombreterre page-embed nav-top">
+{top}
+<div class="layout">
+<nav class="sidebar" id="sommaire" aria-label="{ui["toc"]}">{sidebar}</nav>
+<main class="main" id="contenu">
+<p class="embed-strip">{E(text)} <a href="civilisation-ilsharans.html">{E(back)}</a></p>
+<iframe class="embed-frame" id="cadre" title="{E(p["title"])}" lang="fr" src="../civilisations/ilsharans/{lang}/{p["rel"]}"></iframe>
+</main>
+</div>
+{bottom}
+<script src="wiki-data.js"></script>
+<script src="../assets/site.js"></script>
+{EMBED_JS}{GC_SCRIPT()}
+</body>
+</html>
+"""
+
 
 # The last group of the GitBook table of contents (legal notices, appendices) lives in the page footer.
 FOOT_GROUPS = {"Informations complémentaires", "Additional Information"}
@@ -886,7 +1002,7 @@ def build_lang(lang, src: Path, out: Path, pair_seals: dict | None = None):
         C = CIVS[lang]
         lore_root["children"].append({"title": C["title"], "slug": "civilisations", "url": "civilisations.html", "desc": C["desc"],
                                       "children": [{"title": t, "slug": "civilisation-ilsharans", "url": "civilisation-ilsharans.html",
-                                                    "desc": d, "children": []} for t, d in C["items"]]})
+                                                    "desc": d, "children": ilsharan_tree(lang)} for t, d in C["items"]]})
 
     dest = out / lang
     dest.mkdir(parents=True, exist_ok=True)
@@ -963,6 +1079,8 @@ def build_lang(lang, src: Path, out: Path, pair_seals: dict | None = None):
         built.append({"slug": slug, "file": f"{slug}.html", "title": title, "class": "theme-practical civ civ-sombreterre",
                       "content": nbsp_fr(body) if lang == "fr" else body, "hero": "", "home": False})
         extra.append(slug)
+    for p in ilsharan_pages():
+        texts[p["slug"]] = p["text"]
 
     # Site legal notice: written in the theme (the GitBook has its own licence page), filled in by hand.
     body = (THEME / f"legal.{lang}.html").read_text(encoding="utf-8")
@@ -1031,7 +1149,7 @@ def main():
     fr = build_lang("fr", Path(a.fr), out)
     en = build_lang("en", Path(a.en), out, pair_seals={k: v for k, v in fr["seals_by_pos"].items() if v})
     copy_media({**fr["media"], **en["media"]}, out / "media")
-    civ_pages = copy_ilsharans(ILSHARANS, out) if ILSHARANS.is_dir() else 0
+    civ_pages = copy_ilsharans(out)
     print(f"ilsharans: {civ_pages} pages" if civ_pages else "ilsharans: source folder not found, example pages not copied")
 
     # Language pairs: pages at the same place in both tables of contents (and the wheel).
@@ -1044,10 +1162,15 @@ def main():
     pairs_fr["legal-site"] = "legal-site"
     pairs_fr["civilisations"] = "civilisations"
     pairs_fr["civilisation-ilsharans"] = "civilisation-ilsharans"
+    for p in ilsharan_pages():
+        pairs_fr[p["slug"]] = p["slug"]
     pairs_en = {e: f for f, e in pairs_fr.items()}
 
     for lang, res, other in (("fr", fr, pairs_fr), ("en", en, pairs_en)):
         write_lang(lang, res, out, other)
+        for p in ilsharan_pages():
+            frame = chrome(lang, p["slug"], res["tree"] + res["foot"], res["foot"], other.get(p["slug"]), res["launcher"], False, True)
+            (out / lang / f'{p["slug"]}.html').write_text(embed_html(lang, p, frame), encoding="utf-8", newline="\n")
         data = {"lang": lang, "tree": res["tree"] + res["foot"], "text": res["texts"]}
         (out / lang / "wiki-data.js").write_text(
             "/* Written by build.py from the GitBook SUMMARY.md: search index. Do not edit by hand. */\nwindow.WIKI = "

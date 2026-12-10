@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les serments · Les Ilsharans</title>
+<style>
+/* Thème « Sous le blanc, le bleu » : jaune des briques, blanc du sel, bleu de l'argile cuite. */
+:root {
+  --salt: #f6f0e2;
+  --salt-deep: #ebe0c8;
+  --honey: #d8a748;
+  --honey-dark: #a8772a;
+  --cobalt: #1f4a86;
+  --cobalt-deep: #132d55;
+  --lapis: #2c5fa8;
+  --ink: #2e2318;
+  --ochre: #9a5b2a;
+  --clay: #c99f66;
+  --wool: #3a2a22;
+  --serif: "Palatino Linotype", "Book Antiqua", Palatino, "Iowan Old Style", Georgia, serif;
+  --star-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%231f4a86' stroke='%23d8a748' stroke-width='5' stroke-linejoin='round'%3E%3Crect x='20' y='20' width='60' height='60'/%3E%3Crect x='20' y='20' width='60' height='60' transform='rotate(45 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='13' fill='none' stroke='%23d8a748' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23d8a748'/%3E%3C/svg%3E");
+  --star-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%231f4a86'%3E%3Crect x='22' y='22' width='56' height='56'/%3E%3Crect x='22' y='22' width='56' height='56' transform='rotate(45 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='10' fill='%23d8a748'/%3E%3C/svg%3E");
+  --chevrons: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Crect width='24' height='14' fill='%23d8a748'/%3E%3Cpath d='M0 10 L6 4 L12 10 L18 4 L24 10' fill='none' stroke='%231f4a86' stroke-width='2.6'/%3E%3C/svg%3E");
+  --bricks-yellow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='24'%3E%3Crect width='64' height='24' fill='%23a8772a'/%3E%3Crect x='1' y='1' width='62' height='10' fill='%23d9a94e'/%3E%3Crect x='-31' y='13' width='62' height='10' fill='%23cf9d42'/%3E%3Crect x='33' y='13' width='62' height='10' fill='%23dcae55'/%3E%3C/svg%3E");
+  --bricks-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='40'%3E%3Crect width='96' height='40' fill='%230f2546'/%3E%3Crect x='1.5' y='1.5' width='45' height='17' fill='%231f4a86'/%3E%3Crect x='49.5' y='1.5' width='45' height='17' fill='%231c4480'/%3E%3Crect x='-22.5' y='21.5' width='45' height='17' fill='%23204d8c'/%3E%3Crect x='25.5' y='21.5' width='45' height='17' fill='%231a427b'/%3E%3Crect x='73.5' y='21.5' width='45' height='17' fill='%23204d8c'/%3E%3C/svg%3E");
+  --stars-scatter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='384' height='320'%3E%3Cg fill='none' stroke='%23d8a748' stroke-width='2' opacity='.55'%3E%3Cg transform='translate(96 80)'%3E%3Crect x='-14' y='-14' width='28' height='28'/%3E%3Crect x='-14' y='-14' width='28' height='28' transform='rotate(45)'/%3E%3C/g%3E%3Cg transform='translate(288 240)'%3E%3Crect x='-14' y='-14' width='28' height='28'/%3E%3Crect x='-14' y='-14' width='28' height='28' transform='rotate(45)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --salt-crystals: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='%23e4d7bb' opacity='.6'%3E%3Crect x='10' y='12' width='4' height='4' transform='rotate(45 12 14)'/%3E%3Crect x='40' y='38' width='3' height='3' transform='rotate(45 41.5 39.5)'/%3E%3Crect x='46' y='8' width='2' height='2'/%3E%3Crect x='20' y='46' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--cobalt-deep); }
+
+body {
+  margin: 0;
+  padding: 48px 16px;
+  min-height: 100vh;
+  background-image: var(--stars-scatter), var(--bricks-blue);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.72;
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: var(--salt);
+  background-image: var(--salt-crystals);
+  box-shadow: 0 0 0 6px var(--honey-dark), 0 0 0 8px var(--cobalt-deep), 0 18px 50px rgba(0, 0, 0, .55);
+}
+
+/* Frise d'en-tête : briques jaunes, bandeau, chevrons des canaux. */
+.bricks { height: 24px; background: var(--bricks-yellow); }
+.chevrons { height: 14px; background: var(--chevrons) repeat-x; }
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 32px;
+  background: linear-gradient(180deg, #24548f, var(--cobalt) 55%, #193d70);
+  border-top: 2px solid var(--honey-dark);
+  border-bottom: 2px solid var(--honey-dark);
+}
+.banner .emblem {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  background: var(--star-gold) center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .4));
+}
+.banner-text { display: flex; flex-direction: column; line-height: 1.2; }
+.banner .people {
+  color: #f3dc9e;
+  font-size: 1.5em;
+  font-variant: small-caps;
+  letter-spacing: .18em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+}
+.banner .motto { color: #c9d7ee; font-style: italic; letter-spacing: .06em; }
+.banner .motto-trad { color: #8fa6c8; font-size: .74em; font-style: italic; letter-spacing: .04em; }
+
+.crumbs {
+  padding: 10px 48px 0;
+  font-size: .82em;
+  font-variant: small-caps;
+  letter-spacing: .08em;
+  color: var(--ochre);
+}
+.crumbs a { color: var(--cobalt); text-decoration: none; border: 0; }
+.crumbs a:hover { text-decoration: underline; background: none; }
+.crumbs .sep { margin: 0 .5em; color: var(--honey-dark); }
+
+.content { padding: 12px 64px 40px; }
+
+/* Titres */
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: normal; line-height: 1.25; }
+
+h1 {
+  margin: 28px 0 32px;
+  text-align: center;
+  color: var(--cobalt-deep);
+  font-size: 2.3em;
+  font-variant: small-caps;
+  letter-spacing: .08em;
+}
+h1::before {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 14px;
+  background: var(--star-gold) center / contain no-repeat;
+}
+h1::after {
+  content: "";
+  display: block;
+  width: 216px;
+  height: 14px;
+  margin: 16px auto 0;
+  background: var(--chevrons) repeat-x;
+  border-radius: 2px;
+}
+
+h2 {
+  margin: 2.2em 0 .8em;
+  padding-bottom: .3em;
+  color: var(--cobalt);
+  font-size: 1.6em;
+  letter-spacing: .03em;
+  border-bottom: 2px solid var(--honey);
+  box-shadow: 0 3px 0 -1px var(--salt), 0 4px 0 -1px rgba(168, 119, 42, .35);
+}
+h2::before {
+  content: "";
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  margin-right: .45em;
+  vertical-align: -.05em;
+  background: var(--star-small) center / contain no-repeat;
+}
+
+h3 {
+  margin: 1.8em 0 .5em;
+  color: var(--ochre);
+  font-size: 1.12em;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+h4 { margin: 1.5em 0 .4em; color: var(--cobalt); font-style: italic; font-size: 1.05em; }
+
+p { margin: 0 0 1em; }
+strong { color: #4a2c14; }
+
+a {
+  color: var(--cobalt);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--lapis);
+}
+a:hover { color: var(--cobalt-deep); background: rgba(216, 167, 72, .25); border-bottom-style: solid; }
+
+/* Liens du lexique : définition au survol */
+a.lex { color: inherit; border-bottom: 1px dotted var(--cobalt); }
+a.lex:hover { color: var(--cobalt-deep); background: rgba(216, 167, 72, .22); }
+.lex-tip {
+  position: fixed;
+  z-index: 1000;
+  max-width: 300px;
+  padding: .55em .8em;
+  color: #f3e7cc;
+  background: var(--cobalt-deep);
+  border: 1px solid var(--honey);
+  border-radius: 3px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .3);
+  font-family: var(--serif);
+  font-size: .8rem;
+  line-height: 1.45;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.lex-tip.show { opacity: 1; }
+
+/* Listes : cristaux de sel */
+ul { list-style: none; padding-left: 1.4em; }
+ul > li { position: relative; margin: .25em 0; }
+ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.05em;
+  top: .62em;
+  width: .42em;
+  height: .42em;
+  background: var(--cobalt);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 2px var(--salt), 0 0 0 3px var(--honey);
+}
+ol { padding-left: 1.6em; }
+ol > li { margin: .25em 0; }
+ol > li::marker { color: var(--ochre); font-weight: bold; }
+
+hr {
+  height: 14px;
+  margin: 2.5em auto;
+  width: 60%;
+  border: 0;
+  background: var(--chevrons) repeat-x;
+}
+
+/* Citations simples : dictons et paroles */
+blockquote {
+  margin: 1.4em 0;
+  padding: .9em 1.3em;
+  background: rgba(255, 255, 255, .55);
+  border-left: 5px solid var(--cobalt);
+  box-shadow: inset 0 0 0 1px var(--salt-deep);
+}
+blockquote p:last-child { margin-bottom: 0; }
+blockquote .source {
+  display: block;
+  margin-top: .45em;
+  font-size: .85em;
+  font-style: normal;
+  font-variant: small-caps;
+  letter-spacing: .06em;
+  color: var(--ochre);
+  text-align: right;
+}
+blockquote.grave .source, blockquote.chante .source { text-align: center; }
+blockquote .source::before { content: "— "; }
+
+/* Gravé : la tablette d'argile cuite des Murs */
+.tablet {
+  width: 88%;
+  margin: 2em auto;
+}
+blockquote.grave {
+  margin: 0;
+  padding: 1.8em 2.4em 1.6em;
+  text-align: center;
+  color: #2a1204;
+  font-size: 1.04em;
+  background-color: #bd7f4e;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Ccircle cx='71.2' cy='33.2' r='0.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='180.7' cy='20.7' r='1.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='200.1' cy='47.2' r='0.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='92.0' cy='52.9' r='1.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='13.0' cy='124.4' r='0.8' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='208.5' cy='127.0' r='1.2' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='214.8' cy='10.2' r='0.8' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='92.2' cy='119.0' r='1.6' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='123.3' cy='150.0' r='0.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='125.7' cy='41.3' r='0.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='156.7' cy='124.2' r='1.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='109.2' cy='117.0' r='1' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='128.8' cy='99.7' r='1' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='174.8' cy='153.8' r='0.8' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='126.4' cy='115.5' r='1' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='63.3' cy='215.6' r='0.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='92.0' cy='166.6' r='0.8' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='92.8' cy='211.6' r='0.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='126.1' cy='192.6' r='1' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='153.0' cy='130.8' r='1.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='15.1' cy='20.6' r='1' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='153.3' cy='14.3' r='1' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='218.5' cy='180.8' r='1' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='195.1' cy='76.3' r='1.2' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='37.0' cy='25.8' r='0.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='169.0' cy='28.5' r='0.8' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='86.0' cy='191.7' r='0.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='98.8' cy='120.9' r='0.8' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='190.1' cy='61.3' r='1.2' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='150.2' cy='83.7' r='0.8' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='18.3' cy='33.3' r='0.8' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='106.7' cy='129.6' r='1' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='0.9' cy='92.2' r='1' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='124.6' cy='209.7' r='1.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='144.1' cy='162.8' r='1.2' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='86.3' cy='87.8' r='0.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='139.5' cy='13.7' r='0.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='96.9' cy='24.2' r='1.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='22.5' cy='124.7' r='1.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='208.8' cy='135.0' r='0.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='135.1' cy='32.7' r='1' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='132.5' cy='104.3' r='0.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='218.5' cy='102.5' r='1.2' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='18.9' cy='22.5' r='1' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='105.3' cy='152.3' r='1.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='45.1' cy='209.4' r='1' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='151.8' cy='201.1' r='1.6' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='215.3' cy='189.9' r='1' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='80.7' cy='36.7' r='0.8' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='119.1' cy='110.6' r='0.8' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='178.5' cy='216.7' r='0.8' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='180.0' cy='162.8' r='0.8' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='113.9' cy='78.2' r='0.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='173.8' cy='103.9' r='0.8' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='210.4' cy='98.4' r='1' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='17.7' cy='22.5' r='1.2' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='74.3' cy='106.2' r='1.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='105.5' cy='143.7' r='0.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='200.2' cy='172.1' r='0.8' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='195.6' cy='95.5' r='1' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='176.2' cy='213.8' r='1.2' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='88.3' cy='208.3' r='0.8' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='218.5' cy='6.1' r='1.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='177.4' cy='32.2' r='1.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='144.6' cy='77.1' r='1.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='28.8' cy='3.1' r='0.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='164.9' cy='30.6' r='0.8' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='6.2' cy='46.8' r='1.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='168.0' cy='71.7' r='1.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='183.5' cy='13.4' r='1' fill='%233e1a08' opacity='.7'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22  0 0 0 0 .09  0 0 0 0 .02  0 0 0 1.6 -.75'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .85  0 0 0 0 .66  0 0 0 1.5 -.78'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .15  0 0 0 0 .05  0 0 0 .9 -.35'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(0 2%, 1.5% 0, 34% .6%, 67% 0, 98.6% .4%, 100% 3%, 99.5% 48%, 100% 96%, 98% 100%, 62% 99.3%, 28% 100%, 1.2% 99.4%, 0 95%, .5% 50%);
+  box-shadow: inset 0 0 0 2px rgba(90, 40, 12, .35);
+}
+blockquote.grave p { text-wrap: balance; }
+blockquote.grave em { font-style: normal; letter-spacing: .03em; }
+blockquote.grave .source { color: #3e1606; }
+
+/* Chanté : l'étoffe de laine des Routes */
+blockquote.chante {
+  position: relative;
+  text-align: center;
+  padding: 1.5em 1.6em 1.3em;
+  color: #f0e4c8;
+  background-color: var(--wool);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .035) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, .12) 0 2px, transparent 2px 5px);
+  border: 0;
+  box-shadow: 0 6px 14px rgba(20, 10, 5, .35);
+}
+blockquote.chante::before,
+blockquote.chante::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, #8b3a1e 0 12px, var(--honey) 12px 16px, var(--cobalt) 16px 28px, var(--honey) 28px 32px);
+}
+blockquote.chante::before { top: 0; }
+blockquote.chante::after { bottom: 0; }
+blockquote.chante strong { color: #f3d68f; }
+blockquote.chante .source { color: #d8b77a; }
+blockquote.chante a { color: #f3d68f; border-bottom-color: #f3d68f; }
+
+/* Tableaux : en-tête d'argile bleue cuite */
+table {
+  display: block;
+  overflow-x: auto;
+  margin: 1.5em 0;
+  border-collapse: collapse;
+  font-size: .92em;
+  line-height: 1.5;
+  border: 2px solid var(--honey-dark);
+}
+th {
+  padding: .6em .9em;
+  color: #f3dc9e;
+  background: linear-gradient(180deg, #2a5a9c, var(--cobalt));
+  font-weight: normal;
+  font-variant: small-caps;
+  letter-spacing: .08em;
+  text-align: left;
+  border: 1px solid var(--cobalt-deep);
+}
+td { padding: .5em .9em; vertical-align: top; border: 1px solid #d9c9a6; }
+tbody tr:nth-child(odd) { background: rgba(255, 255, 255, .6); }
+tbody tr:nth-child(even) { background: rgba(216, 167, 72, .12); }
+
+code { padding: .1em .35em; background: var(--salt-deep); border-radius: 3px; font-size: .88em; }
+
+/* Pages précédente et suivante : les étapes de la route */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 48px 28px;
+}
+.pager a {
+  flex: 1 1 0;
+  max-width: 48%;
+  padding: .7em 1em;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .6);
+  border: 1px solid var(--honey);
+  border-radius: 4px;
+  line-height: 1.35;
+}
+.pager a:hover { background: rgba(216, 167, 72, .25); border-color: var(--honey-dark); }
+.pager .label {
+  display: block;
+  font-size: .75em;
+  font-variant: small-caps;
+  letter-spacing: .1em;
+  color: var(--ochre);
+}
+.pager .title { color: var(--cobalt); }
+.pager .next { margin-left: auto; text-align: right; }
+
+@media (max-width: 700px) {
+  body { padding: 0; font-size: 17px; }
+  .page { box-shadow: none; }
+  .content { padding: 8px 22px 30px; }
+  .crumbs, .pager { padding-left: 22px; padding-right: 22px; }
+  .banner { padding: 12px 18px; }
+  h1 { font-size: 1.8em; }
+  .pager { flex-direction: column; }
+  .pager a { max-width: none; }
+}
+
+@media print {
+  html, body { background: #fff; padding: 0; }
+  .page { box-shadow: none; }
+  .pager, .crumbs { display: none; }
+  blockquote.chante { color: var(--ink); background: #f1e9d8; }
+  blockquote.chante strong { color: #4a2c14; }
+}
+
+/* Prières bilingues : français à gauche, ilsharan à droite */
+blockquote.bilingue table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin: 0;
+  font-size: 1em;
+  border: 0;
+  background: transparent;
+}
+blockquote.bilingue th {
+  padding: 0 .9em .5em;
+  color: var(--ochre);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  font-size: .78em;
+}
+blockquote.bilingue td {
+  padding: .12em .9em;
+  border: 0;
+  background: transparent;
+}
+blockquote.bilingue tbody tr:nth-child(n) { background: transparent; }
+blockquote.bilingue td:empty { height: .9em; padding: 0; }
+blockquote.bilingue th:first-child,
+blockquote.bilingue td:first-child { border-right: 1px solid rgba(30, 75, 140, .35); }
+blockquote.bilingue td:last-child { color: var(--cobalt-deep); }
+blockquote.bilingue td:last-child em { letter-spacing: .02em; }
+blockquote.bilingue.grave th { color: #3e1606; }
+blockquote.bilingue.grave td:first-child,
+blockquote.bilingue.grave th:first-child { border-right-color: rgba(60, 22, 6, .45); }
+blockquote.bilingue.grave td:last-child { color: #3e1606; }
+blockquote.bilingue.chante th { color: #d8b77a; }
+blockquote.bilingue.chante td:first-child,
+blockquote.bilingue.chante th:first-child { border-right-color: rgba(243, 214, 143, .4); }
+blockquote.bilingue.chante td:last-child { color: #f3d68f; }
+@media (max-width: 640px) {
+  blockquote.bilingue td { padding: .12em .45em; }
+}
+
+/* Citation en ilsharan, traduction française discrète dessous */
+.ilsharan, blockquote .ilsharan {
+  font-style: italic;
+  font-size: 1.08em;
+  letter-spacing: .02em;
+  color: var(--cobalt-deep);
+}
+.trad, blockquote .trad {
+  display: inline-block;
+  margin-top: .25em;
+  font-size: .86em;
+  font-style: italic;
+  color: #6f6a62;
+}
+blockquote.grave .ilsharan { color: #2a1204; }
+blockquote.grave .trad { color: #4e2a12; }
+blockquote.chante .ilsharan { color: #f3e6c4; }
+blockquote.chante .trad { color: #cdbb98; }
+.ilsharan { font-style: italic; color: var(--cobalt-deep); }
+.trad-bloc { display: inline; margin-left: .3em; }
+td .trad-bloc { display: block; margin: .1em 0 0; }
+td .ilsharan { font-size: 1em; }
+td .trad { font-size: .84em; }
+
+</style>
+</head><body>
+<div class="page">
+<header>
+<div class="bricks"></div>
+<div class="banner"><a class="emblem" href="../../../../../fr/ilsharans-wiki-00-accueil.html" target="_top" title="Accueil"></a><div class="banner-text"><span class="people">Les Ilsharans</span><span class="motto" title="Sous le blanc, le bleu">Shabal shar ak na, uqnu</span><span class="motto-trad">Sous le blanc, le bleu</span></div></div>
+<div class="chevrons"></div>
+</header>
+<nav class="crumbs"><a href="../../../../../fr/ilsharans-wiki-00-accueil.html" target="_top">Accueil</a><span class="sep">◆</span>Société et lois<span class="sep">◆</span>Les serments</nav>
+<main class="content">
+<h1 id="les-serments">Les serments</h1>
+<blockquote>
+<p><span class="ilsharan">« Shumma anak sarar, ki ya shar lu evu. »</span><br />
+<span class="trad">« Si je mens, que ma terre devienne blanche. »</span><br />
+<span class="source">Fin de tout serment ilsharan</span></p>
+</blockquote>
+<p>L'<strong>ozdre</strong>, le serment parlé, est l'acte le plus grave qu'un Ilsharan puisse accomplir. Chez les <a href="../../../../../fr/ilsharans-wiki-societe-01-les-parts.html#les-velrai" target="_top" class="lex" data-def="Velrai : les Routes, « ceux des caravanes ». La part des steppes, des pistes et du serment.">Velrai</a>, c'est la seule forme de loi. Chez les <a href="../../../../../fr/ilsharans-wiki-societe-01-les-parts.html#les-ubrekai" target="_top" class="lex" data-def="Ubrekai : les Murs, « ceux de la brique ». La part de la ville et de la loi écrite.">Ubrekai</a>, il double la tablette dans les grandes occasions. Il se prête sur le sel, devant témoins, et engage celui qui jure devant <a href="../../../../../fr/ilsharans-wiki-religion-04-nevhra.html" target="_top" class="lex" data-def="La fille pâle : le sel, qui conserve, purifie et garde les morts.">Nevhra</a>, qui garde la parole comme elle garde la viande.</p>
+<h2 id="la-forme-du-serment">La forme du serment</h2>
+<p>Tout serment ilsharan suit la même forme, quelle que soit la part :</p>
+<ol>
+<li><strong>Le sel.</strong> Celui qui jure prend une pincée de sel dans sa main droite. Pour les serments les plus graves, depuis l'exil, ce doit être du <strong>vieux sel</strong>, celui de l'ancien monde.</li>
+<li><strong>Les témoins.</strong> Il faut au moins <strong>deux témoins</strong> adultes, qui ont entendu toute la parole. Avec celui qui jure, ils sont trois, le nombre du serment.</li>
+<li><strong>La parole.</strong> Celui qui jure dit à voix haute ce qu'il promet, simplement, sans détour. On dit qu'un serment trop long cache un mensonge.</li>
+<li><strong>La formule.</strong> Il termine par la formule : <span class="ilsharan">« E Nevhra, ze amat ya zabat. Shumma anak sarar, ki ya shar lu evu, u tazel sha anak nadu anak na lu elu. »</span> <span class="trad trad-bloc">« Nevhra, tu tiens ma parole. Si je mens, que ma terre devienne blanche, et que le sel que je jette remonte en moi. »</span></li>
+<li><strong>Le sel jeté.</strong> Il jette le sel au sol, devant lui.</li>
+<li><strong>La réponse des témoins.</strong> Les témoins disent ensemble : <span class="ilsharan">« Nin mu shemu. »</span> <span class="trad trad-bloc">« Nous avons entendu. »</span></li>
+</ol>
+<p>Le serment est alors conclu. Chez les Velrai, les témoins le retiennent, et le <a href="../../../../../fr/ilsharans-wiki-religion-06-non-ecrit-et-dumrai.html#les-dumvar" target="_top" class="lex" data-def="Dumvar : les porteurs d'ombre. Gardiens des tavrune et de la balance de la tribu, ils ne sont pas prêtres.">Dumvar</a> l'apprend s'il est important. Chez les Ubrekai, on le fait souvent graver en plus.</p>
+<h3 id="quand-jurer">Quand jurer</h3>
+<ul>
+<li>Les serments les plus graves se prêtent <strong>la nuit, sous les étoiles</strong>, pour que <a href="../../../../../fr/ilsharans-wiki-religion-02-kelvashe.html" target="_top" class="lex" data-def="Kelvashe, la Mère du Ciel, souveraine des nuits et des tempêtes.">Kelvashe</a> voie.</li>
+<li>On ne jure jamais <strong>à midi</strong>.</li>
+<li>On ne jure jamais <strong>près d'un puits</strong> en mentant, sous peine de faire tarir l'eau.</li>
+<li>On jure de préférence <strong>au <a href="../../../../../fr/ilsharans-wiki-religion-06-non-ecrit-et-dumrai.html#les-tavrune" target="_top" class="lex" data-def="Le carrefour, la croisée des pistes : le seul lieu saint des Velrai.">tavrune</a></strong> chez les Velrai, et <strong>au pied de l'<a href="../../../../../fr/ilsharans-wiki-religion-08-ezgar.html" target="_top" class="lex" data-def="Le temple-montagne : la ziggourat de briques jaunes, coiffée de bleu.">ezgar</a></strong> chez les Ubrekai.</li>
+</ul>
+<h3 id="ce-qui-annule-un-serment">Ce qui annule un serment</h3>
+<p>Un serment n'est pas valable si :</p>
+<ul>
+<li>celui qui jure n'a pas dix-huit ans révolus ;</li>
+<li>il a été obtenu par la menace ou par la tromperie, ce qui doit être prouvé devant une <a href="../../../../../fr/ilsharans-wiki-histoire-04-pacte-des-routes.html#le-pacte" target="_top" class="lex" data-def="Varesh : la Main. Les deux pouvoirs nés du Pacte, la Varesh des Ubrekai et celle des Velrai, sous le Kelnar.">Varesh</a> ;</li>
+<li>le sel a été renversé avant d'être jeté. Il faut alors recommencer un autre jour ;</li>
+<li>les deux témoins n'ont pas entendu toute la parole.</li>
+</ul>
+<p>Un serment ne peut être défait que par celui à qui il a été fait, devant les mêmes témoins si possible, en partageant le sel et en disant : <span class="ilsharan">« Anak amat ka at ra tur. »</span> <span class="trad trad-bloc">« Je te rends ta parole. »</span></p>
+<h2 id="les-serments-principaux">Les serments principaux</h2>
+<h3 id="le-serment-de-marché">Le serment de marché</h3>
+<p>Prêté lors d'un échange important, surtout entre Velrai ou entre Velrai et Ubrekai.</p>
+<blockquote class="bilingue">
+<table>
+<thead>
+<tr>
+<th>Français</th>
+<th>Ilsharan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>« Je te donne ceci, et tu me donnes cela.</em></td>
+<td><em>« Anak annu at ra nadan, u at shuat anak ra nadan.</em></td>
+</tr>
+<tr>
+<td><em>Ce que je te donne est tel que je l'ai dit, sans défaut caché.</em></td>
+<td><em>Mim sha anak at ra nadan, kima anak mu qab ; hit katam bal.</em></td>
+</tr>
+<tr>
+<td><em>Si je mens, que ma terre devienne blanche. »</em></td>
+<td><em>Shumma anak sarar, ki ya shar lu evu. »</em></td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<p>L'autre partie jure à son tour la même chose. Puis les deux partagent le sel.</p>
+<h3 id="le-serment-de-dette">Le serment de dette</h3>
+<blockquote class="bilingue">
+<table>
+<thead>
+<tr>
+<th>Français</th>
+<th>Ilsharan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>« Je te dois ceci.</em></td>
+<td><em>« Anak annu at ra hubul.</em></td>
+</tr>
+<tr>
+<td><em>Je te le rendrai à tel temps, ou plus si je tarde.</em></td>
+<td><em>Anak shu adan annu na at ra tur, ulu shu eli, shumma anak uhur.</em></td>
+</tr>
+<tr>
+<td><em>Si je meurs, que ma tente te le rende.</em></td>
+<td><em>Shumma anak mat, tolvar ya shu at ra lu tur.</em></td>
+</tr>
+<tr>
+<td><em>Si je mens, que ma terre devienne blanche. »</em></td>
+<td><em>Shumma anak sarar, ki ya shar lu evu. »</em></td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<h3 id="le-serment-de-tribu">Le serment de tribu</h3>
+<p>Prêté par tout adulte des Velrai à son <a href="../../../../../fr/ilsharans-wiki-societe-01-les-parts.html#la-tente-et-la-tribu" target="_top" class="lex" data-def="La tribu, faite de plusieurs tentes liées par serment.">turvai</a>, le jour où son nom est chanté pour la première fois parmi les vivants, ou le jour où il entre dans la tribu.</p>
+<blockquote class="bilingue">
+<table>
+<thead>
+<tr>
+<th>Français</th>
+<th>Ilsharan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>« Je suis des Velrai, et de cette tribu.</em></td>
+<td><em>« Anak Velrai ta, u turvai annu ta.</em></td>
+</tr>
+<tr>
+<td><em>Je partagerai l'eau avec les tentes.</em></td>
+<td><em>Anak azh tolvar tolvar da zit.</em></td>
+</tr>
+<tr>
+<td><em>Je défendrai les tentes, les puits et les bêtes.</em></td>
+<td><em>Anak tolvar tolvar, yazhel yazhel u bul bul eter.</em></td>
+</tr>
+<tr>
+<td><em>Je porterai ma part de la dette.</em></td>
+<td><em>Anak zit ya qeshtal ak zabal.</em></td>
+</tr>
+<tr>
+<td><em>Je chanterai nos morts.</em></td>
+<td><em>Anak mat mat ni zamar.</em></td>
+</tr>
+<tr>
+<td><em>Je ne laisserai pas graver mon nom.</em></td>
+<td><em>Anak shum ya tir ra la ezeb.</em></td>
+</tr>
+<tr>
+<td><em>Si je mens, que ma terre devienne blanche. »</em></td>
+<td><em>Shumma anak sarar, ki ya shar lu evu. »</em></td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<h3 id="le-serment-dentrée">Le serment d'entrée</h3>
+<p>Prêté par celui qui n'est pas né dans les Velrai et demande à y entrer. Il est précédé de la question du tavrune : « Que portez-vous qui ne se vend pas ? »</p>
+<blockquote class="bilingue">
+<table>
+<thead>
+<tr>
+<th>Français</th>
+<th>Ilsharan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>« Je viens d'ailleurs, et je n'y retourne pas.</em></td>
+<td><em>« Anak ashar shanu ta alak, u shu ra la tur.</em></td>
+</tr>
+<tr>
+<td><em>Ce que j'étais, je le laisse au carrefour.</em></td>
+<td><em>Mim sha anak mu evu, tavrune na ezeb.</em></td>
+</tr>
+<tr>
+<td><em>Ce que je porte, je le porte avec vous.</em></td>
+<td><em>Mim sha anak zabal, attun da zabal.</em></td>
+</tr>
+<tr>
+<td><em>La dette des Velrai devient ma dette.</em></td>
+<td><em>Qeshtal Velrai ak, qeshtal ya evu.</em></td>
+</tr>
+<tr>
+<td><em>Si je mens, que ma terre devienne blanche. »</em></td>
+<td><em>Shumma anak sarar, ki ya shar lu evu. »</em></td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<p>La tribu répond : <span class="ilsharan">« Nin, mim sha at mu ezeb, at ta dar la eresh. »</span> <span class="trad trad-bloc">« Nous ne te demanderons jamais ce que tu as laissé. »</span></p>
+<h3 id="le-serment-de-velraz">Le serment de velraz</h3>
+<p>Prêté par chaque membre d'une caravane avant le départ, devant le guide.</p>
+<blockquote class="bilingue">
+<table>
+<thead>
+<tr>
+<th>Français</th>
+<th>Ilsharan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>« Je marche avec ce velraz jusqu'à son retour.</em></td>
+<td><em>« Anak velraz annu da, tur shu adi, alak.</em></td>
+</tr>
+<tr>
+<td><em>J'obéis au guide sur la piste.</em></td>
+<td><em>Anak tav na avil redu shemu.</em></td>
+</tr>
+<tr>
+<td><em>Je partage l'eau, même la dernière.</em></td>
+<td><em>Anak azh zit, u azh arku abun zit.</em></td>
+</tr>
+<tr>
+<td><em>Je ne laisse personne derrière tant qu'il respire.</em></td>
+<td><em>Adi shu nabash, anak avil arki la ezeb.</em></td>
+</tr>
+<tr>
+<td><em>Ma part est celle que nous avons dite.</em></td>
+<td><em>Zit ya, mim sha nin mu qab.</em></td>
+</tr>
+<tr>
+<td><em>Si je mens, que ma terre devienne blanche. »</em></td>
+<td><em>Shumma anak sarar, ki ya shar lu evu. »</em></td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<h3 id="le-serment-de-puits">Le serment de puits</h3>
+<p>Prêté par celui ou celle à qui l'on confie un <a href="../../../../../fr/ilsharans-wiki-folklore-02-esprits-des-lieux.html#les-gardiennes-des-puits" target="_top" class="lex" data-def="Le puits.">yazhel</a>.</p>
+<blockquote class="bilingue">
+<table>
+<thead>
+<tr>
+<th>Français</th>
+<th>Ilsharan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>« Je garde ce puits.</em></td>
+<td><em>« Anak yazhel annu nazar.</em></td>
+</tr>
+<tr>
+<td><em>Je le garde propre, je le garde ouvert.</em></td>
+<td><em>Shu ebbu nazar, shu tah nazar.</em></td>
+</tr>
+<tr>
+<td><em>Je ne refuse l'eau à personne qui a soif.</em></td>
+<td><em>Avil avil sha zum, anak shun ra azh nadan.</em></td>
+</tr>
+<tr>
+<td><em>Je parle à celle qui est au fond.</em></td>
+<td><em>Anak shu ra, sha shabal na, qab.</em></td>
+</tr>
+<tr>
+<td><em>Si je mens, que ma terre devienne blanche, et que mon puits sale. »</em></td>
+<td><em>Shumma anak sarar, ki ya shar lu evu, u yazhel ya lu tazel. »</em></td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<h3 id="le-serment-de-mariage">Le serment de mariage</h3>
+<p>Chez les Ubrekai, le mariage est d'abord une affaire de brique et de tablette. Chez les Velrai, c'est un serment, prêté la nuit, sous les <a href="../../../../../fr/ilsharans-wiki-religion-09-azhvene.html#le-temps-des-semailles" target="_top" class="lex" data-def="Ahat-shina : les Deux Sœurs. Azhvene de Nevhra et Qorveth, la plus lue de toutes. L'équilibre et les mariages.">Ahat-shina</a> si possible.</p>
+<blockquote class="bilingue">
+<table>
+<thead>
+<tr>
+<th>Français</th>
+<th>Ilsharan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>« Je te prends sous ma tente, et je viens sous la tienne.</em></td>
+<td><em>« Anak at, shabal tolvar ya ak na, leq ; u shabal tolvar ka ak na alak.</em></td>
+</tr>
+<tr>
+<td><em>Ce que j'ai est à nous, ce que tu as est à nous.</em></td>
+<td><em>Mim sha anak ak, nin ak ; mim sha at ak, nin ak.</em></td>
+</tr>
+<tr>
+<td><em>Je chanterai ton nom si tu meurs avant moi.</em></td>
+<td><em>Shumma at anak lam mat, anak shum ka zamar.</em></td>
+</tr>
+<tr>
+<td><em>Si je mens, que ma terre devienne blanche. »</em></td>
+<td><em>Shumma anak sarar, ki ya shar lu evu. »</em></td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<p>Les époux partagent ensuite le sel et le pain, et posent ensemble leur <a href="../../../../../fr/ilsharans-wiki-histoire-02-temps-des-canaux.html#la-première-brique" target="_top" class="lex" data-def="La brique.">ubrek</a>, la brique de terre mêlée où ils impriment leurs mains. Chez les Velrai, elle voyage dans un coffre de la tente.</p>
+<h3 id="le-serment-de-la-varesh">Le serment de la Varesh</h3>
+<p>Prêté par la Varesh des Ubrekai ou la Varesh des Velrai le jour où le <a href="../../../../../fr/ilsharans-wiki-religion-07-clerge.html#le-kelnar" target="_top" class="lex" data-def="Kelnar : l'Œil du Ciel. Le chef des Kelvai, choisi par les Azhvai, au-dessus des deux Varesh.">Kelnar</a> la confirme, à la <a href="../../../../../fr/ilsharans-wiki-religion-10-calendrier.html#la-nuit-des-signes" target="_top" class="lex" data-def="Mush-itu-itu : la Nuit des Signes, « la nuit des signes ». La fête qui ouvre l'année, à la fin des grandes chaleurs.">Nuit des Signes</a>. C'est le seul serment qui se prête à l'aube, au moment où le <a href="../../../../../fr/ilsharans-wiki-religion-03-korvesh.html" target="_top" class="lex" data-def="Korvesh, le Père Brûlant : le soleil.">Père</a> se lève.</p>
+<blockquote class="bilingue">
+<table>
+<thead>
+<tr>
+<th>Français</th>
+<th>Ilsharan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>« Je suis la Varesh.</em></td>
+<td><em>« Anak Varesh.</em></td>
+</tr>
+<tr>
+<td><em>Je gouverne ce qui m'est confié, et rien d'autre.</em></td>
+<td><em>Mim sha anak ra mu baqad, bel ; u mim shanu la bel.</em></td>
+</tr>
+<tr>
+<td><em>Je me tiens sous le Kelnar.</em></td>
+<td><em>Anak shabal Kelnar ak na ashab.</em></td>
+</tr>
+<tr>
+<td><em>Je rends ce pouvoir à la prochaine Nuit des Signes.</em></td>
+<td><em>Anak emuq annu, Mush-itu-itu arku na, tur.</em></td>
+</tr>
+<tr>
+<td><em>Si je mens, que ma terre devienne blanche. »</em></td>
+<td><em>Shumma anak sarar, ki ya shar lu evu. »</em></td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<p>La Varesh des Ubrekai fait ensuite graver ce serment. La Varesh des Velrai ne le fait pas graver.</p>
+<h2 id="boire-le-sel">Boire le sel</h2>
+<p>Celui qui rompt un serment « a bu le sel ». C'est la pire accusation qu'on puisse porter contre un Ilsharan, surtout chez les Velrai.</p>
+<p>On croit que le sel jeté au sol pendant le serment remonte un jour dans le corps du parjure et le dessèche de l'intérieur. On dit aussi que sa terre devient blanche : ses champs stériles, ses bêtes sans lait, son puits amer.</p>
+<p>En pratique, le parjure prouvé devant une Varesh est puni d'un dédommagement. Chez les Velrai, il perd la protection de sa tribu pour un temps, et ne peut plus prêter de serment de marché tant que le chef ne l'a pas relevé. Ce qui pèse le plus, c'est la honte. On ne partage plus le sel avec lui. On ne le tutoie plus. Chez les Velrai, on chante son nom un peu plus bas que les autres.</p>
+<p>Un parjure peut se relever. Il doit réparer, puis demander à ceux qu'il a trompés de lui rendre leur confiance devant le sel. S'ils acceptent, on dit qu'il a « recraché le sel ». C'est rare, et c'est honorable.</p>
+<h2 id="les-serments-de-lexil">Les serments de l'exil</h2>
+<p>Sur la nouvelle terre, les serments ont pris une importance immense. Sans tablette, sans Varesh, sans Kelnar, c'est la seule forme de loi qui fonctionne encore pour tout le monde, Ubrekai compris.</p>
+<ul>
+<li>Les Ubrekai, qui juraient peu avant la <a href="../../../../../fr/ilsharans-wiki-histoire-06-la-nuit.html" target="_top" class="lex" data-def="La nuit où la vague de chair submergea le pays.">Nuit</a>, jurent désormais presque autant que ceux des Velrai. Beaucoup gravent ensuite le serment dans l'enduit d'une cahute ou sur une pierre, pour se rassurer.</li>
+<li><strong>Le vieux sel</strong> est réservé aux serments les plus graves. On ne le gaspille pas, et l'on se demande ce qu'on fera quand il n'y en aura plus.</li>
+<li>Les Velrai estiment que <strong>tout serment prêté avant la Nuit</strong> reste valable. Les Ubrekai, qui ont perdu leurs tablettes, sont plus hésitants : une dette gravée dans l'ancien monde existe-t-elle encore, si la tablette n'existe plus ? La question n'est pas tranchée.</li>
+<li>Personne n'a encore prêté le serment de la Varesh, et personne ne sait qui pourrait le recevoir.</li>
+</ul>
+<hr />
+<p><em>Navigation : <a href="../../../../../fr/ilsharans-wiki-00-accueil.html" target="_top">Accueil</a> · Précédent : <a href="../../../../../fr/ilsharans-wiki-societe-02-lois-et-justice.html" target="_top">Lois et justice</a> · Suivant : <a href="../../../../../fr/ilsharans-wiki-societe-04-nuvreth.html" target="_top">Le nuvreth</a></em></p>
+
+</main>
+<nav class="pager"><a class="prev" href="../../../../../fr/ilsharans-wiki-societe-02-lois-et-justice.html" target="_top"><span class="label">‹ Page précédente</span><span class="title">Lois et justice</span></a><a class="next" href="../../../../../fr/ilsharans-wiki-societe-04-nuvreth.html" target="_top"><span class="label">Page suivante ›</span><span class="title">Le nuvreth</span></a></nav>
+<footer><div class="chevrons"></div><div class="bricks"></div></footer>
+</div>
+<script>
+(function () {
+  var tip = document.createElement("div");
+  tip.className = "lex-tip";
+  tip.setAttribute("role", "tooltip");
+  document.body.appendChild(tip);
+  function show(a) {
+    tip.textContent = a.getAttribute("data-def");
+    tip.classList.add("show");
+    var r = a.getBoundingClientRect(), t = tip.getBoundingClientRect(), m = 8;
+    var x = Math.min(Math.max(r.left + r.width / 2 - t.width / 2, m), window.innerWidth - t.width - m);
+    var y = r.top - t.height - m;
+    if (y < m) y = r.bottom + m;
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+  }
+  function hide() { tip.classList.remove("show"); }
+  document.addEventListener("mouseover", function (e) { var a = e.target.closest("a.lex"); if (a) show(a); });
+  document.addEventListener("mouseout", function (e) { if (e.target.closest("a.lex")) hide(); });
+  document.addEventListener("focusin", function (e) { var a = e.target.closest("a.lex"); if (a) show(a); });
+  document.addEventListener("focusout", hide);
+  window.addEventListener("scroll", hide, { passive: true });
+})();
+</script>
+</body></html>

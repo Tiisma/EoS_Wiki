@@ -249,3 +249,10 @@
 
 /* Lost page: the sinking sheet replaces the emblem above the title. */
 .civ .content .lost h1::before { display: none; }
+
+/* Civilisation example pages (Ilsharans): the site frame around a page that keeps its own style. */
+.page-embed .main { max-width: none; padding: 0; }
+.embed-strip { margin: 0; padding: 9px 16px; background: #1a0b0e; color: #e9dcc4; font: 14px/1.4 Georgia, serif;
+  text-align: center; border-bottom: 2px solid #6b1f26; }
+.embed-strip a { color: #f0b27a; margin-left: .6em; }
+.embed-frame { display: block; width: 100%; height: calc(100vh - 110px); border: 0; background: #132d55; }
