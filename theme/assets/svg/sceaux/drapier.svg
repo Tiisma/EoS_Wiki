@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Sceau : Le Drapier, une aiguille et son fil">
+<defs><radialGradient id="g-drapier" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#7fa9da"/><stop offset=".45" stop-color="#2f5a8a"/><stop offset="1" stop-color="#183252"/></radialGradient></defs>
+<path d="M111.3 60.0 C111.5 66.9 107.2 74.8 103.6 81.0 C99.9 87.1 94.8 91.9 89.5 96.9 C84.1 102.0 78.5 109.0 71.7 111.3 C64.9 113.6 55.3 113.0 48.4 110.7 C41.5 108.3 36.1 101.9 30.3 97.2 C24.5 92.5 16.6 88.5 13.7 82.3 C10.7 76.1 11.6 67.1 12.4 60.0 C13.2 52.9 15.6 46.6 18.3 39.9 C20.9 33.3 23.3 25.7 28.2 20.1 C33.1 14.5 40.6 7.7 47.7 6.2 C54.9 4.7 64.3 8.2 71.1 11.2 C78.0 14.2 83.5 19.3 88.7 24.0 C94.0 28.7 98.9 33.5 102.6 39.5 C106.4 45.5 111.1 53.1 111.3 60.0Z" fill="url(#g-drapier)" stroke="#183252" stroke-width="1.2"/>
+<circle cx="60" cy="60" r="41" fill="#2f5a8a" stroke="#183252" stroke-width="3"/>
+<circle cx="60" cy="60" r="41" fill="none" stroke="#7fa9da" stroke-width="1" stroke-opacity=".45" transform="translate(-1 -1)"/>
+<circle cx="60" cy="60" r="36" fill="none" stroke="#183252" stroke-width="1" stroke-dasharray="1.5 3.2" stroke-opacity=".7"/>
+<g opacity=".55" transform="translate(-1 -1)"><path d="M40 88 L81.6 34.9 A3.2 3.2 0 0 0 76.4 31.1 Z" fill="#7fa9da"/><ellipse cx="76.1" cy="37.1" rx="3.4" ry="1.1" fill="#7fa9da" transform="rotate(-54.7 76.1 37.1)"/><path d="M76.1 37.1 C90 40 92 56 80 60 C68 64 66 76 76 82 C82 85 88 82 88 78" fill="none" stroke="#7fa9da" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g><path d="M40 88 L81.6 34.9 A3.2 3.2 0 0 0 76.4 31.1 Z" fill="#183252"/><ellipse cx="76.1" cy="37.1" rx="3.4" ry="1.1" fill="#2f5a8a" transform="rotate(-54.7 76.1 37.1)"/><path d="M76.1 37.1 C90 40 92 56 80 60 C68 64 66 76 76 82 C82 85 88 82 88 78" fill="none" stroke="#183252" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

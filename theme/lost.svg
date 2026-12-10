@@ -1,0 +1,11 @@
+  <svg viewBox="0 0 420 170" aria-hidden="true">
+    <defs><linearGradient id="mer404" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c7f8a"/><stop offset="1" stop-color="#1f4d57"/></linearGradient></defs>
+    <g class="sinking">
+      <path d="M170 40 L250 40 L262 52 L262 150 L170 150 Z" fill="#faf3e2" stroke="#8a6d3b" stroke-width="2"/>
+      <path d="M250 40 L250 52 L262 52" fill="#e9dcbf" stroke="#8a6d3b" stroke-width="2" stroke-linejoin="round"/>
+      <g stroke="#b9a27a" stroke-width="3" stroke-linecap="round"><path d="M184 66 H244"/><path d="M184 80 H236"/><path d="M184 94 H246"/><path d="M184 108 H228"/></g>
+    </g>
+    <path d="M0 112 C30 100 60 100 90 112 C120 124 150 124 180 112 C210 100 240 100 270 112 C300 124 330 124 360 112 C390 100 410 102 420 108 L420 170 L0 170 Z" fill="url(#mer404)"/>
+    <path d="M0 112 C30 100 60 100 90 112 C120 124 150 124 180 112 C210 100 240 100 270 112 C300 124 330 124 360 112 C390 100 410 102 420 108" fill="none" stroke="#9fd0d6" stroke-width="2" stroke-opacity=".7"/>
+    <path d="M20 140 C50 130 80 130 110 140 M250 146 C280 136 310 136 340 146" fill="none" stroke="#9fd0d6" stroke-width="1.5" stroke-opacity=".35" stroke-linecap="round"/>
+  </svg>

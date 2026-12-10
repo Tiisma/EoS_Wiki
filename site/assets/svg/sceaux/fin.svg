@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Sceau : Fin du récit, trois vagues">
+<defs><radialGradient id="g-fin" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#c46470"/><stop offset=".45" stop-color="#7a2530"/><stop offset="1" stop-color="#3e0f15"/></radialGradient></defs>
+<path d="M110.9 60.0 C111.0 67.0 107.1 74.7 103.7 81.0 C100.3 87.4 95.9 93.8 90.4 98.1 C84.9 102.3 77.6 104.4 70.6 106.4 C63.6 108.5 55.5 111.7 48.4 110.6 C41.4 109.5 33.7 104.8 28.1 99.9 C22.6 95.1 18.2 88.2 15.3 81.5 C12.4 74.9 11.2 67.3 10.9 60.0 C10.6 52.7 10.4 43.9 13.6 37.6 C16.8 31.4 24.4 27.6 30.2 22.6 C35.9 17.6 41.2 9.4 48.0 7.6 C54.8 5.7 64.0 9.1 71.1 11.5 C78.1 13.9 84.9 17.4 90.3 22.0 C95.7 26.6 99.9 32.8 103.3 39.1 C106.8 45.5 110.9 53.0 110.9 60.0Z" fill="url(#g-fin)" stroke="#3e0f15" stroke-width="1.2"/>
+<circle cx="60" cy="60" r="41" fill="#7a2530" stroke="#3e0f15" stroke-width="3"/>
+<circle cx="60" cy="60" r="41" fill="none" stroke="#c46470" stroke-width="1" stroke-opacity=".45" transform="translate(-1 -1)"/>
+<circle cx="60" cy="60" r="36" fill="none" stroke="#3e0f15" stroke-width="1" stroke-dasharray="1.5 3.2" stroke-opacity=".7"/>
+<g opacity=".55" transform="translate(-1 -1)"><g fill="none" stroke="#c46470" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M34 48 C40 41 46 41 52 48 C58 55 64 55 70 48 C76 41 82 41 86 46"/><path d="M34 62 C40 55 46 55 52 62 C58 69 64 69 70 62 C76 55 82 55 86 60"/><path d="M34 76 C40 69 46 69 52 76 C58 83 64 83 70 76 C76 69 82 69 86 74"/></g></g>
+<g><g fill="none" stroke="#3e0f15" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M34 48 C40 41 46 41 52 48 C58 55 64 55 70 48 C76 41 82 41 86 46"/><path d="M34 62 C40 55 46 55 52 62 C58 69 64 69 70 62 C76 55 82 55 86 60"/><path d="M34 76 C40 69 46 69 52 76 C58 83 64 83 70 76 C76 69 82 69 86 74"/></g></g>
+</svg>

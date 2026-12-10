@@ -1,0 +1,109 @@
+/* Kit de civilisation (lot 7).
+   Un peuple = une feuille de style qui remplit les variables ci-dessous, rien d'autre.
+   Le cadre commun (menu, pied de page) reste celui de Sombreterre ; le kit habille
+   seulement la zone de contenu. Mode d'emploi : conception/wiki-site/kit-civilisation.md.
+
+   Les cinq éléments obligatoires :
+     1. la palette     --civ-fond, --civ-principale, --civ-accent, --civ-sombre
+     2. la frise       --civ-frise   (motif répété en bande, 14 px de haut)
+     3. le motif       --civ-motif   (fond de page derrière la feuille)
+     4. l'emblème      --civ-embleme (carré, lisible à 46 px)
+     5. la police      --civ-police  (facultative : sinon, la police du site)
+   Les autres variables ont une valeur calculée depuis la palette ; on ne les
+   remplit que pour affiner. */
+.civ {
+  --civ-fond: #f6f1e6;
+  --civ-principale: #4a4a4a;
+  --civ-accent: #b09a6a;
+  --civ-sombre: #222;
+  --civ-frise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Crect width='24' height='14' fill='%23d9cfb8'/%3E%3Cpath d='M6 7 L12 3 L18 7 L12 11 Z' fill='none' stroke='%238a7d62' stroke-width='1.4'/%3E%3C/svg%3E");
+  --civ-motif: none;
+  --civ-embleme: url("svg/emblem-placeholder.svg");
+  --civ-police: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  /* Réglages fins (facultatifs) */
+  --civ-texte: #2e2318;
+  --civ-cadre: color-mix(in srgb, var(--civ-accent) 72%, black);
+  --civ-nuance: color-mix(in srgb, var(--civ-accent) 55%, black);
+  --civ-clair: color-mix(in srgb, var(--civ-accent) 40%, white);
+  --civ-devise: color-mix(in srgb, var(--civ-principale) 22%, white);
+  --civ-bandeau: linear-gradient(180deg, color-mix(in srgb, var(--civ-principale) 85%, white), var(--civ-principale) 55%, color-mix(in srgb, var(--civ-principale) 82%, black));
+  --civ-entete: linear-gradient(180deg, color-mix(in srgb, var(--civ-principale) 88%, white), var(--civ-principale));
+  --civ-trait: color-mix(in srgb, var(--civ-accent) 35%, var(--civ-fond));
+  --civ-zebre: color-mix(in srgb, var(--civ-accent) 12%, transparent);
+  --civ-lexique: color-mix(in srgb, var(--civ-accent) 14%, transparent);
+  --civ-papier: none;
+  --civ-puce: var(--civ-embleme);
+  --civ-bande: none;
+  --civ-bande-h: 0px;
+  --accent: var(--civ-accent);
+  --accent-soft: color-mix(in srgb, var(--civ-accent) 18%, transparent);
+}
+.civ .main { background-color: var(--civ-sombre); background-image: var(--civ-motif); }
+.civ .crumbs, .civ .crumbs a { color: var(--civ-clair); }
+.civ .sidebar a.current, .civ .dd-menu a.current { color: var(--civ-clair); }
+
+.civ .content {
+  padding: 0 0 36px;
+  color: var(--civ-texte);
+  font-family: var(--civ-police);
+  font-size: 1.06em;
+  line-height: 1.72;
+  background-color: var(--civ-fond);
+  background-image: var(--civ-papier);
+  border-radius: 0;
+  box-shadow: 0 0 0 6px var(--civ-cadre), 0 0 0 8px var(--civ-sombre), 0 18px 50px rgba(0, 0, 0, .55);
+}
+.civ .content > :not(.civ-head):not(.civ-foot) { margin-left: 56px; margin-right: 56px; }
+.civ-head .civ-bande, .civ-foot .civ-bande { height: var(--civ-bande-h); background: var(--civ-bande); }
+.civ-head .civ-frise, .civ-foot .civ-frise { height: 14px; background: var(--civ-frise) repeat-x; }
+.civ-foot { margin-top: 36px; margin-bottom: -36px; }
+.civ-banner {
+  display: flex; align-items: center; gap: 18px; padding: 14px 32px;
+  background: var(--civ-bandeau);
+  border-top: 2px solid var(--civ-cadre); border-bottom: 2px solid var(--civ-cadre);
+}
+.civ-banner .emblem { flex: none; width: 56px; height: 56px; background: var(--civ-embleme) center / contain no-repeat; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+.civ-banner .people { display: block; color: var(--civ-clair); font-size: 1.5em; font-variant: small-caps; letter-spacing: .18em; text-shadow: 0 2px 0 rgba(0,0,0,.35); line-height: 1.2; }
+.civ-banner .motto { color: var(--civ-devise); font-style: italic; letter-spacing: .06em; }
+.civ .content h1 { margin-top: 30px; color: var(--civ-sombre); font-variant: small-caps; letter-spacing: .08em; }
+.civ .content h1::before { content: ""; display: block; width: 46px; height: 46px; margin: 0 auto 14px; background: var(--civ-embleme) center / contain no-repeat; }
+.civ .content h1::after { width: 216px; height: 14px; background: var(--civ-frise) repeat-x; border-radius: 2px; }
+.civ .content h2 { color: var(--civ-principale); border-bottom: 2px solid var(--civ-accent); }
+.civ .content h2::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .45em; vertical-align: -.05em; background: var(--civ-puce) center / contain no-repeat; }
+.civ .content h3 { color: var(--civ-nuance); text-transform: uppercase; letter-spacing: .12em; font-size: 1em; }
+.civ .content a:not(.card):not(.peuple):not(.btn) { color: var(--civ-principale); }
+.civ .content > ul { list-style: none; }
+.civ .content > ul > li { position: relative; }
+.civ .content > ul > li::before { content: ""; position: absolute; left: -1.05em; top: .62em; width: .42em; height: .42em; background: var(--civ-principale); transform: rotate(45deg); box-shadow: 0 0 0 2px var(--civ-fond), 0 0 0 3px var(--civ-accent); }
+.civ .content hr { height: 14px; width: 60%; background: var(--civ-frise) repeat-x; }
+.civ .table-wrap:not(.ledger) { border: 2px solid var(--civ-cadre); border-radius: 0; }
+.civ .table-wrap:not(.ledger) th { background: var(--civ-entete); color: var(--civ-clair); font-weight: normal; font-variant: small-caps; text-transform: none; letter-spacing: .08em; font-size: .95em; }
+.civ .table-wrap:not(.ledger) td { border-top-color: var(--civ-trait); }
+.civ .table-wrap:not(.ledger) tbody tr:nth-child(even) { background: var(--civ-zebre); }
+.civ blockquote { margin: 1.4em 56px; padding: .9em 1.3em; background: rgba(255,255,255,.55); border-left: 5px solid var(--civ-principale); }
+.civ blockquote p:last-child { margin-bottom: 0; }
+.civ blockquote .source { display: block; margin-top: .45em; font-size: .85em; font-variant: small-caps; letter-spacing: .06em; color: var(--civ-nuance); text-align: right; }
+.civ blockquote .source::before { content: "— "; }
+.civ .civ-status { text-align: center; font-size: .85em; color: var(--civ-nuance); font-variant: small-caps; letter-spacing: .08em; }
+.civ .lexicon { border-color: var(--civ-cadre); border-width: 2px; border-radius: 0; }
+.civ .lexicon dt { color: var(--civ-principale); background: var(--civ-lexique); }
+@media (max-width: 960px) {
+  .civ .content > :not(.civ-head):not(.civ-foot) { margin-left: 20px; margin-right: 20px; }
+  .civ blockquote { margin-left: 20px; margin-right: 20px; }
+  .civ-banner { padding: 12px 16px; }
+}
+
+/* ---------- Page « Les civilisations » : chaque peuple avec sa frise ---------- */
+.peuples { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; margin: 1.6em 0; }
+.peuple { display: block; overflow: hidden; color: var(--civ-texte); text-decoration: none; background-color: var(--civ-fond); background-image: var(--civ-papier);
+  box-shadow: 0 0 0 3px var(--civ-cadre), 0 0 0 4px var(--civ-sombre), 0 10px 24px rgba(0, 0, 0, .18); transition: transform .2s; }
+.peuple:hover { transform: translateY(-2px); }
+.peuple:focus-visible { outline: 3px solid var(--ember); outline-offset: 4px; }
+.peuple .civ-frise { display: block; height: 14px; background: var(--civ-frise) repeat-x; }
+.peuple .civ-banner { padding: 12px 18px; gap: 14px; }
+.peuple .civ-banner .emblem { width: 44px; height: 44px; }
+.peuple .civ-banner .people { font-size: 1.2em; letter-spacing: .14em; }
+.peuple .peuple-corps { display: block; padding: 14px 18px 16px; font-family: var(--civ-police); line-height: 1.55; }
+.peuple .peuple-statut { display: block; margin-top: 8px; font-size: .82em; font-variant: small-caps; letter-spacing: .08em; color: var(--civ-nuance); }
+.peuple.a-venir { opacity: .85; }
+@media (prefers-reduced-motion: reduce) { .peuple { transition: none; } }

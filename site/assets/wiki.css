@@ -1,0 +1,251 @@
+/* v6 additions: blocks produced by build.py from the GitBook Markdown. */
+.hint-warning { background: #f7efdf; border-color: #dcc08a; }
+.hint-warning::before { content: "!"; font-weight: bold; color: #9a5a12; }
+.content figure.illus { margin: 1.8em auto; text-align: center; }
+.content figure.illus img { max-width: 100%; height: auto; border-radius: 3px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
+.content figure.illus figcaption { margin-top: .5em; font-size: .88em; color: var(--muted); }
+.content .table-wrap { overflow-x: auto; }
+.content code { padding: .05em .35em; border-radius: 3px; background: rgba(74, 53, 32, .08); font-size: .9em; }
+.page-head.metier { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.civ-sombreterre .content .page-head.metier h1::before { display: none; }
+.lang a[data-noother] { opacity: .45; }
+/* Top menu: labels stay on one line, the caret beside them. */
+.topnav > a, .dd > button { white-space: nowrap; }
+.topnav { min-width: 0; }
+/* The top bar holds five menus: a slimmer search box and tighter labels leave them room. */
+@media (min-width: 961px) {
+  .search { width: 220px; }
+  .topnav > a, .dd > button { padding: 8px 9px; }
+}
+/* Headings written inside a GitBook hint stay small. */
+.content .hint h2, .content .hint h3 { margin: 0 0 .4em; padding: 0; border: 0; font-size: 1.15em; text-align: left; }
+.content .hint h2::before, .content .hint h2::after { display: none; }
+
+/* ---------- Revision v6 (S1 to S15) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* S1: below 1320 px the five menus no longer fit beside the search: the contents drawer takes over. */
+.drawer-close { display: none; }
+@media (max-width: 1320px) {
+  .menu-toggle { display: inline-flex; }
+  .topnav { display: none !important; }
+  .search { margin-left: auto; }
+  body.drawer-open .sidebar {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 70;
+    width: min(340px, 86vw);
+    height: 100vh;
+    padding-top: 56px;
+    box-shadow: 20px 0 50px rgba(0, 0, 0, .6);
+  }
+  body.drawer-open .drawer-shade { display: block; position: fixed; inset: 0; z-index: 65; background: rgba(0, 0, 0, .55); }
+  .drawer-close {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: var(--slate);
+    color: var(--bone);
+    border: 1px solid var(--slate-2);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 1.4em;
+    line-height: 1;
+    cursor: pointer;
+  }
+}
+
+/* S3: third level of the drop-down menu (the trades), in a side panel. */
+.dd-menu { max-height: calc(100vh - var(--top-h) - 24px); }
+.fly { position: relative; }
+.dd-menu a.has-fly::after { content: "›"; float: right; margin-left: 12px; color: var(--bone-dim); }
+.fly-menu {
+  position: absolute;
+  top: -8px;
+  left: 100%;
+  min-width: 240px;
+  padding: 8px;
+  background: var(--night-2);
+  border: 1px solid var(--slate-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .5);
+  visibility: hidden;
+  opacity: 0;
+  transition: .15s;
+}
+.fly.left .fly-menu { left: auto; right: 100%; border-left: 1px solid var(--slate-2); border-right: 3px solid var(--accent); border-radius: 8px 0 0 8px; }
+.fly:hover > .fly-menu, .fly:focus-within > .fly-menu { visibility: visible; opacity: 1; }
+.fly-menu a { white-space: nowrap; }
+
+/* Section index at the end of pages that have sub-pages. */
+.section-index { margin-top: 2.4em; }
+.section-links { list-style: none; padding: 0 !important; columns: 2 260px; column-gap: 28px; }
+.civ .content .section-links > li::before { display: none; }
+.section-links li { break-inside: avoid; margin: 0 0 .6em; }
+.section-links li span { display: block; font-size: .88em; color: var(--muted); }
+.section-index .seals { margin-top: 1em; }
+.section-index .seals img { width: 88px; height: 88px; }
+
+/* S5: the trade wheel gets a wider sheet, so the buy and sell columns are readable. */
+.page-chaine .content { max-width: 1240px; }
+@media (min-width: 901px) { .page-chaine .chaine { grid-template-columns: minmax(0, 1fr) minmax(320px, 400px) minmax(0, 1fr); } }
+.page-chaine .pager, .page-chaine .crumbs { max-width: 1240px; }
+
+/* S6: on a phone, tables of three columns or more become one card per row. */
+@media (max-width: 600px) {
+  .content .table-wrap.stack { overflow: visible; border: 0 !important; }
+  .content .table-wrap.stack table, .content .table-wrap.stack tbody, .content .table-wrap.stack tr, .content .table-wrap.stack td { display: block; width: 100%; }
+  .content .table-wrap.stack thead { display: none; }
+  .content .table-wrap.stack tr { margin: 0 0 12px; border: 2px solid var(--civ-cadre, var(--line)); background: rgba(255, 255, 255, .35) !important; }
+  .content .table-wrap.stack td { border-top: 1px solid var(--civ-trait, var(--line)); }
+  .content .table-wrap.stack td:first-child { border-top: 0; background: var(--civ-entete, var(--slate)); color: var(--civ-clair, var(--bone)); font-family: var(--serif); }
+  .content .table-wrap.stack td:first-child a { color: inherit !important; }
+  .content .table-wrap.stack td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: .78em;
+    font-variant: small-caps;
+    letter-spacing: .06em;
+    color: var(--civ-nuance, var(--muted));
+  }
+  .content .table-wrap.stack td:empty { display: none; }
+}
+
+/* S8: fourth-level headings get a style of their own. */
+.content h4 { margin: 1.4em 0 .35em; font-size: 1.02em; font-weight: normal; font-variant: small-caps; letter-spacing: .06em; color: var(--civ-principale, var(--flesh)); }
+
+/* S9: contrast. Soft text stays above 4.5:1 on the darkest stain; the main button too. */
+.civ-sombreterre { --muted: #52493e; }
+.btn-primary { background: #a8531c; box-shadow: 0 6px 16px rgba(168, 83, 28, .35); }
+.btn-primary:hover { background: #8f4416; }
+.badge-soon { color: var(--ember-light); }
+.content a { text-decoration-color: currentColor; text-decoration-thickness: 1px; }
+.search input:focus { box-shadow: 0 0 0 3px rgba(240, 163, 94, .45); }
+
+/* S10: search results with a count and an excerpt. */
+.search-results .r-count { padding: 4px 10px 6px; font-size: .75em; letter-spacing: .04em; color: var(--bone-dim); border-bottom: 1px solid var(--slate-2); margin-bottom: 4px; }
+.search-results .r-desc { margin-top: 2px; line-height: 1.4; }
+
+/* S13: links to pages that are not in the local site look absent. */
+.content a[data-missing] { color: var(--muted) !important; text-decoration: none; border-bottom: 1px dotted currentColor; cursor: help; }
+
+/* S14: frame joins. */
+.home .pager { max-width: 1100px; }
+.theme-lore .pager, .theme-lore .crumbs { max-width: 820px; }
+.civ-sombreterre.home .content > .civ-head { padding-top: 8px; }
+@media (max-width: 960px) { .pager .next { margin-left: 0; } }
+.hint-info { background: #f5eee0; border-color: #d9c3a3; border-left: 4px solid var(--civ-principale, var(--flesh)); }
+.hint-info::before { color: var(--civ-principale, var(--flesh)); }
+@media (max-width: 520px) { .hint { padding-left: 2.6em; } .hint::before { left: .7em; } }
+.civ .content hr + h2 { border-bottom: 0; }
+.lang a[data-noother] { opacity: .6; cursor: not-allowed; }
+
+/* S15: lore stories written on the page like a manuscript (no quotation box). */
+.theme-lore .content .kicker { color: var(--civ-nuance, #7a5a3a); }
+.theme-lore .content > p.first::first-letter { font-family: var(--serif); }
+.theme-lore .bribe .voice { font-style: italic; }
+.theme-lore .story-cards { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.theme-lore .story-cards .card { background: rgba(255, 255, 255, .4); border-color: rgba(74, 53, 32, .3); }
+.theme-lore .story-cards .card h3 { margin: 0 !important; font-family: var(--serif); font-weight: normal; }
+.theme-lore .content #lire-aussi { margin-top: 2.6em; }
+
+/* ---------- Second pass (2026-12-10) ---------- */
+/* Drop-down menus also open on click (tablets); Escape closes them even under the pointer. */
+.dd.open .dd-menu { visibility: visible; opacity: 1; transform: none; }
+.dd.shut .dd-menu, .dd.shut .fly-menu { visibility: hidden !important; opacity: 0 !important; }
+
+/* Breadcrumbs: group names cannot be clicked, and look it. */
+.crumbs .crumb-group { font-style: italic; color: #9c8b74; }
+.crumbs [aria-current="page"] { color: var(--bone); }
+
+/* Previous / next: the section is named when it changes. */
+.pager .pager-section { display: block; font-size: .78em; font-style: italic; color: var(--ember-light); }
+
+/* Footer: a fourth column for the appendices and legal notices. */
+.site-footer .cols { grid-template-columns: 2fr 1fr 1fr 1fr; }
+@media (max-width: 960px) { .site-footer .cols { grid-template-columns: 1fr 1fr; } .site-footer .cols > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .site-footer .cols { grid-template-columns: 1fr; } }
+
+/* Tables: short headings on one line, numbers aligned to the right. */
+.content th.nw { white-space: nowrap; }
+.content th.num, .content td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Practical pages: third-level headings stand out more (long pages such as the economy). */
+.civ-sombreterre.theme-practical .content h3 { margin: 2em 0 .5em; font-size: 1.25em; font-variant: small-caps; letter-spacing: .04em; }
+
+/* Trade pages: the way to their place on the wheel. */
+.content .wheel-link { margin-top: 1em; }
+.content .wheel-link a { font-style: italic; }
+
+/* Wheel: help text for wide and narrow layouts, headings, focus ring. */
+.chaine-aide .etroit { display: none; }
+@media (max-width: 900px) { .chaine-aide .large { display: none; } .chaine-aide .etroit { display: inline; } }
+.civ .content .chaine-titre h2 { margin: 0; padding: 0; border: 0; font-size: 1.3em; }
+.civ .content .chaine-titre h2::before { display: none; }
+.civ-sombreterre.theme-practical .content .chaine-col h3 { margin: 0 0 6px; font-size: 1em; font-variant: normal; letter-spacing: normal; text-transform: none; }
+.chaine-col h3::before { content: ""; display: inline-block; width: 22px; height: 3px; margin-right: 8px; vertical-align: .25em; border-radius: 2px; }
+.chaine-col h3.achete::before { background: var(--sea-light); }
+.chaine-col h3.vend::before { background: var(--ember); }
+.chaine-metier:focus-visible span { box-shadow: 0 0 0 2px #2a0c10, 0 0 0 4px var(--paper); }
+
+/* Roadmap as a time line. */
+.timeline.roadmap { margin: 2em 0; }
+.civ-sombreterre .content .timeline.roadmap .tl-item h3 { margin: .1em 0 .3em; font-size: 1.25em; font-variant: normal; letter-spacing: normal; text-transform: none; color: var(--civ-principale); }
+.timeline.roadmap .tl-item { margin-bottom: 28px; }
+.timeline.roadmap .tl-goal { font-style: italic; color: var(--muted); margin-bottom: .2em; }
+.timeline.roadmap .tl-item::before { background: var(--civ-fond); border-color: var(--civ-nuance); }
+.timeline.roadmap .tl-item.done::before { background: var(--civ-nuance); }
+.timeline.roadmap .tl-item.now::before { border-color: var(--civ-accent); background: var(--civ-accent); box-shadow: 0 0 0 5px rgba(181, 69, 42, .18); }
+.timeline.roadmap::before { background: linear-gradient(var(--civ-nuance), var(--civ-principale)); }
+.timeline.roadmap .when { color: var(--civ-nuance); }
+
+/* Cards: link lists of the lore pages, and the home page. */
+.cards .card { background: rgba(255, 255, 255, .45); border-color: rgba(74, 53, 32, .25); }
+.cards .card h3 { font-family: var(--serif); font-weight: normal; font-variant: normal !important; letter-spacing: normal !important; text-transform: none !important; color: var(--civ-principale, #1b1712) !important; }
+.cards .card p::first-letter { text-transform: uppercase; }
+.link-cards { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.cards .card.card-missing { opacity: .6; border-style: dashed; }
+.cards .card.card-missing:hover { transform: none; box-shadow: none; }
+
+/* ---------- Home page ---------- */
+.home .content p, .home .content li { max-width: 75ch; }
+.home-intro { margin: 10px auto 0; text-align: center; }
+.home-intro p { margin-left: auto; margin-right: auto; font-family: var(--serif); font-size: 1.14em; line-height: 1.7; }
+.home-intro p:first-child::first-letter { font-size: 1.5em; color: var(--civ-principale); }
+.home-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin: 2.4em 0; }
+.home-panel { padding: 6px 24px 18px; background: rgba(255, 255, 255, .4); border-top: 4px solid var(--civ-accent); box-shadow: 0 0 0 1px rgba(74, 53, 32, .2); }
+.home-panel:nth-child(2) { border-top-color: var(--civ-nuance); }
+.civ .content .home-panel h2 { margin-top: .8em; font-size: 1.3em; border-bottom: 0; }
+.home-panel p:last-child { margin-bottom: 0; }
+.home-start .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.home-start .steps li { margin: 0 !important; background: rgba(255, 255, 255, .45); border-color: rgba(74, 53, 32, .25); }
+.home-start .steps li::before { background: var(--civ-principale); color: var(--civ-clair); }
+.civ .content .home-start .steps > li::before { left: 14px; top: 12px; width: 34px; height: 34px; transform: none; box-shadow: none; }
+.home-cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.home-cards .card { border-top: 4px solid var(--civ-accent); }
+.home-links + hr, .home-start + hr { margin-top: 2em; }
+.home-start .steps li { overflow-wrap: anywhere; }
+
+/* Tabs: titles show only when JS is off; the tab buttons replace them. */
+.tab-title { margin: 0 0 .5em; font-family: var(--serif); font-size: 1.1em; color: var(--flesh); }
+.tabs.js .tab-title { display: none; }
+.tabs:not(.js) .tab-panel + .tab-panel { border-top: 1px solid var(--line); }
+.tab-list { overflow-x: auto; }
+.tab-list button { cursor: pointer; white-space: nowrap; }
+.tab-list button:focus-visible { outline: 2px solid var(--accent, #a8531c); outline-offset: -3px; }
+
+/* Badges on parchment: darker text for contrast (the light versions stay on dark backgrounds). */
+.content .badge-live { background: rgba(47, 106, 116, .14); color: #1f5560; }
+.content .badge-soon { background: rgba(168, 83, 28, .13); color: #8a4214; }
+.content .badge-todo { background: rgba(82, 73, 62, .12); color: #52493e; }
+
+/* Lost page: the sinking sheet replaces the emblem above the title. */
+.civ .content .lost h1::before { display: none; }
