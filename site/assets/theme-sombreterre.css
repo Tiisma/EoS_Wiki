@@ -74,3 +74,17 @@
 .civ-sombreterre.theme-lore .content hr { opacity: .8; }
 /* En-tête : sous la mer retournée, la couleur du bandeau (pas de liseré de papier). */
 .civ-sombreterre .civ-head .civ-bande { background: var(--civ-bande), #1d0c10; }
+
+/* Home header about 25 % lower, so it fits a normal window: shorter sea scene (its sky is cropped),
+   smaller emblem and tighter spacing. To be replaced later by in-game screenshots. */
+.civ-sombreterre .hero { padding-top: 46px; padding-bottom: 160px; }
+.civ-sombreterre .hero .scene { height: 155px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32%); mask-image: linear-gradient(to bottom, transparent, #000 32%); }
+.civ-sombreterre .hero .emblem-big { width: 84px; height: 90px; margin-bottom: 10px; }
+.civ-sombreterre .hero .sep-light { margin: 14px auto; }
+.civ-sombreterre .hero .pitch { margin-bottom: 20px; }
+.civ-sombreterre .hero .status { margin-top: 16px; }
+@media (max-width: 960px) {
+  .civ-sombreterre .hero { padding-top: 50px; padding-bottom: 135px; }
+  .civ-sombreterre .hero .scene { height: 125px; }
+}
