@@ -612,25 +612,53 @@ CHROME = {
         "legal_title": "Site legal notice", "discord": "Discord", "launcher": "Launcher",
     },
 }
-# Civilisations: the Lore section gets a place for them before their pages exist. Until then every
-# link leads to the lost page (404.html). The Ilsharans are shown as an example.
+# Civilisations: Lore > Civilisations (an index page, theme/civilisations.*.html) and the Ilsharans
+# example (theme/ilsharans.*.html), which links to the Ilsharan sheet and wiki copied from ILSHARANS.
 CIVS = {
     "fr": {"title": "Civilisations", "desc": "Les peuples de la terre d'arrivée",
            "items": [("Exemple : les Ilsharans", "Une civilisation complète, présentée comme modèle")],
-           "hint": "<strong>Un exemple : les Ilsharans.</strong> Pour voir à quoi peut ressembler un document complet, lis "
-                   '<a href="404.html">la fiche d\'exemple des Ilsharans</a>.',
+           "hint": "<strong>Un exemple : les Ilsharans.</strong> Pour voir à quoi peut ressembler une proposition complète et détaillée, "
+                   'découvre <a href="civilisation-ilsharans.html">l\'exemple des Ilsharans</a> : leur fiche et le wiki de leur civilisation.',
+           "banner": ("Exemple de civilisation : ces pages montrent ce qu'il est possible de construire et de développer.",
+                      "Retour au wiki des Exilés"),
            "lost": ("Page introuvable", "Cette page a été engloutie.",
                     "Le lien que tu as suivi ne mène plus nulle part : la page a été déplacée, renommée, ou n'est pas encore écrite.",
                     "Retourner à l'accueil")},
     "en": {"title": "Civilisations", "desc": "The peoples of the land of arrival",
            "items": [("Example: the Ilsharans", "A complete civilisation, shown as a model")],
-           "hint": "<strong>An example: the Ilsharans.</strong> To see what a complete document can look like, read "
-                   '<a href="404.html">the Ilsharans example sheet</a>.',
+           "hint": "<strong>An example: the Ilsharans.</strong> To see what a complete and detailed proposal can look like, "
+                   'explore <a href="civilisation-ilsharans.html">the Ilsharans example</a>: their sheet and the wiki of their civilisation.',
            "lost": ("Page not found", "This page has been swallowed by the sea.",
                     "The link you followed leads nowhere: the page has been moved, renamed or has not been written yet.",
                     "Back to the home page")},
 }
 LOST_SVG = (THEME / "lost.svg")
+# The Ilsharan pages (French, self-contained HTML with their own style), copied to site/civilisations/ilsharans/.
+ILSHARANS = HERE.parent.parent / "conception" / "lore" / "ilsharans" / "html"
+
+
+def copy_ilsharans(src: Path, out: Path):
+    """Copies the Ilsharan pages as they are, with one strip at the top of each page that marks them as an
+    example and leads back to the wiki."""
+    text, back = CIVS["fr"]["banner"]
+    dest = out / "civilisations" / "ilsharans"
+    n = 0
+    for f in sorted(src.rglob("*.html")):
+        rel = f.relative_to(src)
+        up = "../" * (len(rel.parts) + 1)  # back to the site root
+        # The Ilsharan body has a 48px 16px padding (none under 700px): the strip cancels it to span the top.
+        strip = ('<style>.eos-exemple{margin:-48px -16px 32px}@media (max-width:700px){.eos-exemple{margin:0}}</style>'
+                 '<div class="eos-exemple" style="position:relative;z-index:50;padding:9px 16px;background:#1a0b0e;color:#e9dcc4;'
+                 'font:14px/1.4 Georgia,serif;text-align:center;border-bottom:2px solid #6b1f26">'
+                 f'{html.escape(text)} <a href="{up}fr/civilisation-ilsharans.html" style="color:#f0b27a;'
+                 f'margin-left:.6em">{html.escape(back)}</a></div>')
+        page = f.read_text(encoding="utf-8")
+        page, k = re.subn(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + strip, page, count=1)
+        assert k == 1, f"no <body> in {rel}"
+        (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+        (dest / rel).write_text(page, encoding="utf-8", newline="\n")
+        n += 1
+    return n
 
 # The last group of the GitBook table of contents (legal notices, appendices) lives in the page footer.
 FOOT_GROUPS = {"Informations complémentaires", "Additional Information"}
@@ -856,9 +884,9 @@ def build_lang(lang, src: Path, out: Path, pair_seals: dict | None = None):
     lore_root = next((it for it in pages if posixpath.normpath(it["md"]) == "lore-and-roleplay/01-lore/README.md"), None)
     if lore_root:
         C = CIVS[lang]
-        lore_root["children"].append({"title": C["title"], "slug": "civilisations", "url": "404.html", "desc": C["desc"], "lost": True,
-                                      "children": [{"title": t, "slug": f"civilisation-{k}", "url": "404.html", "desc": d,
-                                                    "lost": True, "children": []} for k, (t, d) in enumerate(C["items"], 1)]})
+        lore_root["children"].append({"title": C["title"], "slug": "civilisations", "url": "civilisations.html", "desc": C["desc"],
+                                      "children": [{"title": t, "slug": "civilisation-ilsharans", "url": "civilisation-ilsharans.html",
+                                                    "desc": d, "children": []} for t, d in C["items"]]})
 
     dest = out / lang
     dest.mkdir(parents=True, exist_ok=True)
@@ -927,6 +955,15 @@ def build_lang(lang, src: Path, out: Path, pair_seals: dict | None = None):
         built[-1]["content"] = nbsp_fr(built[-1]["content"])
     extra.append("404")
 
+    # Civilisations index and the Ilsharans example (written in the theme).
+    for slug, tpl, title in (("civilisations", "civilisations", CIVS[lang]["title"]),
+                             ("civilisation-ilsharans", "ilsharans", CIVS[lang]["items"][0][0])):
+        body = (THEME / f"{tpl}.{lang}.html").read_text(encoding="utf-8")
+        texts[slug] = plain(body)[:4000]
+        built.append({"slug": slug, "file": f"{slug}.html", "title": title, "class": "theme-practical civ civ-sombreterre",
+                      "content": nbsp_fr(body) if lang == "fr" else body, "hero": "", "home": False})
+        extra.append(slug)
+
     # Site legal notice: written in the theme (the GitBook has its own licence page), filled in by hand.
     body = (THEME / f"legal.{lang}.html").read_text(encoding="utf-8")
     texts["legal-site"] = plain(body)[:4000]
@@ -994,6 +1031,8 @@ def main():
     fr = build_lang("fr", Path(a.fr), out)
     en = build_lang("en", Path(a.en), out, pair_seals={k: v for k, v in fr["seals_by_pos"].items() if v})
     copy_media({**fr["media"], **en["media"]}, out / "media")
+    civ_pages = copy_ilsharans(ILSHARANS, out) if ILSHARANS.is_dir() else 0
+    print(f"ilsharans: {civ_pages} pages" if civ_pages else "ilsharans: source folder not found, example pages not copied")
 
     # Language pairs: pages at the same place in both tables of contents (and the wheel).
     fr_slugs = [it["slug"] for it in fr["pages"]]
@@ -1003,6 +1042,8 @@ def main():
         pairs_fr["chaine"] = "chaine"
     pairs_fr["404"] = "404"
     pairs_fr["legal-site"] = "legal-site"
+    pairs_fr["civilisations"] = "civilisations"
+    pairs_fr["civilisation-ilsharans"] = "civilisation-ilsharans"
     pairs_en = {e: f for f, e in pairs_fr.items()}
 
     for lang, res, other in (("fr", fr, pairs_fr), ("en", en, pairs_en)):
