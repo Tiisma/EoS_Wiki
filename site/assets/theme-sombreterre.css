@@ -22,7 +22,8 @@
   --civ-trait: #ddd0b8;
   --civ-zebre: rgba(107, 31, 38, .05);
   --civ-lexique: rgba(107, 31, 38, .07);
-  --civ-papier: url("img/taches.png"), url("svg/noise.svg");
+  /* A veil of paper colour at 15 % over the stains: they show 15 % less, the text reads better. */
+  --civ-papier: linear-gradient(rgba(244, 236, 220, .15), rgba(244, 236, 220, .15)), url("img/taches.png"), url("svg/noise.svg");
   --civ-puce: url("svg/sombreterre/puce.svg");
   --civ-bande: url("svg/sombreterre/bande.svg");
   --civ-bande-h: 24px;
@@ -30,7 +31,7 @@
   --accent-soft: rgba(181, 69, 42, .14);
 }
 /* Papier : taches en motif fixe et répété, identique quelle que soit la longueur de la page. */
-.civ-sombreterre .content { background-size: 900px 900px, auto; background-repeat: repeat; background-position: 0 0; }
+.civ-sombreterre .content { background-size: auto, 900px 900px, auto; background-repeat: repeat; background-position: 0 0; }
 .civ-sombreterre .civ-banner .emblem { width: 50px; height: 54px; }
 .civ-sombreterre .civ-banner .people { color: #efe6d2; }
 .civ-sombreterre .content h1 { color: #2a0c10; }
