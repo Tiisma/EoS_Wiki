@@ -127,6 +127,25 @@
     const text = W.text[p.id] || p.desc || "";
     return { p, text, title: norm(p.title), head: norm(p.path.map((x) => x.title).join(" ")), body: fold(text) };
   });
+  // More text (the Ilsharan lore, by section) in search-more.js, loaded the first time the search is used.
+  let more = 0;
+  function loadMore() {
+    if (more) return;
+    more = 1;
+    const s = document.createElement("script");
+    s.src = "search-more.js";
+    s.onload = () => {
+      const byId = new Map(FLAT.map((p) => [p.id, p]));
+      (window.WIKI_MORE || []).forEach((r) => {
+        const page = byId.get(r.id);
+        if (!page) return;
+        const p = { id: r.id, title: r.t, url: page.url + "#" + encodeURIComponent(r.a), path: page.path.concat(page) };
+        INDEX.push({ p, text: r.x, title: norm(r.t), head: norm(p.path.map((x) => x.title).join(" ")), body: fold(r.x) });
+      });
+      if (input.value) render(input.value);
+    };
+    document.head.appendChild(s);
+  }
   const count = (hay, w) => { let n = 0, k = 0; while ((k = hay.indexOf(w, k)) >= 0) { n++; k += w.length; } return n; };
   const atWordStart = (hay, w) => { let k = -1; while ((k = hay.indexOf(w, k + 1)) >= 0) { if (k === 0 || !/[a-z0-9]/.test(hay[k - 1])) return true; } return false; };
   function mark(text, words) {
@@ -156,6 +175,7 @@
   function render(q) {
     const words = norm(q).split(/\s+/).filter(Boolean);
     if (!words.length) { open(false); status.textContent = ""; return; }
+    loadMore();
     const hits = INDEX.map((e) => {
       if (!words.every((w) => e.title.includes(w) || e.head.includes(w) || e.body.t.includes(w))) return null;
       let score = 0;
@@ -168,7 +188,7 @@
       return { e, score };
     }).filter(Boolean).sort((a, b) => b.score - a.score);
     box.innerHTML = (hits.length ? `<div class="r-count" aria-hidden="true">${T.count(hits.length)}</div>` : "") + (hits.length
-      ? hits.map((h, k) => `<a href="${h.e.p.url}" id="sr-${k}" role="option" aria-selected="false"><span class="r-path">${esc([T.home].concat(h.e.p.path.map((x) => x.title)).join(" › "))}</span>${mark(h.e.p.title, words)}${
+      ? hits.slice(0, 60).map((h, k) => `<a href="${h.e.p.url}" id="sr-${k}" role="option" aria-selected="false"><span class="r-path">${esc([T.home].concat(h.e.p.path.map((x) => x.title)).join(" › "))}</span>${mark(h.e.p.title, words)}${
           h.e.title.includes(words[0]) ? "" : `<span class="r-desc">${excerpt(h.e, words)}</span>`}</a>`).join("")
       : `<div class="empty">${esc(T.empty(q))}</div>`);
     status.textContent = hits.length ? T.count(hits.length) : T.empty(q);
@@ -184,7 +204,7 @@
     items[sel].scrollIntoView({ block: "nearest" });
   }
   input.addEventListener("input", () => render(input.value));
-  input.addEventListener("focus", () => input.value && render(input.value));
+  input.addEventListener("focus", () => { loadMore(); if (input.value) render(input.value); });
   input.addEventListener("keydown", (e) => {
     const items = box.querySelectorAll("a");
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {

@@ -662,9 +662,29 @@ def ilsharan_pages():
                 m = re.search(r"<title>(.*?)</title>", page, re.S)
                 title = html.unescape(m.group(1)).split(" · ")[0].strip() if m else rel
                 main = re.search(r"<main[^>]*>(.*?)</main>", page, re.S)
+                intro, sections = ilsharan_sections(main.group(1) if main else page)
                 _ILSH.append({"rel": rel, "slug": ilsharan_slug(rel), "title": title, "html": page,
-                              "text": plain(main.group(1) if main else page)[:4000]})
+                              "text": intro, "sections": sections})
     return _ILSH
+
+
+def ilsharan_sections(body: str):
+    """Splits a page at its h2 and h3 titles: (text before the first title, [(anchor, title, text)]).
+    The search lists each section on its own and opens the page at that title."""
+    parts = re.split(r'<h([23])[^>]*\bid="([^"]*)"[^>]*>(.*?)</h\1>', body, flags=re.S)
+    intro, sections = plain(parts[0]), []
+    for k in range(1, len(parts) - 3, 4):
+        sections.append((html.unescape(parts[k + 1]), plain(parts[k + 2]), plain(parts[k + 3])))
+    return intro, sections
+
+
+def ilsharan_search(lang) -> str:
+    """The full text of the Ilsharan pages, by section, for the search. Loaded by site.js the first time
+    the search field is used, so the other pages stay light."""
+    rows = [{"id": p["slug"], "a": a, "t": title, "x": text}
+            for p in ilsharan_pages() for a, title, text in p["sections"]]
+    return ("/* Written by build.py from the Ilsharan pages: search index by section. Do not edit by hand. */\n"
+            "window.WIKI_MORE = " + json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 
 def ilsharan_tree(lang):
@@ -1171,6 +1191,8 @@ def main():
         for p in ilsharan_pages():
             frame = chrome(lang, p["slug"], res["tree"] + res["foot"], res["foot"], other.get(p["slug"]), res["launcher"], False, True)
             (out / lang / f'{p["slug"]}.html').write_text(embed_html(lang, p, frame), encoding="utf-8", newline="\n")
+        if ilsharan_pages():
+            (out / lang / "search-more.js").write_text(ilsharan_search(lang), encoding="utf-8", newline="\n")
         data = {"lang": lang, "tree": res["tree"] + res["foot"], "text": res["texts"]}
         (out / lang / "wiki-data.js").write_text(
             "/* Written by build.py from the GitBook SUMMARY.md: search index. Do not edit by hand. */\nwindow.WIKI = "
