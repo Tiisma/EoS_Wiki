@@ -691,6 +691,10 @@ def ilsharan_en_hint() -> str:
     total, done = len(ilsharan_pages()), ilsharan_translated()
     if not total or done == total:
         return ""
+    missing = [p["rel"] for p in ilsharan_pages("en") if p["lang"] == "fr"]
+    if missing == ["fiche.html"]:
+        text = ("The Ilsharan wiki is in English. The civilisation sheet has not been translated: it is shown in French.")
+        return f'<div class="hint hint-info"><p>{text}</p></div>'
     if done == 0:
         text = ("The English translation of the Ilsharan pages is in progress. For now, the sheet and the wiki "
                 "are shown in French; each page will switch to English as soon as it is translated.")
