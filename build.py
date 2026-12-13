@@ -648,6 +648,12 @@ RULES = {
     "fr": {"group": "Règlements", "pages": {"reglement-discord": "Règlement du Discord", "regles-serveur": "Règles du serveur (hors RP)"}},
     "en": {"group": "Rules", "pages": {"reglement-discord": "Discord rules", "regles-serveur": "Server rules (out of RP)"}},
 }
+# Discord bots pages (all the project's Discord applications), in the footer after the site legal notice.
+BOT_PAGES = ("conditions-bots", "confidentialite-bots")
+BOTS = {
+    "fr": {"conditions-bots": "Conditions des bots Discord", "confidentialite-bots": "Confidentialité des bots Discord"},
+    "en": {"conditions-bots": "Discord bots terms", "confidentialite-bots": "Discord bots privacy"},
+}
 LOST_SVG = (THEME / "lost.svg")
 # The Ilsharan pages (self-contained HTML with their own style), copied to site/civilisations/ilsharans/<lang>/.
 # French is the reference; the English translation (html-en/, same file names) is used page by page as soon
@@ -1158,6 +1164,16 @@ def build_lang(lang, src: Path, out: Path, pair_seals: dict | None = None):
                       "hero": "", "home": False})
         extra.append(slug)
 
+    # Discord bots terms and privacy policy (theme/conditions-bots.*.html, theme/confidentialite-bots.*.html),
+    # listed in the footer with the legal pages.
+    for slug in BOT_PAGES:
+        body = (THEME / f"{slug}.{lang}.html").read_text(encoding="utf-8")
+        texts[slug] = plain(body)[:4000]
+        built.append({"slug": slug, "file": f"{slug}.html", "title": BOTS[lang][slug],
+                      "class": "theme-practical civ civ-sombreterre", "content": nbsp_fr(body) if lang == "fr" else body,
+                      "hero": "", "home": False})
+        extra.append(slug)
+
     # Site legal notice: written in the theme (the GitBook has its own licence page), filled in by hand.
     body = (THEME / f"legal.{lang}.html").read_text(encoding="utf-8")
     texts["legal-site"] = plain(body)[:4000]
@@ -1185,7 +1201,8 @@ def build_lang(lang, src: Path, out: Path, pair_seals: dict | None = None):
             tree.extend(node(it) for it in g["items"])
         elif g["group"] in FOOT_GROUPS:
             foot.append({"group": g["group"], "items": [node(it) for it in g["items"]]
-                         + [{"id": "legal-site", "title": CHROME[lang]["legal_title"], "url": "legal-site.html"}], "foot": True})
+                         + [{"id": "legal-site", "title": CHROME[lang]["legal_title"], "url": "legal-site.html"}]
+                         + [{"id": s, "title": BOTS[lang][s], "url": f"{s}.html"} for s in BOT_PAGES], "foot": True})
         elif len(g["items"]) == 1 and not g["items"][0]["children"]:
             if project is None:  # the project group stands where the first single-page group stood
                 project = {"group": PROJECT_GROUP[lang], "items": []}
@@ -1250,7 +1267,7 @@ def main():
         pairs_fr["chaine"] = "chaine"
     pairs_fr["404"] = "404"
     pairs_fr["legal-site"] = "legal-site"
-    for slug, _ in RULES_PAGES:
+    for slug in [s for s, _ in RULES_PAGES] + list(BOT_PAGES):
         pairs_fr[slug] = slug
     pairs_fr["civilisations"] = "civilisations"
     pairs_fr["civilisation-ilsharans"] = "civilisation-ilsharans"

@@ -1,0 +1,83 @@
+<h1 id="confidentialite-des-bots">Politique de confidentialité des bots Discord</h1>
+<p>Dernière mise à jour : 13 décembre 2026.</p>
+
+<p>Cette page explique quelles données les applications Discord de <span lang="en">The Exiles of Shadowland</span> utilisent, pourquoi, combien de temps elles sont gardées et comment exercer tes droits. Elle complète les <a href="legal-site.html">mentions légales du site</a>.</p>
+
+<h2 id="applications">Applications concernées</h2>
+<ul>
+<li><strong><span lang="en">The Orphan</span></strong> : le bot principal du serveur Discord (accueil, choix de la langue, règlement, suivi des mises à jour des mods pour le staff) et la <strong>Gate</strong>, qui relie ton compte Discord à ton compte de jeu pour le launcher et la whitelist, relaie le chat et permet la modération depuis Discord.</li>
+<li><strong><span lang="en">The Orphan - Ticket</span></strong> : le système de tickets pour contacter l'équipe.</li>
+</ul>
+<p>Ces applications ne fonctionnent que sur le serveur Discord du projet.</p>
+
+<h2 id="responsable">Responsable du traitement</h2>
+<ul>
+<li>Tisma, à titre personnel et non commercial, Belgique.</li>
+<li>Contact : <a href="mailto:lesnaufrages.rp@gmail.com">lesnaufrages.rp@gmail.com</a>, ou un ticket « Question à l'équipe » sur le Discord.</li>
+</ul>
+
+<h2 id="bot-principal">Bot principal (<span lang="en">The Orphan</span>)</h2>
+<ul>
+<li><strong>Ce qu'il utilise</strong> : ton identifiant Discord quand tu rejoins ou quitte le serveur, et la langue que tu choisis (elle devient un rôle Discord).</li>
+<li><strong>Ce qu'il garde</strong> : pendant 10 minutes, l'identifiant du message qui te mentionne à ton arrivée, pour pouvoir l'effacer ensuite. Rien d'autre sur toi.</li>
+<li><strong>Ce qu'il publie</strong> : après ton choix de langue, un message de bienvenue qui te mentionne dans le salon général de ta langue. Il y reste comme un message ordinaire.</li>
+<li><strong>Le suivi des mods</strong> ne concerne aucun joueur : il compare la liste des mods du serveur aux versions publiées.</li>
+</ul>
+
+<h2 id="gate">Gate : launcher, whitelist et chat</h2>
+<ul>
+<li><strong>Connexion avec Discord</strong> : quand tu cliques sur « Lier mon Discord » dans le launcher, Discord nous transmet seulement ton identifiant et ton nom Discord (autorisation <code>identify</code>). Nous ne voyons ni ton adresse e-mail ni ton mot de passe.</li>
+<li><strong>Ce qui est gardé</strong> :
+<ul>
+<li>le lien entre ton compte Discord et ton compte de jeu (identifiant et nom du compte de jeu), tant que le lien existe ;</li>
+<li>pour chaque launcher lié : ton identifiant et ton nom Discord, la date de liaison et la dernière utilisation. Le jeton du launcher n'est gardé que sous forme d'empreinte (SHA-256), jamais en clair. Il expire après 60 jours sans utilisation.</li>
+</ul></li>
+<li><strong>Whitelist</strong> : le bot lit la liste des membres du serveur Discord et leurs rôles pour savoir qui peut jouer. Perdre le rôle, quitter le serveur ou être banni de Discord retire l'accès au jeu.</li>
+<li><strong>Message privé</strong> : le bot t'écrit chaque fois qu'un launcher est lié à ton compte, pour que tu repères une liaison que tu n'as pas faite.</li>
+<li><strong>Journal de l'équipe</strong> : chaque liaison, première connexion, refus, révocation et usage d'un droit d'administration est noté dans un salon réservé à l'équipe et dans les journaux du serveur de jeu, avec les noms et identifiants concernés.</li>
+<li><strong>Relais du chat</strong> : les messages du chat général du jeu sont recopiés dans un salon Discord, avec ton nom de personnage ou de joueur, et les messages de ce salon sont recopiés dans le jeu. Ils restent dans ce salon comme n'importe quel message Discord.</li>
+<li><strong>Modération</strong> : l'équipe peut expulser, bannir ou gérer la whitelist depuis Discord. Ces actions sont notées dans le journal de l'équipe.</li>
+<li><strong>Données techniques anonymes</strong> : seulement si tu l'acceptes dans le launcher, et tu peux changer d'avis dans ses réglages. Versions, matériel, performances et rapports de plantage, nettoyés des chemins, noms de compte, adresses et identifiants. Aucun lien avec ton compte. Gardées 30 jours.</li>
+</ul>
+
+<h2 id="tickets">Tickets (<span lang="en">The Orphan - Ticket</span>)</h2>
+<ul>
+<li><strong>À l'ouverture</strong> : ton identifiant et ton nom Discord, le type de ticket, la langue et tes réponses au formulaire.</li>
+<li><strong>Dans le ticket</strong> : tes messages et fichiers sont visibles par toi, par les personnes ajoutées au ticket et par l'équipe.</li>
+<li><strong>À la fermeture</strong> : une copie complète du ticket (messages, réponses du formulaire, images et fichiers joints, noms des participants) est envoyée dans un salon réservé à l'équipe, puis le salon du ticket est supprimé. Cette copie sert à suivre les demandes et les signalements dans le temps. Le bot l'efface automatiquement au bout de 2 ans.</li>
+<li><strong>Avis</strong> : après la fermeture, le bot peut t'envoyer un message privé pour noter l'échange de 1 à 5, avec un commentaire si tu le souhaites. Répondre n'est pas obligatoire. La note et le commentaire sont envoyés à l'équipe, et le bot les efface automatiquement au bout de 2 ans.</li>
+<li><strong>Statistiques</strong> : pour chaque ticket fermé, le bot garde un an le numéro, le type, la langue, les dates, ton identifiant Discord, celui des membres de l'équipe qui l'ont traité et la note. Aucun texte de message.</li>
+<li><strong>Départ du serveur</strong> : si tu quittes le serveur Discord pendant qu'un ticket est ouvert, l'équipe en est prévenue dans le ticket.</li>
+</ul>
+
+<h2 id="journaux">Journaux techniques</h2>
+<p>Les bots tiennent un journal de fonctionnement qui contient des identifiants Discord et des numéros de tickets, jamais le texte des messages. Il est supprimé au bout de 14 jours. Les journaux du serveur de jeu sont supprimés manuellement par l'équipe, sans durée fixe.</p>
+
+<h2 id="pourquoi">Pourquoi, et sur quelle base</h2>
+<ul>
+<li><strong>Faire fonctionner le serveur et sa communauté</strong> (accès au jeu, whitelist, tickets, chat) : intérêt légitime du responsable et exécution du service que tu demandes en rejoignant le serveur (article 6, paragraphe 1, points b et f du RGPD).</li>
+<li><strong>Sécurité et modération</strong> (journal de l'équipe, copies des tickets, signalements) : intérêt légitime, protéger les joueurs et le serveur.</li>
+<li><strong>Données techniques et avis</strong> : ton consentement, que tu peux retirer à tout moment.</li>
+</ul>
+
+<h2 id="ou">Où sont les données</h2>
+<ul>
+<li>Sur Discord, pour tout ce qui est écrit dans un salon ou un message privé. Discord applique sa propre <a href="https://discord.com/privacy" rel="noopener">politique de confidentialité</a> et peut traiter ces données aux États-Unis.</li>
+<li>Sur la machine qui fait tourner le serveur de jeu et les bots, chez un hébergeur situé dans l'Union européenne, pour les liens de comptes, les empreintes de jetons, l'historique des tickets, les données techniques et les journaux.</li>
+</ul>
+<p>Rien n'est vendu, rien ne sert à la publicité, et rien n'est transmis à d'autres que Discord et l'équipe du serveur.</p>
+
+<h2 id="droits">Tes droits</h2>
+<p>Tu peux demander l'accès à tes données, leur correction, leur effacement, leur portabilité, ou t'opposer à leur utilisation. Écris à <a href="mailto:lesnaufrages.rp@gmail.com">lesnaufrages.rp@gmail.com</a> ou ouvre un ticket. Quelques points à savoir :</p>
+<ul>
+<li>Délier ton compte Discord retire aussi l'accès au jeu, puisque la whitelist en dépend.</li>
+<li>Une copie de ticket peut être gardée malgré une demande d'effacement si elle est nécessaire pour traiter un signalement ou défendre les joueurs et le serveur ; on te le dira dans ce cas.</li>
+<li>Les données techniques étant anonymes, il est en général impossible d'y retrouver les tiennes.</li>
+</ul>
+<p>Tu peux aussi saisir l'autorité de protection des données de ton pays ; en Belgique, l'<a href="https://www.autoriteprotectiondonnees.be/" rel="noopener">Autorité de protection des données</a>.</p>
+
+<h2 id="age">Âge</h2>
+<p>Discord n'est ouvert qu'à partir de l'âge fixé par ses conditions dans ton pays. Les bots ne demandent ni ton âge ni aucune autre information personnelle au-delà de ce qui est décrit ici.</p>
+
+<h2 id="changements">Changements</h2>
+<p>Si cette page change, la date en haut est mise à jour et les changements importants sont annoncés sur le Discord.</p>
