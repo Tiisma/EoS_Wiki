@@ -58,4 +58,4 @@ Audience measurement uses GoatCounter, without cookies (`GOATCOUNTER` in `build.
 
 ## Status
 
-Preview. The legal notice (`theme/legal.fr.html`, `theme/legal.en.html`) still has placeholders in square brackets.
+Live since 13 December 2026 (preview strip removed; `CHROME[lang]["ribbon"]` in `build.py` brings it back). The bots privacy page names the host only as "in the European Union": add its name when the server moves.
