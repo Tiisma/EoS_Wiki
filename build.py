@@ -33,6 +33,8 @@ GOATCOUNTER = "castaways"
 PAGES_BASE = "/EoS_Wiki/"
 # The GitBook links to site-only pages (legal notice, rules) by their full address: made relative on the site.
 SITE_URL = "https://tiisma.github.io" + PAGES_BASE
+# Public contact address of the project (given by the user for the legal notice and the footer).
+CONTACT = "lesnaufrages.rp@gmail.com"
 # Trade pages: GitBook file stem -> wax seal (assets/svg/sceaux). English pages get the seal of
 # the French page at the same place in the table of contents.
 SEALS_FR = {
@@ -600,7 +602,7 @@ CHROME = {
         "pitch": "Nous n'avons emporté que nos noms. Une terre nouvelle, des métiers à maîtriser, une histoire écrite par ceux qui la vivent.",
         "join": "Rejoindre", "wiki": "Le wiki", "farewell": "Garde ton nom, exilé. On se retrouve sur l'autre rive.",
         "legal": '© 2026 <span lang="en">The Exiles of Shadowland</span> · Tous droits réservés · Projet de fans indépendant, sans lien avec Anego Studios · <a href="legal-site.html">Mentions légales du site</a>',
-        "legal_title": "Mentions légales du site", "discord": "Discord", "launcher": "Launcher",
+        "legal_title": "Mentions légales du site", "discord": "Discord", "launcher": "Launcher", "contact": "Contact",
     },
     "en": {
         "skip": "Skip to content", "ribbon": "Preview · site in progress",
@@ -611,7 +613,7 @@ CHROME = {
         "pitch": "We brought nothing but our names. A new land, trades to master, a story written by those who live it.",
         "join": "Join", "wiki": "The wiki", "farewell": "Keep your name, exile. We'll meet again on the far shore.",
         "legal": '© 2026 The Exiles of Shadowland · All rights reserved · Independent fan project, not affiliated with Anego Studios · <a href="legal-site.html">Site legal notice</a>',
-        "legal_title": "Site legal notice", "discord": "Discord", "launcher": "Launcher",
+        "legal_title": "Site legal notice", "discord": "Discord", "launcher": "Launcher", "contact": "Contact",
     },
 }
 # Civilisations: Lore > Civilisations (an index page, theme/civilisations.*.html) and the Ilsharans
@@ -932,13 +934,18 @@ def chrome(lang, page, tree, foot, other, launcher, is_home, hero_page):
             return f'<a class="{cls}" href="{it["url"]}"><span class="label">{label}</span>{change}<span class="title">{E(it["title"])}</span></a>'
         pager = (card(k - 1, "prev", T["prev"]) if k > 0 else "") + (card(k + 1, "next", T["next"]) if k + 1 < len(flat) else "")
 
-    firsts = [next((it for it in s["items"] if it.get("url")), None) for s in menu if "group" in s]
+    # Footer: the wiki column lists each menu group by name (link to its first page); the rules get their own column.
+    rules_group = RULES[lang]["group"]
+    firsts = [(s["group"], next((it for it in s["items"] if it.get("url")), None))
+              for s in menu if "group" in s and s["group"] != rules_group]
+    rules_links = "".join(a_link(it, page) for s in menu if s.get("group") == rules_group for it in s["items"])
     foot_links = "".join(a_link(it, page) for it, _ in flatten(foot))
     bottom = f"""<footer class="site-footer">
 <div class="cols">
 <div><h2 class="foot-title" lang="en">The Exiles of Shadowland</h2><p>{T["pitch"]}</p></div>
-<div><h2 class="foot-title">{T["join"]}</h2><a href="{E(DISCORD)}" rel="noopener">{T["discord"]}</a>{f'<a href="{E(launcher)}">{T["launcher"]}</a>' if launcher else ""}</div>
-<div><h2 class="foot-title">{T["wiki"]}</h2><a href="index.html">{T["home"]}</a>{"".join(f'<a href="{p["url"]}">{E(p["title"])}</a>' for p in firsts if p)}</div>
+<div><h2 class="foot-title">{T["join"]}</h2><a href="{E(DISCORD)}" rel="noopener">{T["discord"]}</a>{f'<a href="{E(launcher)}">{T["launcher"]}</a>' if launcher else ""}<a href="mailto:{CONTACT}">{T["contact"]}</a></div>
+<div><h2 class="foot-title">{T["wiki"]}</h2><a href="index.html">{T["home"]}</a>{"".join(f'<a href="{p["url"]}">{E(g)}</a>' for g, p in firsts if p)}</div>
+{f'<div><h2 class="foot-title">{E(rules_group)}</h2>{rules_links}</div>' if rules_links else ""}
 {"".join(f'<div><h2 class="foot-title">{E(g["group"])}</h2>{foot_links}</div>' for g in foot[:1])}
 </div>
 <p class="farewell">{T["farewell"]}</p>
