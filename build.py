@@ -651,8 +651,8 @@ RULES = {
 # Discord bots pages (all the project's Discord applications), in the footer after the site legal notice.
 BOT_PAGES = ("conditions-bots", "confidentialite-bots")
 BOTS = {
-    "fr": {"conditions-bots": "Conditions des bots Discord", "confidentialite-bots": "Confidentialité des bots Discord"},
-    "en": {"conditions-bots": "Discord bots terms", "confidentialite-bots": "Discord bots privacy"},
+    "fr": {"group": "Site et bots", "conditions-bots": "Conditions des bots Discord", "confidentialite-bots": "Confidentialité des bots Discord"},
+    "en": {"group": "Site and bots", "conditions-bots": "Discord bots terms", "confidentialite-bots": "Discord bots privacy"},
 }
 LOST_SVG = (THEME / "lost.svg")
 # The Ilsharan pages (self-contained HTML with their own style), copied to site/civilisations/ilsharans/<lang>/.
@@ -976,14 +976,13 @@ def chrome(lang, page, tree, foot, other, launcher, is_home, hero_page):
     firsts = [(s["group"], next((it for it in s["items"] if it.get("url")), None))
               for s in menu if "group" in s and s["group"] != rules_group]
     rules_links = "".join(a_link(it, page) for s in menu if s.get("group") == rules_group for it in s["items"])
-    foot_links = "".join(a_link(it, page) for it, _ in flatten(foot))
     bottom = f"""<footer class="site-footer">
 <div class="cols">
 <div><h2 class="foot-title" lang="en">The Exiles of Shadowland</h2><p>{T["pitch"]}</p></div>
 <div><h2 class="foot-title">{T["join"]}</h2><a href="{E(DISCORD)}" rel="noopener">{T["discord"]}</a>{f'<a href="{E(launcher)}">{T["launcher"]}</a>' if launcher else ""}<a href="mailto:{CONTACT}">{T["contact"]}</a></div>
 <div><h2 class="foot-title">{T["wiki"]}</h2><a href="index.html">{T["home"]}</a>{"".join(f'<a href="{p["url"]}">{E(g)}</a>' for g, p in firsts if p)}</div>
 {f'<div><h2 class="foot-title">{E(rules_group)}</h2>{rules_links}</div>' if rules_links else ""}
-{"".join(f'<div><h2 class="foot-title">{E(g["group"])}</h2>{foot_links}</div>' for g in foot[:1])}
+{"".join(f'<div><h2 class="foot-title">{E(g["group"])}</h2>{"".join(a_link(it, page) for it, _ in flatten(g["items"]))}</div>' for g in foot)}
 </div>
 <p class="farewell">{T["farewell"]}</p>
 <div class="legal">{T["legal"]}</div>
@@ -1200,9 +1199,11 @@ def build_lang(lang, src: Path, out: Path, pair_seals: dict | None = None):
         if g["group"] is None:
             tree.extend(node(it) for it in g["items"])
         elif g["group"] in FOOT_GROUPS:
-            foot.append({"group": g["group"], "items": [node(it) for it in g["items"]]
-                         + [{"id": "legal-site", "title": CHROME[lang]["legal_title"], "url": "legal-site.html"}]
-                         + [{"id": s, "title": BOTS[lang][s], "url": f"{s}.html"} for s in BOT_PAGES], "foot": True})
+            foot.append({"group": g["group"], "items": [node(it) for it in g["items"]], "foot": True})
+            # Site-only legal pages get their own footer column, so the GitBook one stays short.
+            foot.append({"group": BOTS[lang]["group"], "foot": True,
+                         "items": [{"id": "legal-site", "title": CHROME[lang]["legal_title"], "url": "legal-site.html"}]
+                         + [{"id": s, "title": BOTS[lang][s], "url": f"{s}.html"} for s in BOT_PAGES]})
         elif len(g["items"]) == 1 and not g["items"][0]["children"]:
             if project is None:  # the project group stands where the first single-page group stood
                 project = {"group": PROJECT_GROUP[lang], "items": []}

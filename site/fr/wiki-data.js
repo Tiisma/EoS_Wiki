@@ -487,7 +487,14 @@ window.WIKI = {
        "url": "license.html"
       }
      ]
-    },
+    }
+   ],
+   "foot": true
+  },
+  {
+   "group": "Site et bots",
+   "foot": true,
+   "items": [
     {
      "id": "legal-site",
      "title": "Mentions légales du site",
@@ -503,8 +510,7 @@ window.WIKI = {
      "title": "Confidentialité des bots Discord",
      "url": "confidentialite-bots.html"
     }
-   ],
-   "foot": true
+   ]
   }
  ],
  "text": {

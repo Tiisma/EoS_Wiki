@@ -170,7 +170,9 @@
 .pager .pager-section { display: block; font-size: .78em; font-style: italic; color: var(--ember-light); }
 
 /* Footer: a fourth column for the appendices and legal notices. */
-.site-footer .cols { grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; }
+.site-footer .cols { grid-template-columns: 1.5fr repeat(5, 1fr); gap: 24px; max-width: 1240px; }
+.site-footer .legal { max-width: 1240px; }
+@media (max-width: 1100px) { .site-footer .cols { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 960px) { .site-footer .cols { grid-template-columns: 1fr 1fr; } .site-footer .cols > :first-child { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .site-footer .cols { grid-template-columns: 1fr; } }
 
