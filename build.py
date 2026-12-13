@@ -633,8 +633,9 @@ CIVS = {
            "items": [("Example: the Ilsharans", "A complete civilisation, shown as a model")],
            "hint": "<strong>An example: the Ilsharans.</strong> To see what a complete and detailed proposal can look like, "
                    'explore <a href="civilisation-ilsharans.html">the Ilsharans example</a>: their sheet and the wiki of their civilisation.',
-           "banner": ("Civilisation example, in French: these pages show what can be built and developed.",
+           "banner": ("Civilisation example: these pages show what can be built and developed.",
                       "About this example"),
+           "banner_fr": "Civilisation example. This page has not been translated yet: it is shown in French.",
            "parts": ("Civilisation sheet", "Civilisation wiki"),
            "lost": ("Page not found", "This page has been swallowed by the sea.",
                     "The link you followed leads nowhere: the page has been moved, renamed or has not been written yet.",
@@ -648,35 +649,60 @@ RULES = {
     "en": {"group": "Rules", "pages": {"reglement-discord": "Discord rules", "regles-serveur": "Server rules (out of RP)"}},
 }
 LOST_SVG = (THEME / "lost.svg")
-# The Ilsharan pages (French, self-contained HTML with their own style), copied to site/civilisations/ilsharans/.
+# The Ilsharan pages (self-contained HTML with their own style), copied to site/civilisations/ilsharans/<lang>/.
+# French is the reference; the English translation (html-en/, same file names) is used page by page as soon
+# as a page exists there, and the English site shows the French page until then.
 ILSHARANS = HERE.parent.parent / "conception" / "lore" / "ilsharans" / "html"
+ILSHARANS_EN = ILSHARANS.parent / "html-en"
 
 
 def ilsharan_slug(rel: str) -> str:
     return "ilsharans-" + rel[:-len(".html")].replace("/", "-")
 
 
-_ILSH = None
+_ILSH = {}
 
 
-def ilsharan_pages():
-    """The Ilsharan pages (French, self-contained HTML with their own style), in reading order: the sheet,
-    the wiki home, then the wiki pages by folder. Each is shown on the site inside the site frame."""
-    global _ILSH
-    if _ILSH is None:
-        _ILSH = []
+def ilsharan_pages(lang="fr"):
+    """The Ilsharan pages in reading order: the sheet, the wiki home, then the wiki pages by folder. Each is
+    shown on the site inside the site frame. In English, a page not yet translated stays in French
+    ("lang" says which one is used)."""
+    if lang not in _ILSH:
+        _ILSH[lang] = []
         if ILSHARANS.is_dir():
             rels = sorted(p.relative_to(ILSHARANS).as_posix() for p in ILSHARANS.rglob("*.html"))
             rels.sort(key=lambda r: (r != "fiche.html", r != "wiki/00-accueil.html", r))
             for rel in rels:
-                page = (ILSHARANS / rel).read_text(encoding="utf-8")
+                src, used = ILSHARANS / rel, "fr"
+                if lang == "en" and (ILSHARANS_EN / rel).is_file():
+                    src, used = ILSHARANS_EN / rel, "en"
+                page = src.read_text(encoding="utf-8")
                 m = re.search(r"<title>(.*?)</title>", page, re.S)
                 title = html.unescape(m.group(1)).split(" · ")[0].strip() if m else rel
                 main = re.search(r"<main[^>]*>(.*?)</main>", page, re.S)
                 intro, sections = ilsharan_sections(main.group(1) if main else page)
-                _ILSH.append({"rel": rel, "slug": ilsharan_slug(rel), "title": title, "html": page,
-                              "text": intro, "sections": sections})
-    return _ILSH
+                _ILSH[lang].append({"rel": rel, "slug": ilsharan_slug(rel), "title": title, "html": page,
+                                    "text": intro, "sections": sections, "lang": used})
+    return _ILSH[lang]
+
+
+def ilsharan_en_hint() -> str:
+    """The notice of the English example page, from the state of the translation."""
+    total, done = len(ilsharan_pages()), ilsharan_translated()
+    if not total or done == total:
+        return ""
+    if done == 0:
+        text = ("The English translation of the Ilsharan pages is in progress. For now, the sheet and the wiki "
+                "are shown in French; each page will switch to English as soon as it is translated.")
+    else:
+        text = (f"The English translation of the Ilsharan pages is in progress (translated so far: {done} of {total} pages). "
+                "The others are shown in French until they are translated.")
+    return f'<div class="hint hint-warning"><p>{text}</p></div>'
+
+
+def ilsharan_translated() -> int:
+    """How many Ilsharan pages exist in English."""
+    return sum(p["lang"] == "en" for p in ilsharan_pages("en"))
 
 
 def ilsharan_sections(body: str):
@@ -693,14 +719,14 @@ def ilsharan_search(lang) -> str:
     """The full text of the Ilsharan pages, by section, for the search. Loaded by site.js the first time
     the search field is used, so the other pages stay light."""
     rows = [{"id": p["slug"], "a": a, "t": title, "x": text}
-            for p in ilsharan_pages() for a, title, text in p["sections"]]
+            for p in ilsharan_pages(lang) for a, title, text in p["sections"]]
     return ("/* Written by build.py from the Ilsharan pages: search index by section. Do not edit by hand. */\n"
             "window.WIKI_MORE = " + json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 
 def ilsharan_tree(lang):
     """Menu entries under the Ilsharans example: the sheet, and the wiki home with every wiki page."""
-    pages = ilsharan_pages()
+    pages = ilsharan_pages(lang)
     if not pages:
         return []
     names = CIVS[lang]["parts"]
@@ -719,10 +745,9 @@ def ilsharan_tree(lang):
 def copy_ilsharans(out: Path):
     """Copies the Ilsharan pages once per language to civilisations/ilsharans/<lang>/. Their links open the
     framed page of the site (target _top), so the address bar, the menu and the language stay right."""
-    pages = ilsharan_pages()
-    known = {p["rel"]: p["slug"] for p in pages}
+    known = {p["rel"]: p["slug"] for p in ilsharan_pages()}
     for lang in ("fr", "en"):
-        for p in pages:
+        for p in ilsharan_pages(lang):
             rel = p["rel"]
             up = "../" * (rel.count("/") + 3)  # civilisations/ilsharans/<lang>/ + the page's own folders
 
@@ -740,7 +765,7 @@ def copy_ilsharans(out: Path):
             dest = out / "civilisations" / "ilsharans" / lang / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(page, encoding="utf-8", newline="\n")
-    return len(pages)
+    return len(known)
 
 
 # Fits the frame to the page it shows (same origin on the web; a local file:// copy keeps a scrolling frame),
@@ -776,6 +801,8 @@ def embed_html(lang, p, frame):
     ui = UI[lang]
     top, sidebar, _, _, _, _, bottom = frame
     text, back = CIVS[lang]["banner"]
+    if lang == "en" and p["lang"] == "fr":
+        text = CIVS["en"]["banner_fr"]
     return f"""<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}">
 <head>
@@ -795,7 +822,7 @@ def embed_html(lang, p, frame):
 <nav class="sidebar" id="sommaire" aria-label="{ui["toc"]}">{sidebar}</nav>
 <main class="main" id="contenu">
 <p class="embed-strip">{E(text)} <a href="civilisation-ilsharans.html">{E(back)}</a></p>
-<iframe class="embed-frame" id="cadre" title="{E(p["title"])}" lang="fr" src="../civilisations/ilsharans/{lang}/{p["rel"]}"></iframe>
+<iframe class="embed-frame" id="cadre" title="{E(p["title"])}" lang="{p["lang"]}" src="../civilisations/ilsharans/{lang}/{p["rel"]}"></iframe>
 </main>
 </div>
 {bottom}
@@ -1110,12 +1137,12 @@ def build_lang(lang, src: Path, out: Path, pair_seals: dict | None = None):
     # Civilisations index and the Ilsharans example (written in the theme).
     for slug, tpl, title in (("civilisations", "civilisations", CIVS[lang]["title"]),
                              ("civilisation-ilsharans", "ilsharans", CIVS[lang]["items"][0][0])):
-        body = (THEME / f"{tpl}.{lang}.html").read_text(encoding="utf-8")
+        body = (THEME / f"{tpl}.{lang}.html").read_text(encoding="utf-8").replace("<!--ILSH-EN-->", ilsharan_en_hint())
         texts[slug] = plain(body)[:4000]
         built.append({"slug": slug, "file": f"{slug}.html", "title": title, "class": "theme-practical civ civ-sombreterre",
                       "content": nbsp_fr(body) if lang == "fr" else body, "hero": "", "home": False})
         extra.append(slug)
-    for p in ilsharan_pages():
+    for p in ilsharan_pages(lang):
         texts[p["slug"]] = p["text"]
 
     # Rules written for the site only (not in the GitBook): Discord rules and server rules outside RP.
@@ -1229,7 +1256,7 @@ def main():
 
     for lang, res, other in (("fr", fr, pairs_fr), ("en", en, pairs_en)):
         write_lang(lang, res, out, other)
-        for p in ilsharan_pages():
+        for p in ilsharan_pages(lang):
             frame = chrome(lang, p["slug"], res["tree"] + res["foot"], res["foot"], other.get(p["slug"]), res["launcher"], False, True)
             (out / lang / f'{p["slug"]}.html').write_text(embed_html(lang, p, frame), encoding="utf-8", newline="\n")
         if ilsharan_pages():
