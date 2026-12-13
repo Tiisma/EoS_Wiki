@@ -636,6 +636,13 @@ CIVS = {
                     "The link you followed leads nowhere: the page has been moved, renamed or has not been written yet.",
                     "Back to the home page")},
 }
+# Rules pages written for the site only (theme/discord.*.html, theme/serveur.*.html), in the « Règlements » menu,
+# after the GitBook « Règles RP » page, which build_lang moves there.
+RULES_PAGES = (("reglement-discord", "discord"), ("regles-serveur", "serveur"))
+RULES = {
+    "fr": {"group": "Règlements", "pages": {"reglement-discord": "Règlement du Discord", "regles-serveur": "Règles du serveur (hors RP)"}},
+    "en": {"group": "Rules", "pages": {"reglement-discord": "Discord rules", "regles-serveur": "Server rules (out of RP)"}},
+}
 LOST_SVG = (THEME / "lost.svg")
 # The Ilsharan pages (French, self-contained HTML with their own style), copied to site/civilisations/ilsharans/.
 ILSHARANS = HERE.parent.parent / "conception" / "lore" / "ilsharans" / "html"
@@ -1102,6 +1109,15 @@ def build_lang(lang, src: Path, out: Path, pair_seals: dict | None = None):
     for p in ilsharan_pages():
         texts[p["slug"]] = p["text"]
 
+    # Rules written for the site only (not in the GitBook): Discord rules and server rules outside RP.
+    for slug, tpl in RULES_PAGES:
+        body = (THEME / f"{tpl}.{lang}.html").read_text(encoding="utf-8")
+        texts[slug] = plain(body)[:4000]
+        built.append({"slug": slug, "file": f"{slug}.html", "title": RULES[lang]["pages"][slug],
+                      "class": "theme-practical civ civ-sombreterre", "content": nbsp_fr(body) if lang == "fr" else body,
+                      "hero": "", "home": False})
+        extra.append(slug)
+
     # Site legal notice: written in the theme (the GitBook has its own licence page), filled in by hand.
     body = (THEME / f"legal.{lang}.html").read_text(encoding="utf-8")
     texts["legal-site"] = plain(body)[:4000]
@@ -1137,6 +1153,20 @@ def build_lang(lang, src: Path, out: Path, pair_seals: dict | None = None):
             project["items"].append(node(g["items"][0]))
         else:
             tree.append({"group": g["group"], "items": [node(it) for it in g["items"]]})
+
+    # The rules group stands right after the Roleplay group (or at the end of the menu).
+    rules = {"group": RULES[lang]["group"], "items": [{"id": s, "title": RULES[lang]["pages"][s], "url": f"{s}.html"}
+                                                      for s, _ in RULES_PAGES]}
+    at = next((k + 1 for k, g in enumerate(tree) if g.get("group") in ("Roleplay",)), len(tree))
+    tree.insert(at, rules)
+    # The GitBook « Règles RP » page moves from the Roleplay group to the head of the rules group.
+    for g in tree:
+        if g is not rules and "group" in g:
+            rp = next((it for it in g["items"] if it["id"] == "regles-rp"), None)
+            if rp:
+                g["items"].remove(rp)
+                rules["items"].insert(0, rp)
+                break
 
     launcher = next((it["slug"] + ".html" for it in pages if "launcher" in it["md"].lower()), "")
     return {"tree": tree, "foot": foot, "texts": texts, "pages": pages, "extra": extra, "missing": missing_src,
@@ -1180,6 +1210,8 @@ def main():
         pairs_fr["chaine"] = "chaine"
     pairs_fr["404"] = "404"
     pairs_fr["legal-site"] = "legal-site"
+    for slug, _ in RULES_PAGES:
+        pairs_fr[slug] = slug
     pairs_fr["civilisations"] = "civilisations"
     pairs_fr["civilisation-ilsharans"] = "civilisation-ilsharans"
     for p in ilsharan_pages():
