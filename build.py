@@ -594,7 +594,7 @@ def home(content: str) -> str:
 
 CHROME = {
     "fr": {
-        "skip": "Aller au contenu", "ribbon": "Aperçu · site en préparation",
+        "skip": "Aller au contenu", "ribbon": "",  # e.g. "Aperçu · site en préparation"; empty: no strip
         "toc": "Sommaire", "openToc": "Ouvrir le sommaire", "closeToc": "Fermer le sommaire", "menu": "Menu principal",
         "search": "Rechercher…  ( / )", "searchLabel": "Rechercher dans le wiki", "lang": "Langue", "home": "Accueil",
         "prev": "‹ Page précédente", "next": "Page suivante ›", "motto": "« Il ne nous restait que nos noms. Quelqu'un les connaissait. »",
@@ -605,7 +605,7 @@ CHROME = {
         "legal_title": "Mentions légales du site", "discord": "Discord", "launcher": "Launcher", "contact": "Contact",
     },
     "en": {
-        "skip": "Skip to content", "ribbon": "Preview · site in progress",
+        "skip": "Skip to content", "ribbon": "",  # e.g. "Preview · site in progress"
         "toc": "Contents", "openToc": "Open the contents", "closeToc": "Close the contents", "menu": "Main menu",
         "search": "Search…  ( / )", "searchLabel": "Search the wiki", "lang": "Language", "home": "Welcome",
         "prev": "‹ Previous page", "next": "Next page ›", "motto": "“All we had left were our names. Someone knew them.”",
@@ -908,8 +908,7 @@ def chrome(lang, page, tree, foot, other, launcher, is_home, hero_page):
         else:
             langs.append(f'<a href="#" data-noother aria-disabled="true" lang="{l}" aria-label="{T["langName"][l]}">{l.upper()}</a>')
     top = f"""<a class="skip" href="#contenu">{T["skip"]}</a>
-<div class="mock-ribbon">{T["ribbon"]}</div>
-<header class="topbar">
+{f'<div class="mock-ribbon">{T["ribbon"]}</div>' + chr(10) if T["ribbon"] else ""}<header class="topbar">
 <button class="menu-toggle" type="button" aria-label="{T["openToc"]}" aria-expanded="false" aria-controls="sommaire"><span class="bars"></span><span class="label">{T["toc"]}</span></button>
 <a class="brand" href="index.html"><img class="emblem" src="../assets/svg/logo/logo-rouge.svg" alt="" width="41" height="44"><span class="brand-text"><span class="brand-name" lang="en">The Exiles of Shadowland</span><span class="brand-motto">{T["motto"]}</span></span></a>
 <nav class="topnav" aria-label="{T["menu"]}">{nav}</nav>
