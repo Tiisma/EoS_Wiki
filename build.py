@@ -31,6 +31,8 @@ PROJECT_GROUP = {"fr": "Le projet", "en": "The Project"}
 GOATCOUNTER = "castaways"
 # Path of the site on GitHub Pages (project site). The root 404 page sends lost visitors there.
 PAGES_BASE = "/EoS_Wiki/"
+# The GitBook links to site-only pages (legal notice, rules) by their full address: made relative on the site.
+SITE_URL = "https://tiisma.github.io" + PAGES_BASE
 # Trade pages: GitBook file stem -> wax seal (assets/svg/sceaux). English pages get the seal of
 # the French page at the same place in the table of contents.
 SEALS_FR = {
@@ -1179,7 +1181,7 @@ def write_lang(lang, res, out: Path, other: dict):
     for p in res["built"]:
         frame = chrome(lang, p["slug"], tree, res["foot"], other.get(p["slug"]), res["launcher"], p["home"], bool(p["hero"]))
         (out / lang / p["file"]).write_text(
-            page_html(lang, p["slug"], p["title"], p["class"], p["content"], frame, p.get("scripts", ""), p["hero"]),
+            page_html(lang, p["slug"], p["title"], p["class"], p["content"].replace(SITE_URL, "../"), frame, p.get("scripts", ""), p["hero"]),
             encoding="utf-8", newline="\n")
 
 
