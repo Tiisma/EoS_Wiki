@@ -1225,6 +1225,17 @@ def build_lang(lang, src: Path, out: Path, pair_seals: dict | None = None):
                 rules["items"].insert(0, rp)
                 break
 
+    # The launcher guide is its own entry in the top menu, out of « Le projet », so it is easy to find.
+    for g in list(tree):
+        lnode = next((it for it in g.get("items", []) if "launcher" in it["id"]), None) if "group" in g and not g.get("foot") else None
+        if lnode:
+            g["items"].remove(lnode)
+            lnode["title"] = CHROME[lang]["launcher"]
+            tree.append(lnode)
+            if not g["items"]:
+                tree.remove(g)
+            break
+
     launcher = next((it["slug"] + ".html" for it in pages if "launcher" in it["md"].lower()), "")
     return {"tree": tree, "foot": foot, "texts": texts, "pages": pages, "extra": extra, "missing": missing_src,
             "seals_by_pos": {k: SEALS_FR.get(posixpath.splitext(posixpath.basename(it["md"]))[0]) for k, it in enumerate(pages)},
