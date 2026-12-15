@@ -172,12 +172,13 @@
 .hero .scene .swell path { animation: houle 9s linear infinite; }
 .hero .scene .swell path:nth-child(2n) { animation-duration: 12s; animation-direction: reverse; }
 .hero .scene .boat { transform-box: fill-box; transform-origin: center bottom; animation: tangage 7s ease-in-out infinite; }
-.hero .scene .drift { animation: flotte 8s ease-in-out infinite; }
+.hero .scene .drift { transform-box: fill-box; transform-origin: center; will-change: transform; animation: flotte 8s ease-in-out infinite; }
 .hero .scene .d2 { animation-delay: -3s; }
 .hero .scene .d3 { animation-delay: -5s; animation-duration: 10s; }
 @keyframes houle { to { transform: translateX(calc(-1 * var(--p))); } }
 @keyframes tangage { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(3px) rotate(1.2deg); } }
-@keyframes flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2.5px); } }
+/* Debris bob: 3D translate (drawn by the compositor, no pixel snapping) with a slight roll, so the motion stays smooth. */
+@keyframes flotte { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-.6deg); } 50% { transform: translate3d(0, 2.5px, 0) rotate(.6deg); } }
 @media (prefers-reduced-motion: reduce) {
   .hero .scene .swell path, .hero .scene .boat, .hero .scene .drift { animation: none; }
 }
