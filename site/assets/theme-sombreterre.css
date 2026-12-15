@@ -51,6 +51,9 @@
 .civ-sombreterre .hero { margin-bottom: 0; padding-top: 94px; border-radius: 0;
   box-shadow: 0 0 0 6px var(--civ-cadre), 0 0 0 8px var(--civ-sombre), 0 18px 50px rgba(0, 0, 0, .55); }
 .civ-sombreterre .hero > .civ-bande { position: absolute; top: 0; left: 0; right: 0; height: var(--civ-bande-h); background: var(--civ-bande); z-index: 3; }
+/* Home: the sea band sits at the bottom of the hero, turned over, in place of the flesh edge. */
+.civ-sombreterre .hero > .civ-bande { top: auto; bottom: 0; background: url("svg/sombreterre/bande-pied.svg"); }
+.civ-sombreterre .hero::after { display: none; }
 .civ-sombreterre .hero > .moons { top: 44px; }
 .civ-sombreterre.home .content { margin-top: 0; }
 .civ-sombreterre.home .content h2 { text-align: left; }
