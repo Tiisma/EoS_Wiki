@@ -189,7 +189,7 @@
 
 /* ---------- Lot 4 : les manuscrits du lore ---------- */
 /* La bribe : un fragment de papier plus clair, déchiré en haut et en bas, posé sur le parchemin. */
-.theme-lore .bribe {
+.theme-lore .bribe, .hint.hint-danger {
   position: relative;
   isolation: isolate;
   margin: 2.2em -10px;
@@ -198,7 +198,7 @@
   border: 0;
   filter: drop-shadow(0 6px 8px rgba(40, 24, 8, .28));
 }
-.theme-lore .bribe::before {
+.theme-lore .bribe::before, .hint.hint-danger::before {
   content: "";
   position: absolute;
   inset: 0;

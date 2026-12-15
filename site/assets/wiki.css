@@ -261,3 +261,9 @@
   text-align: center; border-bottom: 2px solid #6b1f26; }
 .embed-strip a { color: #f0b27a; margin-left: .6em; }
 .embed-frame { display: block; width: 100%; height: calc(100vh - 110px); border: 0; background: #132d55; }
+
+/* Danger notes (the launcher's install warning): the torn parchment of the lore fragments, without the icon. */
+.hint.hint-danger { border-radius: 0; color: #33261a; }
+.hint.hint-danger::before { left: 0; top: 0; font-size: inherit; line-height: normal; }
+.content .hint.hint-danger h2, .content .hint.hint-danger h3 { font-size: 1.25em; color: #5a1a20; }
+@media (max-width: 520px) { .hint.hint-danger { padding-left: 1.2em; } .hint.hint-danger::before { left: 0; } }
