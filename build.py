@@ -1225,16 +1225,25 @@ def build_lang(lang, src: Path, out: Path, pair_seals: dict | None = None):
                 rules["items"].insert(0, rp)
                 break
 
-    # The launcher guide is its own entry in the top menu, out of « Le projet », so it is easy to find.
+    # The launcher guide has its own entry at the end of the top menu, so it is easy to find:
+    # a single page leaves « Le projet » and stands alone; a group of pages becomes a dropdown.
     for g in list(tree):
-        lnode = next((it for it in g.get("items", []) if "launcher" in it["id"]), None) if "group" in g and not g.get("foot") else None
-        if lnode:
+        if "group" not in g or g.get("foot"):
+            continue
+        lnode = next((it for it in g["items"] if "launcher" in it["id"]), None)
+        if not lnode:
+            continue
+        if g is project:
             g["items"].remove(lnode)
             lnode["title"] = CHROME[lang]["launcher"]
             tree.append(lnode)
             if not g["items"]:
                 tree.remove(g)
-            break
+        else:
+            tree.remove(g)
+            g["group"] = CHROME[lang]["launcher"]
+            tree.append(g)
+        break
 
     launcher = next((it["slug"] + ".html" for it in pages if "launcher" in it["md"].lower()), "")
     return {"tree": tree, "foot": foot, "texts": texts, "pages": pages, "extra": extra, "missing": missing_src,
