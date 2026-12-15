@@ -231,6 +231,9 @@
 .home-start .steps li { margin: 0 !important; background: rgba(255, 255, 255, .45); border-color: rgba(74, 53, 32, .25); }
 .home-start .steps li::before { background: var(--civ-principale); color: var(--civ-clair); }
 .civ .content .home-start .steps > li::before { left: 14px; top: 12px; width: 34px; height: 34px; transform: none; box-shadow: none; }
+/* Start steps: number centred on top, text below, justified between the same left and right edges. */
+.home-start .steps li { padding: 14px 18px 16px; text-align: justify; hyphens: auto; }
+.civ .content .home-start .steps > li::before { position: static; margin: 0 auto 10px; }
 .home-cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .home-cards .card { border-top: 4px solid var(--civ-accent); }
 .home-links + hr, .home-start + hr { margin-top: 2em; }
