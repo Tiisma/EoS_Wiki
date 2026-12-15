@@ -1253,7 +1253,15 @@ def build_lang(lang, src: Path, out: Path, pair_seals: dict | None = None):
 
 def write_lang(lang, res, out: Path, other: dict):
     tree = res["tree"] + res["foot"]
+    # The launcher pages open with a switch between them, so each one leads to the other at a glance.
+    lgroup = next((g for g in res["tree"] if g.get("group") == CHROME[lang]["launcher"]), None)
+    lslugs = [it["id"] for it in lgroup["items"]] if lgroup else []
     for p in res["built"]:
+        if p["slug"] in lslugs and len(lslugs) > 1:
+            switch = ('<nav class="page-switch" aria-label="' + E(CHROME[lang]["launcher"]) + '">' + "".join(
+                f'<a href="{E(it["url"])}"' + (' aria-current="page"' if it["id"] == p["slug"] else "") + f'>{E(it["title"])}</a>'
+                for it in lgroup["items"]) + "</nav>")
+            p["content"] = re.sub(r"(</h1>)", lambda m: m.group(1) + "\n" + switch, p["content"], count=1)
         frame = chrome(lang, p["slug"], tree, res["foot"], other.get(p["slug"]), res["launcher"], p["home"], bool(p["hero"]))
         (out / lang / p["file"]).write_text(
             page_html(lang, p["slug"], p["title"], p["class"], p["content"].replace(SITE_URL, "../"), frame, p.get("scripts", ""), p["hero"]),

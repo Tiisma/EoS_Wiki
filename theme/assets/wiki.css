@@ -267,3 +267,15 @@
 .hint.hint-danger::before { left: 0; top: 0; font-size: inherit; line-height: normal; }
 .content .hint.hint-danger h2, .content .hint.hint-danger h3 { font-size: 1.25em; color: #5a1a20; }
 @media (max-width: 520px) { .hint.hint-danger { padding-left: 1.2em; } .hint.hint-danger::before { left: 0; } }
+
+/* Launcher pages: a two-way switch under the title. */
+.page-switch { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 1.2em 0 1.6em; }
+.page-switch a { padding: .55em 1.2em; border: 1px solid rgba(107, 31, 38, .45); border-radius: 6px; color: #5a1a20 !important; text-decoration: none; background: rgba(255, 255, 255, .35); }
+.page-switch a:hover { background: rgba(255, 255, 255, .7); }
+.page-switch a:focus-visible { outline: 2px solid var(--civ-principale, #6b1f26); outline-offset: 2px; }
+.page-switch a[aria-current] { background: var(--civ-principale, #6b1f26); border-color: var(--civ-principale, #6b1f26); color: #f6ecd3 !important; }
+/* Success notes (rendered as hint-tip) (the launcher's anonymous data): the same torn parchment as the danger notes. */
+.hint.hint-tip { border-radius: 0; color: #33261a; }
+.hint.hint-tip::before { left: 0; top: 0; font-size: inherit; line-height: normal; }
+.content .hint.hint-tip h2, .content .hint.hint-tip h3 { font-size: 1.25em; color: #5a1a20; }
+@media (max-width: 520px) { .hint.hint-tip { padding-left: 1.2em; } .hint.hint-tip::before { left: 0; } }
