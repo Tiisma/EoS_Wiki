@@ -778,68 +778,75 @@ def copy_ilsharans(out: Path):
     return len(known)
 
 
-# Hidden civilisations: lore in preparation, online in French only, reachable only by its link. No menu entry,
-# no link from the site, not in the search, and robots are asked not to index it. The key in the address keeps
-# it from being guessed; the repository is public, so the pages can still be read there.
+# Hidden civilisations: lore in preparation, reachable only by its link, in each language whose pages exist.
+# No menu entry, no link from the site, not in the search, and robots are asked not to index it. The key in the
+# address keeps it from being guessed; the repository is public, so the pages can still be read there.
+_HARTHINGS = HERE.parent.parent / "conception" / "lore" / "harthings"
 HIDDEN_CIVS = {
-    "harthings": {"key": "337ef13ead6d", "src": HERE.parent.parent / "conception" / "lore" / "harthings" / "html",
-                  "strip": "Les Harthings : civilisation en préparation.", "back": "Accueil des Harthings"},
+    "harthings": {"key": "337ef13ead6d", "src": {"fr": _HARTHINGS / "html", "en": _HARTHINGS / "html-en"},
+                  "strip": {"fr": "Les Harthings : civilisation en préparation.",
+                            "en": "The Harthings: civilisation in preparation."},
+                  "back": {"fr": "Accueil des Harthings", "en": "Harthings home"}},
 }
 NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 _HID = {}
 
 
-def hidden_pages(name):
-    """The pages of a hidden civilisation, in reading order (sheet, wiki home, wiki pages), French only."""
-    if name not in _HID:
+def hidden_pages(name, lang="fr"):
+    """The pages of a hidden civilisation in one language, in reading order (sheet, wiki home, wiki pages).
+    A page has the same slug in both languages, so the language switch goes from one to the other."""
+    if (name, lang) not in _HID:
         c, pages = HIDDEN_CIVS[name], []
-        if c["src"].is_dir():
-            rels = sorted(p.relative_to(c["src"]).as_posix() for p in c["src"].rglob("*.html"))
+        src = c["src"].get(lang)
+        if src and src.is_dir():
+            rels = sorted(p.relative_to(src).as_posix() for p in src.rglob("*.html"))
             rels.sort(key=lambda r: (r != "fiche.html", r != "wiki/00-accueil.html", r))
             for rel in rels:
-                page = (c["src"] / rel).read_text(encoding="utf-8")
+                page = (src / rel).read_text(encoding="utf-8")
                 m = re.search(r"<title>(.*?)</title>", page, re.S)
                 title = html.unescape(m.group(1)).split(" · ")[0].strip() if m else rel
                 slug = f'{name}-{c["key"]}-' + rel[:-len(".html")].replace("/", "-")
-                pages.append({"rel": rel, "slug": slug, "title": title, "html": page, "lang": "fr"})
-        _HID[name] = pages
-    return _HID[name]
+                pages.append({"rel": rel, "slug": slug, "title": title, "html": page, "lang": lang})
+        _HID[(name, lang)] = pages
+    return _HID[(name, lang)]
 
 
 def copy_hidden(out: Path, name):
-    """Copies the pages to civilisations/<name>-<key>/fr/; their links open the framed pages (target _top)."""
-    c = HIDDEN_CIVS[name]
-    known = {p["rel"]: p["slug"] for p in hidden_pages(name)}
-    for p in hidden_pages(name):
-        rel = p["rel"]
-        up = "../" * (rel.count("/") + 3)
+    """Copies the pages to civilisations/<name>-<key>/<lang>/; their links open the framed pages (target _top)."""
+    c, total = HIDDEN_CIVS[name], {}
+    for lang in c["src"]:
+        known = {p["rel"]: p["slug"] for p in hidden_pages(name, lang)}
+        for p in hidden_pages(name, lang):
+            rel = p["rel"]
+            up = "../" * (rel.count("/") + 3)
 
-        def link(m):
-            attrs, href = m.group(1), m.group(2)
-            if re.match(r"[a-z]+:|//", href):
-                return m.group(0)
-            path, _, frag = href.partition("#")
-            target = posixpath.normpath(posixpath.join(posixpath.dirname(rel), path)) if path else rel
-            if target not in known:
-                return m.group(0)
-            return f'<a{attrs}href="{up}fr/{known[target]}.html' + (f"#{frag}" if frag else "") + '" target="_top"'
-        page = re.sub(r'<a(\s[^>]*?)href="([^"]*)"', link, p["html"])
-        page = page.replace("<head>", "<head>\n" + NOINDEX, 1)
-        dest = out / "civilisations" / f'{name}-{c["key"]}' / "fr" / rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(page, encoding="utf-8", newline="\n")
-    return len(known)
+            def link(m):
+                attrs, href = m.group(1), m.group(2)
+                if re.match(r"[a-z]+:|//", href):
+                    return m.group(0)
+                path, _, frag = href.partition("#")
+                target = posixpath.normpath(posixpath.join(posixpath.dirname(rel), path)) if path else rel
+                if target not in known:
+                    return m.group(0)
+                return f'<a{attrs}href="{up}{lang}/{known[target]}.html' + (f"#{frag}" if frag else "") + '" target="_top"'
+            page = re.sub(r'<a(\s[^>]*?)href="([^"]*)"', link, p["html"])
+            page = page.replace("<head>", "<head>\n" + NOINDEX, 1)
+            dest = out / "civilisations" / f'{name}-{c["key"]}' / lang / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(page, encoding="utf-8", newline="\n")
+        total[lang] = len(known)
+    return total
 
 
 def hidden_embed_html(name, p, frame):
     """One hidden page inside the site frame, like the Ilsharan example, with a strip back to its home."""
-    c = HIDDEN_CIVS[name]
-    home = next((q["slug"] for q in hidden_pages(name) if q["rel"] == "wiki/00-accueil.html"), p["slug"])
-    page = embed_html("fr", p, frame)
+    c, lang = HIDDEN_CIVS[name], p["lang"]
+    home = next((q["slug"] for q in hidden_pages(name, lang) if q["rel"] == "wiki/00-accueil.html"), p["slug"])
+    page = embed_html(lang, p, frame)
     page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + NOINDEX, 1)
     page = re.sub(r'<p class="embed-strip">.*?</p>',
-                  lambda m: f'<p class="embed-strip">{E(c["strip"])} <a href="{home}.html">{E(c["back"])}</a></p>', page, count=1, flags=re.S)
-    return page.replace("../civilisations/ilsharans/fr/", f'../civilisations/{name}-{c["key"]}/fr/', 1)
+                  lambda m: f'<p class="embed-strip">{E(c["strip"][lang])} <a href="{home}.html">{E(c["back"][lang])}</a></p>', page, count=1, flags=re.S)
+    return page.replace(f"../civilisations/ilsharans/{lang}/", f'../civilisations/{name}-{c["key"]}/{lang}/', 1)
 
 
 # Fits the frame to the page it shows (same origin on the web; a local file:// copy keeps a scrolling frame),
@@ -1367,6 +1374,11 @@ def main():
     pairs_fr["civilisation-ilsharans"] = "civilisation-ilsharans"
     for p in ilsharan_pages():
         pairs_fr[p["slug"]] = p["slug"]
+    for name in HIDDEN_CIVS:  # only the pages that exist in both languages switch
+        en_hidden = {q["slug"] for q in hidden_pages(name, "en")}
+        for p in hidden_pages(name, "fr"):
+            if p["slug"] in en_hidden:
+                pairs_fr[p["slug"]] = p["slug"]
     pairs_en = {e: f for f, e in pairs_fr.items()}
 
     for lang, res, other in (("fr", fr, pairs_fr), ("en", en, pairs_en)):
@@ -1374,11 +1386,10 @@ def main():
         for p in ilsharan_pages(lang):
             frame = chrome(lang, p["slug"], res["tree"] + res["foot"], res["foot"], other.get(p["slug"]), res["launcher"], False, True)
             (out / lang / f'{p["slug"]}.html').write_text(embed_html(lang, p, frame), encoding="utf-8", newline="\n")
-        if lang == "fr":
-            for name in HIDDEN_CIVS:
-                for p in hidden_pages(name):
-                    frame = chrome(lang, p["slug"], res["tree"] + res["foot"], res["foot"], None, res["launcher"], False, True)
-                    (out / lang / f'{p["slug"]}.html').write_text(hidden_embed_html(name, p, frame), encoding="utf-8", newline="\n")
+        for name in HIDDEN_CIVS:
+            for p in hidden_pages(name, lang):
+                frame = chrome(lang, p["slug"], res["tree"] + res["foot"], res["foot"], other.get(p["slug"]), res["launcher"], False, True)
+                (out / lang / f'{p["slug"]}.html').write_text(hidden_embed_html(name, p, frame), encoding="utf-8", newline="\n")
         if ilsharan_pages():
             (out / lang / "search-more.js").write_text(ilsharan_search(lang), encoding="utf-8", newline="\n")
         data = {"lang": lang, "tree": res["tree"] + res["foot"], "text": res["texts"]}

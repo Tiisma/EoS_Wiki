@@ -1,0 +1,6786 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The word hoard · The Harthings</title>
+<style>
+/* Thème « Sous le blanc, le bleu » : jaune des briques, blanc du sel, bleu de l'argile cuite. */
+:root {
+  --salt: #f6f0e2;
+  --salt-deep: #ebe0c8;
+  --honey: #d8a748;
+  --honey-dark: #a8772a;
+  --cobalt: #1f4a86;
+  --cobalt-deep: #132d55;
+  --lapis: #2c5fa8;
+  --ink: #2e2318;
+  --ochre: #9a5b2a;
+  --clay: #c99f66;
+  --wool: #3a2a22;
+  --serif: "Palatino Linotype", "Book Antiqua", Palatino, "Iowan Old Style", Georgia, serif;
+  --star-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%231f4a86' stroke='%23d8a748' stroke-width='5' stroke-linejoin='round'%3E%3Crect x='20' y='20' width='60' height='60'/%3E%3Crect x='20' y='20' width='60' height='60' transform='rotate(45 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='13' fill='none' stroke='%23d8a748' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23d8a748'/%3E%3C/svg%3E");
+  --star-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%231f4a86'%3E%3Crect x='22' y='22' width='56' height='56'/%3E%3Crect x='22' y='22' width='56' height='56' transform='rotate(45 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='10' fill='%23d8a748'/%3E%3C/svg%3E");
+  --chevrons: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Crect width='24' height='14' fill='%23d8a748'/%3E%3Cpath d='M0 10 L6 4 L12 10 L18 4 L24 10' fill='none' stroke='%231f4a86' stroke-width='2.6'/%3E%3C/svg%3E");
+  --bricks-yellow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='24'%3E%3Crect width='64' height='24' fill='%23a8772a'/%3E%3Crect x='1' y='1' width='62' height='10' fill='%23d9a94e'/%3E%3Crect x='-31' y='13' width='62' height='10' fill='%23cf9d42'/%3E%3Crect x='33' y='13' width='62' height='10' fill='%23dcae55'/%3E%3C/svg%3E");
+  --bricks-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='40'%3E%3Crect width='96' height='40' fill='%230f2546'/%3E%3Crect x='1.5' y='1.5' width='45' height='17' fill='%231f4a86'/%3E%3Crect x='49.5' y='1.5' width='45' height='17' fill='%231c4480'/%3E%3Crect x='-22.5' y='21.5' width='45' height='17' fill='%23204d8c'/%3E%3Crect x='25.5' y='21.5' width='45' height='17' fill='%231a427b'/%3E%3Crect x='73.5' y='21.5' width='45' height='17' fill='%23204d8c'/%3E%3C/svg%3E");
+  --stars-scatter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='384' height='320'%3E%3Cg fill='none' stroke='%23d8a748' stroke-width='2' opacity='.55'%3E%3Cg transform='translate(96 80)'%3E%3Crect x='-14' y='-14' width='28' height='28'/%3E%3Crect x='-14' y='-14' width='28' height='28' transform='rotate(45)'/%3E%3C/g%3E%3Cg transform='translate(288 240)'%3E%3Crect x='-14' y='-14' width='28' height='28'/%3E%3Crect x='-14' y='-14' width='28' height='28' transform='rotate(45)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --salt-crystals: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='%23e4d7bb' opacity='.6'%3E%3Crect x='10' y='12' width='4' height='4' transform='rotate(45 12 14)'/%3E%3Crect x='40' y='38' width='3' height='3' transform='rotate(45 41.5 39.5)'/%3E%3Crect x='46' y='8' width='2' height='2'/%3E%3Crect x='20' y='46' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--cobalt-deep); }
+
+body {
+  margin: 0;
+  padding: 48px 16px;
+  min-height: 100vh;
+  background-image: var(--stars-scatter), var(--bricks-blue);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.72;
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: var(--salt);
+  background-image: var(--salt-crystals);
+  box-shadow: 0 0 0 6px var(--honey-dark), 0 0 0 8px var(--cobalt-deep), 0 18px 50px rgba(0, 0, 0, .55);
+}
+
+/* Frise d'en-tête : briques jaunes, bandeau, chevrons des canaux. */
+.bricks { height: 24px; background: var(--bricks-yellow); }
+.chevrons { height: 14px; background: var(--chevrons) repeat-x; }
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 32px;
+  background: linear-gradient(180deg, #24548f, var(--cobalt) 55%, #193d70);
+  border-top: 2px solid var(--honey-dark);
+  border-bottom: 2px solid var(--honey-dark);
+}
+.banner .emblem {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  background: var(--star-gold) center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .4));
+}
+.banner-text { display: flex; flex-direction: column; line-height: 1.2; }
+.banner .people {
+  color: #f3dc9e;
+  font-size: 1.5em;
+  font-variant: small-caps;
+  letter-spacing: .18em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+}
+.banner .motto { color: #c9d7ee; font-style: italic; letter-spacing: .06em; }
+.banner .motto-trad { color: #8fa6c8; font-size: .74em; font-style: italic; letter-spacing: .04em; }
+
+.crumbs {
+  padding: 10px 48px 0;
+  font-size: .82em;
+  font-variant: small-caps;
+  letter-spacing: .08em;
+  color: var(--ochre);
+}
+.crumbs a { color: var(--cobalt); text-decoration: none; border: 0; }
+.crumbs a:hover { text-decoration: underline; background: none; }
+.crumbs .sep { margin: 0 .5em; color: var(--honey-dark); }
+
+.content { padding: 12px 64px 40px; }
+
+/* Titres */
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: normal; line-height: 1.25; }
+
+h1 {
+  margin: 28px 0 32px;
+  text-align: center;
+  color: var(--cobalt-deep);
+  font-size: 2.3em;
+  font-variant: small-caps;
+  letter-spacing: .08em;
+}
+h1::before {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 14px;
+  background: var(--star-gold) center / contain no-repeat;
+}
+h1::after {
+  content: "";
+  display: block;
+  width: 216px;
+  height: 14px;
+  margin: 16px auto 0;
+  background: var(--chevrons) repeat-x;
+  border-radius: 2px;
+}
+
+h2 {
+  margin: 2.2em 0 .8em;
+  padding-bottom: .3em;
+  color: var(--cobalt);
+  font-size: 1.6em;
+  letter-spacing: .03em;
+  border-bottom: 2px solid var(--honey);
+  box-shadow: 0 3px 0 -1px var(--salt), 0 4px 0 -1px rgba(168, 119, 42, .35);
+}
+h2::before {
+  content: "";
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  margin-right: .45em;
+  vertical-align: -.05em;
+  background: var(--star-small) center / contain no-repeat;
+}
+
+h3 {
+  margin: 1.8em 0 .5em;
+  color: var(--ochre);
+  font-size: 1.12em;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+h4 { margin: 1.5em 0 .4em; color: var(--cobalt); font-style: italic; font-size: 1.05em; }
+
+p { margin: 0 0 1em; }
+strong { color: #4a2c14; }
+
+a {
+  color: var(--cobalt);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--lapis);
+}
+a:hover { color: var(--cobalt-deep); background: rgba(216, 167, 72, .25); border-bottom-style: solid; }
+
+/* Liens du lexique : définition au survol */
+a.lex { color: inherit; border-bottom: 1px dotted var(--cobalt); }
+a.lex:hover { color: var(--cobalt-deep); background: rgba(216, 167, 72, .22); }
+.lex-tip {
+  position: fixed;
+  z-index: 1000;
+  max-width: 300px;
+  padding: .55em .8em;
+  color: #f3e7cc;
+  background: var(--cobalt-deep);
+  border: 1px solid var(--honey);
+  border-radius: 3px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .3);
+  font-family: var(--serif);
+  font-size: .8rem;
+  line-height: 1.45;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.lex-tip.show { opacity: 1; }
+
+/* Listes : cristaux de sel */
+ul { list-style: none; padding-left: 1.4em; }
+ul > li { position: relative; margin: .25em 0; }
+ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.05em;
+  top: .62em;
+  width: .42em;
+  height: .42em;
+  background: var(--cobalt);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 2px var(--salt), 0 0 0 3px var(--honey);
+}
+ol { padding-left: 1.6em; }
+ol > li { margin: .25em 0; }
+ol > li::marker { color: var(--ochre); font-weight: bold; }
+
+hr {
+  height: 14px;
+  margin: 2.5em auto;
+  width: 60%;
+  border: 0;
+  background: var(--chevrons) repeat-x;
+}
+
+/* Citations simples : dictons et paroles */
+blockquote {
+  margin: 1.4em 0;
+  padding: .9em 1.3em;
+  background: rgba(255, 255, 255, .55);
+  border-left: 5px solid var(--cobalt);
+  box-shadow: inset 0 0 0 1px var(--salt-deep);
+}
+blockquote p:last-child { margin-bottom: 0; }
+blockquote .source {
+  display: block;
+  margin-top: .45em;
+  font-size: .85em;
+  font-style: normal;
+  font-variant: small-caps;
+  letter-spacing: .06em;
+  color: var(--ochre);
+  text-align: right;
+}
+blockquote.grave .source, blockquote.chante .source { text-align: center; }
+blockquote .source::before { content: "— "; }
+
+/* Gravé : la tablette d'argile cuite des Murs */
+.tablet {
+  width: 88%;
+  margin: 2em auto;
+}
+blockquote.grave {
+  margin: 0;
+  padding: 1.8em 2.4em 1.6em;
+  text-align: center;
+  color: #2a1204;
+  font-size: 1.04em;
+  background-color: #bd7f4e;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Ccircle cx='71.2' cy='33.2' r='0.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='180.7' cy='20.7' r='1.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='200.1' cy='47.2' r='0.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='92.0' cy='52.9' r='1.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='13.0' cy='124.4' r='0.8' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='208.5' cy='127.0' r='1.2' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='214.8' cy='10.2' r='0.8' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='92.2' cy='119.0' r='1.6' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='123.3' cy='150.0' r='0.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='125.7' cy='41.3' r='0.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='156.7' cy='124.2' r='1.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='109.2' cy='117.0' r='1' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='128.8' cy='99.7' r='1' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='174.8' cy='153.8' r='0.8' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='126.4' cy='115.5' r='1' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='63.3' cy='215.6' r='0.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='92.0' cy='166.6' r='0.8' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='92.8' cy='211.6' r='0.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='126.1' cy='192.6' r='1' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='153.0' cy='130.8' r='1.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='15.1' cy='20.6' r='1' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='153.3' cy='14.3' r='1' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='218.5' cy='180.8' r='1' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='195.1' cy='76.3' r='1.2' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='37.0' cy='25.8' r='0.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='169.0' cy='28.5' r='0.8' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='86.0' cy='191.7' r='0.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='98.8' cy='120.9' r='0.8' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='190.1' cy='61.3' r='1.2' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='150.2' cy='83.7' r='0.8' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='18.3' cy='33.3' r='0.8' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='106.7' cy='129.6' r='1' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='0.9' cy='92.2' r='1' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='124.6' cy='209.7' r='1.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='144.1' cy='162.8' r='1.2' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='86.3' cy='87.8' r='0.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='139.5' cy='13.7' r='0.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='96.9' cy='24.2' r='1.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='22.5' cy='124.7' r='1.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='208.8' cy='135.0' r='0.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='135.1' cy='32.7' r='1' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='132.5' cy='104.3' r='0.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='218.5' cy='102.5' r='1.2' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='18.9' cy='22.5' r='1' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='105.3' cy='152.3' r='1.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='45.1' cy='209.4' r='1' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='151.8' cy='201.1' r='1.6' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='215.3' cy='189.9' r='1' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='80.7' cy='36.7' r='0.8' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='119.1' cy='110.6' r='0.8' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='178.5' cy='216.7' r='0.8' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='180.0' cy='162.8' r='0.8' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='113.9' cy='78.2' r='0.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='173.8' cy='103.9' r='0.8' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='210.4' cy='98.4' r='1' fill='%235a2a10' opacity='.7'/%3E%3Ccircle cx='17.7' cy='22.5' r='1.2' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='74.3' cy='106.2' r='1.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='105.5' cy='143.7' r='0.6' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='200.2' cy='172.1' r='0.8' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='195.6' cy='95.5' r='1' fill='%23f2d2a8' opacity='.7'/%3E%3Ccircle cx='176.2' cy='213.8' r='1.2' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='88.3' cy='208.3' r='0.8' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='218.5' cy='6.1' r='1.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='177.4' cy='32.2' r='1.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='144.6' cy='77.1' r='1.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='28.8' cy='3.1' r='0.6' fill='%23e8c090' opacity='.7'/%3E%3Ccircle cx='164.9' cy='30.6' r='0.8' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='6.2' cy='46.8' r='1.6' fill='%23f6dcb6' opacity='.7'/%3E%3Ccircle cx='168.0' cy='71.7' r='1.6' fill='%233e1a08' opacity='.7'/%3E%3Ccircle cx='183.5' cy='13.4' r='1' fill='%233e1a08' opacity='.7'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22  0 0 0 0 .09  0 0 0 0 .02  0 0 0 1.6 -.75'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .85  0 0 0 0 .66  0 0 0 1.5 -.78'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .15  0 0 0 0 .05  0 0 0 .9 -.35'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(0 2%, 1.5% 0, 34% .6%, 67% 0, 98.6% .4%, 100% 3%, 99.5% 48%, 100% 96%, 98% 100%, 62% 99.3%, 28% 100%, 1.2% 99.4%, 0 95%, .5% 50%);
+  box-shadow: inset 0 0 0 2px rgba(90, 40, 12, .35);
+}
+blockquote.grave p { text-wrap: balance; }
+blockquote.grave em { font-style: normal; letter-spacing: .03em; }
+blockquote.grave .source { color: #3e1606; }
+
+/* Chanté : l'étoffe de laine des Routes */
+blockquote.chante {
+  position: relative;
+  text-align: center;
+  padding: 1.5em 1.6em 1.3em;
+  color: #f0e4c8;
+  background-color: var(--wool);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .035) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, .12) 0 2px, transparent 2px 5px);
+  border: 0;
+  box-shadow: 0 6px 14px rgba(20, 10, 5, .35);
+}
+blockquote.chante::before,
+blockquote.chante::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, #8b3a1e 0 12px, var(--honey) 12px 16px, var(--cobalt) 16px 28px, var(--honey) 28px 32px);
+}
+blockquote.chante::before { top: 0; }
+blockquote.chante::after { bottom: 0; }
+blockquote.chante strong { color: #f3d68f; }
+blockquote.chante .source { color: #d8b77a; }
+blockquote.chante a { color: #f3d68f; border-bottom-color: #f3d68f; }
+
+/* Tableaux : en-tête d'argile bleue cuite */
+table {
+  display: block;
+  overflow-x: auto;
+  margin: 1.5em 0;
+  border-collapse: collapse;
+  font-size: .92em;
+  line-height: 1.5;
+  border: 2px solid var(--honey-dark);
+}
+th {
+  padding: .6em .9em;
+  color: #f3dc9e;
+  background: linear-gradient(180deg, #2a5a9c, var(--cobalt));
+  font-weight: normal;
+  font-variant: small-caps;
+  letter-spacing: .08em;
+  text-align: left;
+  border: 1px solid var(--cobalt-deep);
+}
+td { padding: .5em .9em; vertical-align: top; border: 1px solid #d9c9a6; }
+tbody tr:nth-child(odd) { background: rgba(255, 255, 255, .6); }
+tbody tr:nth-child(even) { background: rgba(216, 167, 72, .12); }
+
+code { padding: .1em .35em; background: var(--salt-deep); border-radius: 3px; font-size: .88em; }
+
+/* Pages précédente et suivante : les étapes de la route */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 48px 28px;
+}
+.pager a {
+  flex: 1 1 0;
+  max-width: 48%;
+  padding: .7em 1em;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .6);
+  border: 1px solid var(--honey);
+  border-radius: 4px;
+  line-height: 1.35;
+}
+.pager a:hover { background: rgba(216, 167, 72, .25); border-color: var(--honey-dark); }
+.pager .label {
+  display: block;
+  font-size: .75em;
+  font-variant: small-caps;
+  letter-spacing: .1em;
+  color: var(--ochre);
+}
+.pager .title { color: var(--cobalt); }
+.pager .next { margin-left: auto; text-align: right; }
+
+@media (max-width: 700px) {
+  body { padding: 0; font-size: 17px; }
+  .page { box-shadow: none; }
+  .content { padding: 8px 22px 30px; }
+  .crumbs, .pager { padding-left: 22px; padding-right: 22px; }
+  .banner { padding: 12px 18px; }
+  h1 { font-size: 1.8em; }
+  .pager { flex-direction: column; }
+  .pager a { max-width: none; }
+}
+
+@media print {
+  html, body { background: #fff; padding: 0; }
+  .page { box-shadow: none; }
+  .pager, .crumbs { display: none; }
+  blockquote.chante { color: var(--ink); background: #f1e9d8; }
+  blockquote.chante strong { color: #4a2c14; }
+}
+
+/* Prières bilingues : français à gauche, ilsharan à droite */
+blockquote.bilingue table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin: 0;
+  font-size: 1em;
+  border: 0;
+  background: transparent;
+}
+blockquote.bilingue th {
+  padding: 0 .9em .5em;
+  color: var(--ochre);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  font-size: .78em;
+}
+blockquote.bilingue td {
+  padding: .12em .9em;
+  border: 0;
+  background: transparent;
+}
+blockquote.bilingue tbody tr:nth-child(n) { background: transparent; }
+blockquote.bilingue td:empty { height: .9em; padding: 0; }
+blockquote.bilingue th:first-child,
+blockquote.bilingue td:first-child { border-right: 1px solid rgba(30, 75, 140, .35); }
+blockquote.bilingue td:last-child { color: var(--cobalt-deep); }
+blockquote.bilingue td:last-child em { letter-spacing: .02em; }
+blockquote.bilingue.grave th { color: #3e1606; }
+blockquote.bilingue.grave td:first-child,
+blockquote.bilingue.grave th:first-child { border-right-color: rgba(60, 22, 6, .45); }
+blockquote.bilingue.grave td:last-child { color: #3e1606; }
+blockquote.bilingue.chante th { color: #d8b77a; }
+blockquote.bilingue.chante td:first-child,
+blockquote.bilingue.chante th:first-child { border-right-color: rgba(243, 214, 143, .4); }
+blockquote.bilingue.chante td:last-child { color: #f3d68f; }
+@media (max-width: 640px) {
+  blockquote.bilingue td { padding: .12em .45em; }
+}
+
+/* Citation en ilsharan, traduction française discrète dessous */
+.ilsharan, blockquote .ilsharan {
+  font-style: italic;
+  font-size: 1.08em;
+  letter-spacing: .02em;
+  color: var(--cobalt-deep);
+}
+.trad, blockquote .trad {
+  display: inline-block;
+  margin-top: .25em;
+  font-size: .86em;
+  font-style: italic;
+  color: #6f6a62;
+}
+blockquote.grave .ilsharan { color: #2a1204; }
+blockquote.grave .trad { color: #4e2a12; }
+blockquote.chante .ilsharan { color: #f3e6c4; }
+blockquote.chante .trad { color: #cdbb98; }
+.ilsharan { font-style: italic; color: var(--cobalt-deep); }
+.trad-bloc { display: inline; margin-left: .3em; }
+td .trad-bloc { display: block; margin: .1em 0 0; }
+td .ilsharan { font-size: 1em; }
+td .trad { font-size: .84em; }
+
+/* Thème des Harthings « Mer froide et argent » (choisi le 2026-12-22) : surcouche de ilsharans.css, chargée après elle.
+   Source : themes_harthings.py (thème « mer »). Ancien thème : themes-harthings/anciens/.
+   Couleurs, fonds, bandeaux et emblème seulement ; aucune règle de mise en page. */
+:root {
+  --salt: #e9eceb; --salt-deep: #cfd7d6; --honey: #9fb3b4; --honey-dark: #22393b;
+  --cobalt: #b12f1d; --cobalt-deep: #621a10; --lapis: #cf4a30; --ink: #1f2627;
+  --ochre: #2f5b5d; --clay: #9aa9a8; --wool: #1c2c2e;
+  --star-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='a' cx='.35' cy='.3' r='.8'%3E%3Cstop stop-color='%23ffffff'/%3E%3Cstop offset='.6' stop-color='%23c3cfcf'/%3E%3Cstop offset='1' stop-color='%237f9293'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='44' fill='url(%23a)' stroke='%2322393b' stroke-width='3'/%3E%3Ccircle cx='50' cy='50' r='36' fill='none' stroke='%236f8384' stroke-width='2' stroke-dasharray='2 4'/%3E%3Cg fill='none' stroke='%23b12f1d' stroke-width='5' stroke-linecap='round'%3E%3Ccircle cx='50' cy='50' r='18'/%3E%3Cpath d='M50 32Q62 44 50 50Q38 56 50 68M32 50Q44 38 50 50Q56 62 68 50'/%3E%3C/g%3E%3C/svg%3E");
+  --star-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23b12f1d' stroke-width='12' stroke-linecap='round'%3E%3Ccircle cx='50' cy='50' r='34'/%3E%3Cpath d='M50 16Q72 38 50 50Q28 62 50 84'/%3E%3C/g%3E%3C/svg%3E");
+  --chevrons: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Crect width='28' height='14' fill='%2322393b'/%3E%3Cpath d='M0 10C7 2 14 2 14 8C14 12 10 12 10 9M14 10C21 2 28 2 28 8C28 12 24 12 24 9' fill='none' stroke='%23dfe8e7' stroke-width='2'/%3E%3C/svg%3E");
+  --bricks-yellow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='24' viewBox='0 0 64 24'%3E%3Crect width='64' height='24' fill='%234a5f60'/%3E%3Cg fill='%238fa2a2'%3E%3Cellipse cx='8' cy='12' rx='7' ry='5'/%3E%3Cellipse cx='24' cy='9' rx='8' ry='5'/%3E%3Cellipse cx='40' cy='14' rx='7' ry='6'/%3E%3Cellipse cx='56' cy='10' rx='7' ry='5'/%3E%3C/g%3E%3Cg fill='%23b3c2c1'%3E%3Cellipse cx='6' cy='10' rx='3' ry='2'/%3E%3Cellipse cx='38' cy='12' rx='3' ry='2'/%3E%3C/g%3E%3C/svg%3E");
+  --bricks-blue: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60' viewBox='0 0 160 60'%3E%3Crect width='160' height='60' fill='%231c2e30'/%3E%3Cg fill='none' stroke='%23263c3e' stroke-width='3'%3E%3Cpath d='M0 20Q20 8 40 20T80 20T120 20T160 20M0 50Q20 38 40 50T80 50T120 50T160 50'/%3E%3C/g%3E%3C/svg%3E");
+  --stars-scatter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='384' height='352' viewBox='0 0 384 352'%3E%3Cg fill='none' stroke='%235d7677' stroke-width='2' opacity='.6'%3E%3Cpath d='M80 90Q90 80 100 90Q110 80 120 90'/%3E%3Cpath d='M270 260Q280 250 290 260Q300 250 310 260'/%3E%3C/g%3E%3C/svg%3E");
+  --salt-crystals: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='%23dde3e2'%3E%3Ccircle cx='14' cy='18' r='1.6'/%3E%3Ccircle cx='62' cy='52' r='1.2'/%3E%3Ccircle cx='38' cy='78' r='1'/%3E%3C/g%3E%3C/svg%3E");
+}
+html { background: #121d1f; }
+.page { box-shadow: 0 0 0 6px var(--honey-dark), 0 0 0 8px #121d1f, 0 18px 50px rgba(0, 0, 0, .6); }
+.banner { background: linear-gradient(180deg, #3a6366, #2f5254 55%, #1e3638); }
+.banner .people { color: #f1f4f2; }
+.banner .motto { color: #dbe8e6; }
+.banner .motto-trad { color: #a9c3c1; }
+h2 { box-shadow: 0 3px 0 -1px var(--salt), 0 4px 0 -1px rgba(0, 0, 0, .15); }
+strong { color: var(--ink); }
+a:hover, a.lex:hover, .pager a:hover { background: rgba(127, 127, 127, .16); }
+.lex-tip { color: #f3efe6; background: var(--wool); }
+tr:target td { background: rgba(127, 127, 127, .2); }
+blockquote.grave { color: #f3f5f4; background-color: #4b5a5b; background-image: none; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35); }
+blockquote.grave .source, blockquote.bilingue.grave th, blockquote.bilingue.grave td:last-child { color: #ffd0c2; }
+blockquote.grave strong, blockquote.grave a { color: #ffd0c2; }
+blockquote.grave .ilsharan { color: #f3f5f4; }
+blockquote.grave .trad { color: #ffd0c2; }
+blockquote.chante { color: #f2f2ee; }
+blockquote.chante::before,
+blockquote.chante::after { background: repeating-linear-gradient(90deg, #b12f1d 0 12px, #e9eceb 12px 16px, #e9eceb 16px 28px, #2f5254 28px 32px); }
+th { color: #f1f4f2; background: linear-gradient(180deg, #3a6366, #2f5254); }
+td { border-color: var(--salt-deep); }
+tbody tr:nth-child(even) { background: rgba(0, 0, 0, .045); }
+blockquote.bilingue th:first-child,
+blockquote.bilingue td:first-child { border-right-color: rgba(0, 0, 0, .2); }
+.trad, blockquote .trad { color: #5f625e; }
+
+
+</style>
+</head><body>
+<div class="page">
+<header>
+<div class="bricks"></div>
+<div class="banner"><a class="emblem" href="../../../../../en/harthings-337ef13ead6d-wiki-00-accueil.html" target="_top" title="Home"></a><div class="banner-text"><span class="people">The Harthings</span><span class="motto" title="Hearth and warmth">Harth and heyl</span><span class="motto-trad">Hearth and warmth</span></div></div>
+<div class="chevrons"></div>
+</header>
+<nav class="crumbs"><a href="../../../../../en/harthings-337ef13ead6d-wiki-00-accueil.html" target="_top">Home</a><span class="sep">◆</span>Language<span class="sep">◆</span>The word hoard</nav>
+<main class="content">
+<h1 id="the-word-hoard">The word hoard</h1>
+<blockquote>
+<p>&quot;Keep your words as you keep your grain: enough to see out the winter, and a little to sow.&quot;<br />
+<span class="source">What the old women tell children who talk too much</span></p>
+</blockquote>
+<p>Here are the Harthmal words heard round the fires: those of the house, the beasts, the land and the sea, the body, the law and the gods, and the small words that hold sentences together. It is not the whole language. But with these words, and the rules in <a href="../../../../../en/harthings-337ef13ead6d-wiki-langue-03-assembler-les-mots.html" target="_top">Putting words together</a>, one can say almost everything a <a href="../../../../../en/harthings-337ef13ead6d-fiche.html#mot-harthing" target="_top" class="lex" data-def="One of the hearth. Name of the people">Harthing</a> says in a day, and the rest is done by sticking two words together.</p>
+<h2 id="how-to-read-the-lists">How to read the lists</h2>
+<ul>
+<li>Each word is given <strong>in one form only</strong>. To say &quot;more than one&quot;, add <strong>-ar</strong> (<strong>-r</strong> after a vowel): <em>hest</em>, <em>hestar</em>; <em>wisa</em>, <em>wisar</em>.</li>
+<li>Verbs are given by their <strong>name in -an</strong>: <em>fáran</em> &quot;to go&quot;. From it come the four forms: <em>fár!</em>, <em>fárer</em>, <em>fárde</em>, <em>fárin</em>. Short verbs ending in <strong>-án</strong> (<em>hlán</em> &quot;to laugh&quot;, <em>slán</em> &quot;to strike&quot;) keep their root without the n: <em>hlá!</em>, <em>hláer</em>, <em>hláde</em>.</li>
+<li>Accented letters (<strong>á é í ó ú ý</strong>) are held twice as long. They do not change a word's meaning on their own, but they are not forgotten: <em>fár!</em> &quot;go!&quot; and <em>far</em> &quot;father&quot; are not the same word to a Harthing ear. See <a href="../../../../../en/harthings-337ef13ead6d-wiki-langue-02-les-sons.html" target="_top">How Harthmal sounds</a>.</li>
+<li>Harthmal has <strong>no word for the sun</strong>: one says <em>Glodfar</em>, and whoever said otherwise would pass for a stranger. For the <a href="../../../../../en/harthings-337ef13ead6d-wiki-religion-02-hringa.html" target="_top" class="lex" data-def="Hringa, the Mother of the Torque, the greatest of the gods.">Mother</a> of the Skies, one says <em>Hringa</em>.</li>
+<li>What is in brackets in a meaning, as in &quot;thread (of life)&quot;, tells in which use the word is most often heard.</li>
+</ul>
+<h2 id="from-harthmal-to-english">From Harthmal to English</h2>
+<h3 id="a">A</h3>
+<table>
+<thead>
+<tr>
+<th><a href="../../../../../en/harthings-337ef13ead6d-wiki-textes-01-la-parole-du-vagabond.html" target="_top" class="lex" data-def="The Word of the Wanderer, which each generation learns from the one before.">Word</a></th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>a</em></td>
+<td>and</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>akra</em></td>
+<td>field</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>al</em></td>
+<td>all</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>ald</em></td>
+<td>old</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>aldfar</em></td>
+<td>grandfather</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>aldmóra</em></td>
+<td>grandmother</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>aldo</em></td>
+<td>old man, old woman</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>andmalan</em></td>
+<td>to contradict</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>andwurd</em></td>
+<td>answer</td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>andwurdan</em></td>
+<td>to answer</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>ára</em></td>
+<td>oar</td>
+<td>waters</td>
+</tr>
+<tr>
+<td><em>arn</em></td>
+<td>eagle</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>átan</em></td>
+<td>to eat</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>aul</em></td>
+<td>ale</td>
+<td>table</td>
+</tr>
+<tr>
+<td><em>aura</em></td>
+<td>mud</td>
+<td>land</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b">B</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>bakk</em></td>
+<td>bank (round a field)</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>Bakkalda</em></td>
+<td>the <a href="../../../../../en/harthings-337ef13ead6d-wiki-folklore-02-ceux-du-dehors.html#the-old-woman-of-the-banks" target="_top" class="lex" data-def="The Old Woman of the Banks, who keeps the boundary stones of the fields.">Old Woman of the Banks</a></td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>bárd</em></td>
+<td>fight</td>
+<td>weapons</td>
+</tr>
+<tr>
+<td><em>bárdan</em></td>
+<td>to fight</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>bark</em></td>
+<td>boat</td>
+<td>waters</td>
+</tr>
+<tr>
+<td><em>barkwég</em></td>
+<td>the sea (image: &quot;road of boats&quot;)</td>
+<td>poet's image</td>
+</tr>
+<tr>
+<td><em>barn</em></td>
+<td>child</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>barnsbarn</em></td>
+<td>grandchild</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>baug</em></td>
+<td>ring given by a chief</td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>bélga</em></td>
+<td>bellows</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>bén</em></td>
+<td>bone</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>bendo</em></td>
+<td>captive</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>benka</em></td>
+<td>bench</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>béran</em></td>
+<td>to carry, to bear</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>berg</em></td>
+<td>hill, mountain</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>bérk</em></td>
+<td>birch</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>bérnan</em></td>
+<td>to be born</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>béro</em></td>
+<td>bearer, one who carries</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>bérs</em></td>
+<td>bear</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>béthan</em></td>
+<td>to ask</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>bétho</em></td>
+<td>beggar (&quot;one who asks&quot;)</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>bítel</em></td>
+<td>the <a href="../../../../../en/harthings-337ef13ead6d-wiki-religion-07-la-bouchee-et-les-offrandes.html#the-evening-morsel" target="_top" class="lex" data-def="The morsel: the piece thrown into the fire every evening, for the Child.">morsel</a> (evening offering)</td>
+<td>table</td>
+</tr>
+<tr>
+<td><em>bjúd</em></td>
+<td>table</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>blás</em></td>
+<td>wind</td>
+<td>weather</td>
+</tr>
+<tr>
+<td><em>bláth</em></td>
+<td>coward, cowardly</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>blaw</em></td>
+<td>blue</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>bléd</em></td>
+<td>blade</td>
+<td>weapons</td>
+</tr>
+<tr>
+<td><em>bléik</em></td>
+<td>pale</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>bléndan</em></td>
+<td>to mingle</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>bléth</em></td>
+<td>page, leaf of skin</td>
+<td>writing</td>
+</tr>
+<tr>
+<td><em>blíban</em></td>
+<td>to stay</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>blúk</em></td>
+<td>ink</td>
+<td>writing</td>
+</tr>
+<tr>
+<td><em>bókla</em></td>
+<td>book</td>
+<td>writing</td>
+</tr>
+<tr>
+<td><em>brand</em></td>
+<td>flame, blazing fire</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>brandan</em></td>
+<td>to blaze</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>brandhol</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-religion-09-les-morts.html#the-pyre" target="_top" class="lex" data-def="The pyre: all the named dead are burnt.">pyre</a></td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>Brandhwél</em></td>
+<td>the Fire-Wheel (sign)</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>brannan</em></td>
+<td>to burn</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>brékan</em></td>
+<td>to break</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>brimm</em></td>
+<td>the sea</td>
+<td>waters</td>
+</tr>
+<tr>
+<td><em>bróth</em></td>
+<td>brother</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>brúna</em></td>
+<td>well</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>búgan</em></td>
+<td>to build</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>búgra</em></td>
+<td>barley</td>
+<td>table</td>
+</tr>
+<tr>
+<td><em>bulg</em></td>
+<td>wave</td>
+<td>waters</td>
+</tr>
+<tr>
+<td><em>Bulgdótt</em></td>
+<td>the <a href="../../../../../en/harthings-337ef13ead6d-wiki-folklore-02-ceux-du-dehors.html#the-daughter-of-the-wave" target="_top" class="lex" data-def="The Daughter of the Wave, who brings lost boats home to those who left her an oar.">Daughter of the Wave</a></td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>bútn</em></td>
+<td>bottom, depths</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>bútnlaus</em></td>
+<td>bottomless</td>
+<td>quality</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d">D</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>darv</em></td>
+<td>brave</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>dauth</em></td>
+<td>dead (a dead person; adjective: dead)</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>déan</em></td>
+<td>to die</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>deg</em></td>
+<td>day</td>
+<td>time</td>
+</tr>
+<tr>
+<td><em>dékk</em></td>
+<td>dark</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>déla</em></td>
+<td>valley</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>deyth</em></td>
+<td>death</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>dír</em></td>
+<td>beast</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>dótt</em></td>
+<td>daughter</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>drágan</em></td>
+<td>to draw, to pull</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>drápan</em></td>
+<td>to kill</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>drékan</em></td>
+<td>to drink</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>drukk</em></td>
+<td>drunk</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>drúr</em></td>
+<td>blood</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>dúfan</em></td>
+<td>to plunge</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>dúg</em></td>
+<td>good</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>dúra</em></td>
+<td>door</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>dým</em></td>
+<td>judgement</td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>dýman</em></td>
+<td>to judge</td>
+<td>verb</td>
+</tr>
+</tbody>
+</table>
+<h3 id="e">E</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>ebb</em></td>
+<td>low tide</td>
+<td>waters</td>
+</tr>
+<tr>
+<td><em>éfen</em></td>
+<td>even (&quot;and even&quot;)</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>éft</em></td>
+<td>after</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>efta</em></td>
+<td>evening</td>
+<td>time</td>
+</tr>
+<tr>
+<td><em>ék</em></td>
+<td>oak</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>éka</em></td>
+<td>also</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>ékenémn</em></td>
+<td>byname</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>eks</em></td>
+<td>axe</td>
+<td>weapons</td>
+</tr>
+<tr>
+<td><em>él</em></td>
+<td>eel</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>élda</em></td>
+<td>bonfire, feast fire</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>éllar</em></td>
+<td>elsewhere</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>én</em></td>
+<td>one (1)</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>éna</em></td>
+<td>alone</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>énda</em></td>
+<td>end</td>
+<td>time</td>
+</tr>
+<tr>
+<td><em>ént</em></td>
+<td>again, still</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>éntég</em></td>
+<td>eleven</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>éran</em></td>
+<td>to plough</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>erd</em></td>
+<td>earth, land</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>erm</em></td>
+<td>arm</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>ermglod</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-09-la-monnaie.html#the-three-coins" target="_top" class="lex" data-def="The ardant: the gold coin, worth a thousand mailles.">ardant</a> (gold coin; Harthing name, &quot;the ember of the arm&quot;)</td>
+<td>metals</td>
+</tr>
+<tr>
+<td><em>érn</em></td>
+<td>iron</td>
+<td>metals</td>
+</tr>
+<tr>
+<td><em>eth</em></td>
+<td>I, me</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>éwa</em></td>
+<td>always</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>eyl</em></td>
+<td>island</td>
+<td>waters</td>
+</tr>
+<tr>
+<td><em>eyth</em></td>
+<td>oath</td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>eythan</em></td>
+<td>to swear</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>eytho</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-05-la-justice.html#the-oath-of-kin" target="_top" class="lex" data-def="Oath-helpers: the kin who swear with the accused that they speak the truth.">oath-helper</a>; plural eythar</td>
+<td>law</td>
+</tr>
+</tbody>
+</table>
+<h3 id="f">F</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>faks</em></td>
+<td>hair</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>far</em></td>
+<td>father, one who leads</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>fáran</em></td>
+<td>to go, to leave</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>fásta</em></td>
+<td>fasting</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>fátek</em></td>
+<td>poor</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>fégra</em></td>
+<td>fair, beautiful</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>fell</em></td>
+<td>fall</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>fellan</em></td>
+<td>to fall</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>ferd</em></td>
+<td>road, journey</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>férra</em></td>
+<td>far</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>férramal</em></td>
+<td>letter that is sent (&quot;the word from afar&quot;)</td>
+<td>writing</td>
+</tr>
+<tr>
+<td><em>ferth</em></td>
+<td>fjord</td>
+<td>waters</td>
+</tr>
+<tr>
+<td><em>fesk</em></td>
+<td>fish</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>feskan</em></td>
+<td>to fish</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>fesko</em></td>
+<td>fisher</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>féthra</em></td>
+<td>quill</td>
+<td>writing</td>
+</tr>
+<tr>
+<td><em>fíand</em></td>
+<td>enemy</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>fíma</em></td>
+<td>five</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>fínan</em></td>
+<td>to find</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>fír</em></td>
+<td>four</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>fjúsa</em></td>
+<td>byre</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>fléska</em></td>
+<td>meat</td>
+<td>table</td>
+</tr>
+<tr>
+<td><em>flían</em></td>
+<td>to flee</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>flúgan</em></td>
+<td>to fly</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>flúghal</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-08-betes-fer-et-ambre.html#fishing-and-boats" target="_top" class="lex" data-def="The sail-ship: the great boat of the jarls; to have a sail is to have rank.">sail-ship</a> (image: &quot;house that flies&quot;)</td>
+<td>poet's image</td>
+</tr>
+<tr>
+<td><em>fóll</em></td>
+<td>full</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>fóllan</em></td>
+<td>to fill</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>fór</em></td>
+<td>for</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>forbóth</em></td>
+<td>omen</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>fóta</em></td>
+<td>foot</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>fóthran</em></td>
+<td>to feed</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>frésan</em></td>
+<td>to freeze</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>frial</em></td>
+<td>free, a free man or woman</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>frialknót</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-06-la-maison-longue.html#clothing" target="_top" class="lex" data-def="The free folk's knot: hair knotted at the side, worn only by the free.">free folk's knot</a></td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>frid</em></td>
+<td>peace</td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>fridlaus</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-05-la-justice.html#outside-the-peace" target="_top" class="lex" data-def="Outside the peace: one whom the Great Kring has stripped of the law's protection.">outside the peace</a></td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>fró</em></td>
+<td>from</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>fúr</em></td>
+<td>before</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>furra</em></td>
+<td>pine</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>fylgan</em></td>
+<td>to follow</td>
+<td>verb</td>
+</tr>
+</tbody>
+</table>
+<h3 id="g">G</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>gadda</em></td>
+<td>goad (for driving oxen)</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>gard</em></td>
+<td>enclosure, farm</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>gardhúnd</em></td>
+<td>watchdog</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>gardo</em></td>
+<td>farmer, master of a farm</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>géf</em></td>
+<td>gift</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>geldan</em></td>
+<td>to pay</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>gér</em></td>
+<td>spear</td>
+<td>weapons</td>
+</tr>
+<tr>
+<td><em>gésto</em></td>
+<td>guest, traveller taken in</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>gét</em></td>
+<td>goat</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>gétan</em></td>
+<td>to keep</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>gévan</em></td>
+<td>to give</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>géyan</em></td>
+<td>to bark</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>gíran</em></td>
+<td>to do, to make</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>gléth</em></td>
+<td>joy</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>glod</em></td>
+<td>ember</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>glýman</em></td>
+<td>to forget</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>gnágan</em></td>
+<td>to gnaw</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>gnúg</em></td>
+<td>enough</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>gnýan</em></td>
+<td>to growl</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>gol</em></td>
+<td>yellow</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>goll</em></td>
+<td>gold</td>
+<td>metals</td>
+</tr>
+<tr>
+<td><em>gom</em></td>
+<td>man, person</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>gós</em></td>
+<td>goose</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>gré</em></td>
+<td>grey</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>gréon</em></td>
+<td>green</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>gres</em></td>
+<td>grass</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>grím</em></td>
+<td>mask</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>grúd</em></td>
+<td>porridge</td>
+<td>table</td>
+</tr>
+<tr>
+<td><em>grútan</em></td>
+<td>to weep</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>gúth</em></td>
+<td>god; plural gúthar</td>
+<td>beliefs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="h">H</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>hak</em></td>
+<td>hook</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>hal</em></td>
+<td>house, hall</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>halg</em></td>
+<td>holy</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>halgwald</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-religion-01-des-dieux-sans-maisons.html#the-sacred-grove" target="_top" class="lex" data-def="The sacred grove, the halgwald: the gods have no houses, they have woods.">sacred grove</a></td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>hálv</em></td>
+<td>half</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>hálva</em></td>
+<td>husband, wife (&quot;the half&quot;)</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>hálvin</em></td>
+<td>married (&quot;who has their half&quot;)</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>Hálvwitr</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-religion-10-les-fetes.html#midwinter" target="_top" class="lex" data-def="Midwinter: the longest night, kept awake to help Glodfar come back.">Midwinter</a></td>
+<td>feast</td>
+</tr>
+<tr>
+<td><em>hán</em></td>
+<td>cock</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>hára</em></td>
+<td>hare</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>harth</em></td>
+<td>hearth, the fire of the house and those who live around it</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>Harthvald</em></td>
+<td>king</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>hásk</em></td>
+<td>danger</td>
+<td>weapons</td>
+</tr>
+<tr>
+<td><em>hefan</em></td>
+<td>to lift, to raise</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>hégga</em></td>
+<td>hedge</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>hégl</em></td>
+<td>hail</td>
+<td>weather</td>
+</tr>
+<tr>
+<td><em>heid</em></td>
+<td>moor</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>heim</em></td>
+<td>home, the house where one lives</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>heimferd</em></td>
+<td>homecoming (&quot;road home&quot;)</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>heimgomar</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-06-la-maison-longue.html#the-household-folk" target="_top" class="lex" data-def="The household folk: free folk without land, who live with a master.">household folk</a></td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>hél</em></td>
+<td>heel</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>heldan</em></td>
+<td>to hold</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>hemen</em></td>
+<td>sky</td>
+<td>weather</td>
+</tr>
+<tr>
+<td><em>hén</em></td>
+<td>hen</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>hend</em></td>
+<td>hand</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>her</em></td>
+<td>band under arms</td>
+<td>weapons</td>
+</tr>
+<tr>
+<td><em>hérd</em></td>
+<td>hard</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>hérdan</em></td>
+<td>to harden</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>herdo</em></td>
+<td>shepherd</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>herfar</em></td>
+<td>war-leader</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>hért</em></td>
+<td>deer, stag</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>herta</em></td>
+<td>heart</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>hérthar</em></td>
+<td>shoulders, back</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>hest</em></td>
+<td>horse</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>hét</em></td>
+<td>hot, warm</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>hétan</em></td>
+<td>to warm</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>heyl</em></td>
+<td>warmth, health</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>hind</em></td>
+<td>last</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>Hindbarn</em></td>
+<td>the <a href="../../../../../en/harthings-337ef13ead6d-wiki-religion-06-le-dernier-enfant.html" target="_top" class="lex" data-def="The Last Child, the Hindbarn, fed every evening with the morsel.">Last Child</a></td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>hír</em></td>
+<td>here</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>hlán</em></td>
+<td>to laugh</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>hléf</em></td>
+<td>bread</td>
+<td>table</td>
+</tr>
+<tr>
+<td><em>hlekan</em></td>
+<td>to chain</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>hlóth</em></td>
+<td>heap, pile</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>hlúpan</em></td>
+<td>to leap</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>hlút</em></td>
+<td>thing</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>hóa</em></td>
+<td>high</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>hóbenka</em></td>
+<td>throne (&quot;high bench&quot;)</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>hóg</em></td>
+<td>mound</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>Hógherdo</em></td>
+<td>the <a href="../../../../../en/harthings-337ef13ead6d-wiki-folklore-02-ceux-du-dehors.html#the-herdsman-of-the-mounds" target="_top" class="lex" data-def="The Herdsman of the Mounds, whose herd is heard on misty nights.">Herdsman of the Mounds</a></td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>hol</em></td>
+<td>knoll</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>horda</em></td>
+<td>store</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>hóst</em></td>
+<td>autumn</td>
+<td>time</td>
+</tr>
+<tr>
+<td><em>hóvd</em></td>
+<td>head</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>hrafn</em></td>
+<td>raven</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>hrén</em></td>
+<td>clean</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>hréran</em></td>
+<td>to move</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>hrim</em></td>
+<td>rime, hoarfrost</td>
+<td>weather</td>
+</tr>
+<tr>
+<td><em>hring</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-religion-02-hringa.html#the-shared-torque" target="_top" class="lex" data-def="The torque, the Mother's ring, and the brides' small torque.">torque</a>, ring worn at the neck</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>hród</em></td>
+<td>renown, what is said of someone</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>hrúpan</em></td>
+<td>to call</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>hrús</em></td>
+<td>boast</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>hrúsan</em></td>
+<td>to boast</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>hrúsbárd</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-folklore-04-les-veillees.html#the-verse-joust" target="_top" class="lex" data-def="The verse-joust: the feast's challenge in verse.">verse-joust</a> (&quot;fight of boasts&quot;)</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>húg</em></td>
+<td>courage</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>húgan</em></td>
+<td>to think</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>hulan</em></td>
+<td>to bank (the fire)</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>húnd</em></td>
+<td>dog</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>hundel</em></td>
+<td>hundred</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>hunga</em></td>
+<td>hunger</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>Hungar</em></td>
+<td>the <a href="../../../../../en/harthings-337ef13ead6d-wiki-folklore-02-ceux-du-dehors.html#the-hungry-ones-of-the-marsh" target="_top" class="lex" data-def="The Hungry Ones: the lights of the marsh, which are never followed.">Hungry Ones</a> (of the marsh)</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>hurn</em></td>
+<td>drinking horn</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>hwél</em></td>
+<td>wheel</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>hwélan</em></td>
+<td>to roll</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>hwerf</em></td>
+<td>time (once, twice)</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>hwét</em></td>
+<td>white</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>hwéting</em></td>
+<td>blanc (silver coin; Harthing name)</td>
+<td>metals</td>
+</tr>
+<tr>
+<td><em>hýran</em></td>
+<td>to hear</td>
+<td>verb</td>
+</tr>
+</tbody>
+</table>
+<h3 id="i">I</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>íba</em></td>
+<td>if</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>ín</em></td>
+<td>in</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>ingar</em></td>
+<td>line, those one comes from</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>ínnar</em></td>
+<td>inside</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>ír</em></td>
+<td>you (several)</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>ísa</em></td>
+<td>ice</td>
+<td>weather</td>
+</tr>
+</tbody>
+</table>
+<h3 id="j">J</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>jarl</em></td>
+<td>clan chief</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>jé</em></td>
+<td>yes</td>
+<td>small word</td>
+</tr>
+</tbody>
+</table>
+<h3 id="k">K</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>karn</em></td>
+<td>grain</td>
+<td>table</td>
+</tr>
+<tr>
+<td><em>karnhal</em></td>
+<td>granary</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>karnpunga</em></td>
+<td>sack of grain</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>kárr</em></td>
+<td>wagon</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>Kárr</em></td>
+<td>the Wagon (the feast)</td>
+<td>feast</td>
+</tr>
+<tr>
+<td><em>kást</em></td>
+<td>throw of the dice, wager (&quot;what is thrown&quot;)</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>kástan</em></td>
+<td>to throw</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>keld</em></td>
+<td>cold</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>kéman</em></td>
+<td>to come</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>kéra</em></td>
+<td>candle, lamp</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>kesta</em></td>
+<td>chest</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>ketl</em></td>
+<td>cauldron</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>kindel</em></td>
+<td>torch</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>kníf</em></td>
+<td>knife</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>knót</em></td>
+<td>knot</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>kolv</em></td>
+<td>charcoal</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>kring</em></td>
+<td>circle, assembly</td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>kringbárd</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-05-la-justice.html#the-duel" target="_top" class="lex" data-def="The duel: the fight in a circle drawn on the ground; whoever bleeds first has lost.">duel</a> (&quot;fight in the circle&quot;)</td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>krúk</em></td>
+<td>urn, earthen pot</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>kuo</em></td>
+<td>cow</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>kupar</em></td>
+<td>copper</td>
+<td>metals</td>
+</tr>
+<tr>
+<td><em>kupri</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-09-la-monnaie.html#the-three-coins" target="_top" class="lex" data-def="The maille: the copper coin, the unit of account.">maille</a> (copper coin; Harthing name, &quot;the little copper&quot;)</td>
+<td>metals</td>
+</tr>
+<tr>
+<td><em>kwar</em></td>
+<td>where?</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>kwé</em></td>
+<td>what?</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>kwéfan</em></td>
+<td>to smother</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>kwékan</em></td>
+<td>to light, to kindle</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>kwen</em></td>
+<td>when?</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>kwéna</em></td>
+<td>woman</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>kwer</em></td>
+<td>each, every</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>kwéthan</em></td>
+<td>to say</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>kwí</em></td>
+<td>why?</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>kwid</em></td>
+<td>belly</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>kwik</em></td>
+<td>living, alive</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>kwó</em></td>
+<td>who?</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>kyn</em></td>
+<td>clan</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>kynbókla</em></td>
+<td>the clan book</td>
+<td>writing</td>
+</tr>
+<tr>
+<td><em>kýra</em></td>
+<td>calm</td>
+<td>quality</td>
+</tr>
+</tbody>
+</table>
+<h3 id="l">L</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>lang</em></td>
+<td>long</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>lángan</em></td>
+<td>to lengthen</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>langhal</em></td>
+<td>longhouse</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>laus</em></td>
+<td>without; outside of</td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>légan</em></td>
+<td>to put, to lay</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>léht</em></td>
+<td>light (not heavy)</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>lend</em></td>
+<td>country, land</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>léran</em></td>
+<td>to learn</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>léro</em></td>
+<td>pupil</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>leydan</em></td>
+<td>to lead, to guide</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>leyfa</em></td>
+<td>remainder, what is left</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>leyfan</em></td>
+<td>to leave (behind)</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>líban</em></td>
+<td>to live</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>líman</em></td>
+<td>to stick together</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>línn</em></td>
+<td>flax, linen</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>lískan</em></td>
+<td>to read</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>lít</em></td>
+<td>little, few</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>lítel</em></td>
+<td>small, little</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>lítlar</em></td>
+<td>the little ones, the children</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>lítra</em></td>
+<td>less</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>ljód</em></td>
+<td>verse, poem</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>log</em></td>
+<td>law</td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>logbókla</em></td>
+<td>the book of the law</td>
+<td>writing</td>
+</tr>
+<tr>
+<td><em>logmal</em></td>
+<td>law-speaker</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>lókan</em></td>
+<td>to close</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>lúgan</em></td>
+<td>to lie (tell a lie)</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>lukel</em></td>
+<td>key</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>lukelkwéna</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-06-la-maison-longue.html#the-keeper-of-the-keys" target="_top" class="lex" data-def="The mistress of the house, who holds the keys: nobody contradicts her in front of the store.">keeper of the keys</a></td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>lúsan</em></td>
+<td>to lose</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>lýd</em></td>
+<td>people, folk</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>lýs</em></td>
+<td>dawn</td>
+<td>time</td>
+</tr>
+<tr>
+<td><em>lýt</em></td>
+<td>bad</td>
+<td>quality</td>
+</tr>
+</tbody>
+</table>
+<h3 id="m">M</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>mágan</em></td>
+<td>to be able</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>mal</em></td>
+<td>word spoken aloud, speech</td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>malan</em></td>
+<td>to speak (aloud)</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>mar</em></td>
+<td>still water, mere</td>
+<td>waters</td>
+</tr>
+<tr>
+<td><em>mark</em></td>
+<td>march, borderland</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>markstén</em></td>
+<td>boundary stone</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>méd</em></td>
+<td>with</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>médd</em></td>
+<td>middle, midst</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>mén</em></td>
+<td>month</td>
+<td>time</td>
+</tr>
+<tr>
+<td><em>méra</em></td>
+<td>more</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>metta</em></td>
+<td>food, meal</td>
+<td>table</td>
+</tr>
+<tr>
+<td><em>mik</em></td>
+<td>much, many</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>mikel</em></td>
+<td>great, big</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>Mikelkring</em></td>
+<td>the <a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-02-le-kring.html#the-great-kring" target="_top" class="lex" data-def="The Great Kring: the assembly of all the clans, which makes the law and elects the king.">Great Kring</a></td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>mista</em></td>
+<td>mist</td>
+<td>weather</td>
+</tr>
+<tr>
+<td><em>mjad</em></td>
+<td>mead</td>
+<td>table</td>
+</tr>
+<tr>
+<td><em>mjúl</em></td>
+<td>milk</td>
+<td>table</td>
+</tr>
+<tr>
+<td><em>mjúlan</em></td>
+<td>to milk</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>mjúra</em></td>
+<td>lean, thin</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>móra</em></td>
+<td>mother</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>morg</em></td>
+<td>morning</td>
+<td>time</td>
+</tr>
+<tr>
+<td><em>mosa</em></td>
+<td>marsh, peat bog</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>mun</em></td>
+<td>mouth</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>murth</em></td>
+<td>murder</td>
+<td>law</td>
+</tr>
+</tbody>
+</table>
+<h3 id="n">N</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>nála</em></td>
+<td>brooch, pin</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>nau</em></td>
+<td>now</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>nébúr</em></td>
+<td>neighbour</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>nek</em></td>
+<td>not; no</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>nékan</em></td>
+<td>to refuse</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>nekéna</em></td>
+<td>none, neither</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>nekéwa</em></td>
+<td>never</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>nekgom</em></td>
+<td>nobody (no man and no woman)</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>nekt</em></td>
+<td>nothing</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>némn</em></td>
+<td>name</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>nér</em></td>
+<td>near</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>nevan</em></td>
+<td>to name, to give a name</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>nóta</em></td>
+<td>fishing net</td>
+<td>waters</td>
+</tr>
+<tr>
+<td><em>nóth</em></td>
+<td>night</td>
+<td>time</td>
+</tr>
+<tr>
+<td><em>nurth</em></td>
+<td>north</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>nýa</em></td>
+<td>new</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>nýn</em></td>
+<td>nine</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>nýth</em></td>
+<td>low</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>nýthan</em></td>
+<td>to sink, to lower</td>
+<td>verb</td>
+</tr>
+</tbody>
+</table>
+<h3 id="o">O</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>of</em></td>
+<td>or</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>óga</em></td>
+<td>eye</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>ógan</em></td>
+<td>to have</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>ónnar</em></td>
+<td>other</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>órd</em></td>
+<td>word</td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>orm</em></td>
+<td>serpent</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>osta</em></td>
+<td>cheese</td>
+<td>table</td>
+</tr>
+<tr>
+<td><em>ótt</em></td>
+<td>eight</td>
+<td>number</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p">P</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>pella</em></td>
+<td>hide, fur</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>punga</em></td>
+<td>pocket, small purse</td>
+<td>house</td>
+</tr>
+</tbody>
+</table>
+<h3 id="r">R</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>ráf</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-08-betes-fer-et-ambre.html#amber" target="_top" class="lex" data-def="Amber, which the sea throws up on the shores.">amber</a></td>
+<td>metals</td>
+</tr>
+<tr>
+<td><em>réd</em></td>
+<td>counsel, advice</td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>réth</em></td>
+<td>anger</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>réwa</em></td>
+<td>rank, line</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>réysan</em></td>
+<td>to rise, to get up</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>rign</em></td>
+<td>rain</td>
+<td>weather</td>
+</tr>
+<tr>
+<td><em>ríht</em></td>
+<td>straight</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>rík</em></td>
+<td>mighty, rich</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>róth</em></td>
+<td>red</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>rúan</em></td>
+<td>to row</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>rúd</em></td>
+<td>voice</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>rúk</em></td>
+<td>smoke</td>
+<td>house</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s">S</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>sá</em></td>
+<td>he, she, it, one</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>ságan</em></td>
+<td>to tell (a tale)</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>ságe</em></td>
+<td>tale, story</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>sagl</em></td>
+<td>sail</td>
+<td>waters</td>
+</tr>
+<tr>
+<td><em>saglbark</em></td>
+<td>sail-ship</td>
+<td>waters</td>
+</tr>
+<tr>
+<td><em>sákan</em></td>
+<td>to accuse</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>sáng</em></td>
+<td>song</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>sángan</em></td>
+<td>to sing</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>sánn</em></td>
+<td>true</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>sauth</em></td>
+<td>sheep</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>sé</em></td>
+<td>who, which, that (linking)</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>sékan</em></td>
+<td>to seek</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>seld</em></td>
+<td>herring</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>selfr</em></td>
+<td>silver</td>
+<td>metals</td>
+</tr>
+<tr>
+<td><em>sés</em></td>
+<td>six</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>sétan</em></td>
+<td>to sit down</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>séwan</em></td>
+<td>to sow</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>sían</em></td>
+<td>to see</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>sibba</em></td>
+<td>kinsman, kinswoman</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>sigan</em></td>
+<td>to win, to overcome</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>sinn</em></td>
+<td>road travelled together; plural <a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-01-le-clan-et-le-jarl.html#the-companions" target="_top" class="lex" data-def="Sinnar: the companions, a chief's armed following, who live at his table.">sinnar</a>, the <a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-01-le-clan-et-le-jarl.html#the-companions" target="_top" class="lex" data-def="The companions, the sinnar: a chief's sworn warriors.">companions</a></td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>sitha</em></td>
+<td>then</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>sjú</em></td>
+<td>seven</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>skámm</em></td>
+<td>short</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>skeld</em></td>
+<td>shield</td>
+<td>weapons</td>
+</tr>
+<tr>
+<td><em>skem</em></td>
+<td>shame</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>skéran</em></td>
+<td>to reap</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>skéva</em></td>
+<td>coin</td>
+<td>metals</td>
+</tr>
+<tr>
+<td><em>skílan</em></td>
+<td>to give back</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>skréfa</em></td>
+<td>stride, step</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>skúla</em></td>
+<td>bowl</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>skýa</em></td>
+<td>cloud</td>
+<td>weather</td>
+</tr>
+<tr>
+<td><em>skýfan</em></td>
+<td>to push, to drive</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>skyld</em></td>
+<td>the price owed; plural <a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-06-la-maison-longue.html#the-household-folk" target="_top" class="lex" data-def="Skyldar: those who serve a house to pay a price, for the time set by the kring.">Skyldar</a>, those who serve for a price</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>skyldan</em></td>
+<td>to owe (a price)</td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>slán</em></td>
+<td>to strike</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>slúkan</em></td>
+<td>to go out (of a fire)</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>smidan</em></td>
+<td>to forge</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>smidhal</em></td>
+<td>forge</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>smido</em></td>
+<td>smith</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>snáld</em></td>
+<td>spindle</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>snáldan</em></td>
+<td>to spin</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>snér</em></td>
+<td>quickly</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>snértan</em></td>
+<td>to touch</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>snéw</em></td>
+<td>snow</td>
+<td>weather</td>
+</tr>
+<tr>
+<td><em>sóm</em></td>
+<td>same</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>somar</em></td>
+<td>summer</td>
+<td>time</td>
+</tr>
+<tr>
+<td><em>Somarbrandar</em></td>
+<td>the <a href="../../../../../en/harthings-337ef13ead6d-wiki-religion-10-les-fetes.html#the-summer-fires" target="_top" class="lex" data-def="The Summer Fires: Glodfar's feast, on the longest day.">Summer Fires</a></td>
+<td>feast</td>
+</tr>
+<tr>
+<td><em>sónn</em></td>
+<td>son</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>spúr</em></td>
+<td>track</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>stáf</em></td>
+<td>staff; god-post</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>stédi</em></td>
+<td>place</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>stéman</em></td>
+<td>to stop</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>stén</em></td>
+<td>stone</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>stéthja</em></td>
+<td>anvil</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>stilan</em></td>
+<td>to steal</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>strékel</em></td>
+<td>letter (a written sound); plural stréklar</td>
+<td>writing</td>
+</tr>
+<tr>
+<td><em>strém</em></td>
+<td>river</td>
+<td>waters</td>
+</tr>
+<tr>
+<td><em>strenk</em></td>
+<td>strong</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>strind</em></td>
+<td>shore, beach</td>
+<td>waters</td>
+</tr>
+<tr>
+<td><em>Strindkring</em></td>
+<td>the <a href="../../../../../en/harthings-337ef13ead6d-wiki-histoire-08-la-traversee.html#the-shore-kring" target="_top" class="lex" data-def="The Shore Kring: the first kring, held on the new land.">Shore Kring</a></td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>stúnd</em></td>
+<td>hour, moment</td>
+<td>time</td>
+</tr>
+<tr>
+<td><em>stúrma</em></td>
+<td>storm</td>
+<td>weather</td>
+</tr>
+<tr>
+<td><em>surg</em></td>
+<td>mourning</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>súth</em></td>
+<td>south</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>sútt</em></td>
+<td>fever</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>svart</em></td>
+<td>black</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>sweban</em></td>
+<td>to sleep</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>swél</em></td>
+<td>fresh, chilly</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>swén</em></td>
+<td>pig</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>swerd</em></td>
+<td>sword</td>
+<td>weapons</td>
+</tr>
+<tr>
+<td><em>swó</em></td>
+<td>like, as; so</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>swógom</em></td>
+<td>so-and-so, someone not named</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>systa</em></td>
+<td>sister</td>
+<td>people</td>
+</tr>
+</tbody>
+</table>
+<h3 id="t">T</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>tákan</em></td>
+<td>to take</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>tákel</em></td>
+<td>sign</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>tál</em></td>
+<td>count, number</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>tálan</em></td>
+<td>to count</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>tálbléth</em></td>
+<td>the account page</td>
+<td>writing</td>
+</tr>
+<tr>
+<td><em>tán</em></td>
+<td>lot-stick</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>tég</em></td>
+<td>ten</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>tel</em></td>
+<td>towards, until</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>thak</em></td>
+<td>roof</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>thar</em></td>
+<td>they, them</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>thart</em></td>
+<td>there</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>thégan</em></td>
+<td>to keep silent</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>thén</em></td>
+<td>than (after &quot;more&quot;)</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>thil</em></td>
+<td>partition, wooden wall</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>thíthan</em></td>
+<td>to thaw, to melt</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>thó</em></td>
+<td>you (one)</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>thréd</em></td>
+<td>thread (of life)</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>threskel</em></td>
+<td>threshold</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>thrí</em></td>
+<td>three</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>thrítég</em></td>
+<td>thirteen</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>throm</em></td>
+<td>rumble, thunder</td>
+<td>weather</td>
+</tr>
+<tr>
+<td><em>thrústan</em></td>
+<td>to press, to stress</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>thúng</em></td>
+<td>heavy</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>thurp</em></td>
+<td>village</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>thurst</em></td>
+<td>thirst</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>thúsen</em></td>
+<td>thousand</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>thýr</em></td>
+<td>through</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>tóng</em></td>
+<td>tongue</td>
+<td>body</td>
+</tr>
+<tr>
+<td><em>tónglaus</em></td>
+<td>mute</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>tréw</em></td>
+<td>tree, wood (the material)</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>trúwan</em></td>
+<td>to believe</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>tum</em></td>
+<td>empty</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>Tumhend</em></td>
+<td>Empty-Hands (<a href="../../../../../en/harthings-337ef13ead6d-wiki-histoire-05-hiver-des-loups.html#ulvrik-empty-hands" target="_top" class="lex" data-def="Ulvrik Empty-Hands, the jarl of Ulvgard who gave everything during the Winter of Wolves.">Ulvrik</a>'s byname)</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>Tumtán</em></td>
+<td>the bare stick (&quot;the empty stick&quot;)</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>twé</em></td>
+<td>two</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>twétál</em></td>
+<td>twenty (&quot;two counts&quot;)</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>twétég</em></td>
+<td>twelve</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>twíla</em></td>
+<td>couple, pair</td>
+<td>number</td>
+</tr>
+<tr>
+<td><em>twíska</em></td>
+<td>between</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>tyrf</em></td>
+<td>peat</td>
+<td>land</td>
+</tr>
+</tbody>
+</table>
+<h3 id="u">U</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>ufar</em></td>
+<td>on, above</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>ufmik</em></td>
+<td>too much</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>uks</em></td>
+<td>ox</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>ulv</em></td>
+<td>wolf</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>un-</em></td>
+<td>un-, without (before a word)</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>undar</em></td>
+<td>under</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>unfrid</em></td>
+<td>war (&quot;no peace between clans&quot;)</td>
+<td>weapons</td>
+</tr>
+<tr>
+<td><em>unkúd</em></td>
+<td>stranger, unknown</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>upfáran</em></td>
+<td>to rise, to climb</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>upnan</em></td>
+<td>to open</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>-ust</em></td>
+<td>-est, the most (word ending)</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>ústr</em></td>
+<td>east</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>útnar</em></td>
+<td>outside</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>útta</em></td>
+<td>fear</td>
+<td>quality</td>
+</tr>
+</tbody>
+</table>
+<h3 id="v">V</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>vald</em></td>
+<td>one who holds, who has power</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>valda</em></td>
+<td>one who holds, mistress, master</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>vik</em></td>
+<td>cove</td>
+<td>waters</td>
+</tr>
+</tbody>
+</table>
+<h3 id="w">W</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>wakan</em></td>
+<td>to wake</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>wald</em></td>
+<td>wood, forest</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>wan</em></td>
+<td>but</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>wár</em></td>
+<td>spring</td>
+<td>time</td>
+</tr>
+<tr>
+<td><em>wartan</em></td>
+<td>to wait</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>wáten</em></td>
+<td>lake</td>
+<td>waters</td>
+</tr>
+<tr>
+<td><em>wéd</em></td>
+<td>ford</td>
+<td>waters</td>
+</tr>
+<tr>
+<td><em>wef</em></td>
+<td>what is woven</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>wéfan</em></td>
+<td>to weave</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>wefstel</em></td>
+<td>loom</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>wég</em></td>
+<td>way, road</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>weisla</em></td>
+<td>feast</td>
+<td>table</td>
+</tr>
+<tr>
+<td><em>wék</em></td>
+<td>weak</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>wéka</em></td>
+<td>week</td>
+<td>time</td>
+</tr>
+<tr>
+<td><em>wélan</em></td>
+<td>to want</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>wem</em></td>
+<td>we, us</td>
+<td>small word</td>
+</tr>
+<tr>
+<td><em>wéndan</em></td>
+<td>to turn back</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>wendo</em></td>
+<td>wanderer, one who roams</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>Wendo</em></td>
+<td>the <a href="../../../../../en/harthings-337ef13ead6d-wiki-histoire-03-temps-des-captifs.html#the-wanderer" target="_top" class="lex" data-def="The Wanderer, who climbed the hill of the Great Kring and spoke the Word.">Wanderer</a></td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>weng</em></td>
+<td>meadow</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>wénga</em></td>
+<td>wing</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>wenna</em></td>
+<td>friend</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>wennan</em></td>
+<td>to love</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>wépa</em></td>
+<td>weapon</td>
+<td>weapons</td>
+</tr>
+<tr>
+<td><em>wérka</em></td>
+<td>work</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>wésan</em></td>
+<td>to be (es, wás, wés)</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>westa</em></td>
+<td>west</td>
+<td>land</td>
+</tr>
+<tr>
+<td><em>wéta</em></td>
+<td>water</td>
+<td>table</td>
+</tr>
+<tr>
+<td><em>wígan</em></td>
+<td>to weigh</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>wih</em></td>
+<td>given to the gods</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>wihgéf</em></td>
+<td>offering (&quot;gift to the gods&quot;)</td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>wihmar</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-religion-07-la-bouchee-et-les-offrandes.html#the-holy-waters" target="_top" class="lex" data-def="The holy waters, the wihmar: the great offerings are thrown into them.">holy waters</a></td>
+<td>beliefs</td>
+</tr>
+<tr>
+<td><em>wis</em></td>
+<td>what one knows; wise</td>
+<td>quality</td>
+</tr>
+<tr>
+<td><em>wisa</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-religion-08-voir-ce-qui-vient.html#the-seeress" target="_top" class="lex" data-def="The seeress, the wisa: she sees, and she heals.">seeress</a>, the one who knows</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>wiskan</em></td>
+<td>to know</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>witen</em></td>
+<td>witness</td>
+<td>law</td>
+</tr>
+<tr>
+<td><em>witenbléth</em></td>
+<td>written agreement (&quot;the witness page&quot;)</td>
+<td>writing</td>
+</tr>
+<tr>
+<td><em>wíthra</em></td>
+<td>ram</td>
+<td>beasts</td>
+</tr>
+<tr>
+<td><em>witr</em></td>
+<td>winter; also &quot;year&quot;</td>
+<td>time</td>
+</tr>
+<tr>
+<td><em>Witrnóth</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-religion-10-les-fetes.html#winter-night" target="_top" class="lex" data-def="Winter Night: the new year, at the first full moon of winter.">Winter Night</a></td>
+<td>feast</td>
+</tr>
+<tr>
+<td><em>wókan</em></td>
+<td>to keep watch</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>wóksan</em></td>
+<td>to grow</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>wola</em></td>
+<td>wool</td>
+<td>house</td>
+</tr>
+<tr>
+<td><em>wordo</em></td>
+<td>poet</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>wrétan</em></td>
+<td>to write</td>
+<td>verb</td>
+</tr>
+<tr>
+<td><em>wrétléro</em></td>
+<td>writing pupil</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>wréto</em></td>
+<td>one who writes</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>wrétpella</em></td>
+<td>writing skin</td>
+<td>writing</td>
+</tr>
+<tr>
+<td><em>wrétvalda</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-langue-06-l-encre-et-la-peau.html#the-writing-master" target="_top" class="lex" data-def="The writing-master: a free trade; teaches children to read and write, in winter.">writing-master</a>, writing-mistress</td>
+<td>people</td>
+</tr>
+<tr>
+<td><em>wurd</em></td>
+<td>price, worth</td>
+<td>law</td>
+</tr>
+</tbody>
+</table>
+<h3 id="y">Y</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>ýng</em></td>
+<td>young</td>
+<td>quality</td>
+</tr>
+</tbody>
+</table>
+<h2 id="from-english-to-harthmal">From English to Harthmal</h2>
+<p>To find a word starting from English. One English word may point to two Harthmal words: choose the one that suits the sentence.</p>
+<h3 id="a-1">A</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>above</td>
+<td><em>ufar</em></td>
+</tr>
+<tr>
+<td>the account page</td>
+<td><em>tálbléth</em></td>
+</tr>
+<tr>
+<td>to accuse</td>
+<td><em>sákan</em></td>
+</tr>
+<tr>
+<td>advice</td>
+<td><em>réd</em></td>
+</tr>
+<tr>
+<td>after</td>
+<td><em>éft</em></td>
+</tr>
+<tr>
+<td>again</td>
+<td><em>ént</em></td>
+</tr>
+<tr>
+<td>ale</td>
+<td><em>aul</em></td>
+</tr>
+<tr>
+<td>alive</td>
+<td><em>kwik</em></td>
+</tr>
+<tr>
+<td>all</td>
+<td><em>al</em></td>
+</tr>
+<tr>
+<td>alone</td>
+<td><em>éna</em></td>
+</tr>
+<tr>
+<td>also</td>
+<td><em>éka</em></td>
+</tr>
+<tr>
+<td>always</td>
+<td><em>éwa</em></td>
+</tr>
+<tr>
+<td>amber</td>
+<td><em>ráf</em></td>
+</tr>
+<tr>
+<td>and</td>
+<td><em>a</em></td>
+</tr>
+<tr>
+<td>anger</td>
+<td><em>réth</em></td>
+</tr>
+<tr>
+<td>answer</td>
+<td><em>andwurd</em></td>
+</tr>
+<tr>
+<td>to answer</td>
+<td><em>andwurdan</em></td>
+</tr>
+<tr>
+<td>anvil</td>
+<td><em>stéthja</em></td>
+</tr>
+<tr>
+<td>ardant</td>
+<td><em>ermglod</em></td>
+</tr>
+<tr>
+<td>arm</td>
+<td><em>erm</em></td>
+</tr>
+<tr>
+<td>as</td>
+<td><em>swó</em></td>
+</tr>
+<tr>
+<td>to ask</td>
+<td><em>béthan</em></td>
+</tr>
+<tr>
+<td>assembly</td>
+<td><em>kring</em></td>
+</tr>
+<tr>
+<td>autumn</td>
+<td><em>hóst</em></td>
+</tr>
+<tr>
+<td>axe</td>
+<td><em>eks</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="b-1">B</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>back</td>
+<td><em>hérthar</em></td>
+</tr>
+<tr>
+<td>bad</td>
+<td><em>lýt</em></td>
+</tr>
+<tr>
+<td>band under arms</td>
+<td><em>her</em></td>
+</tr>
+<tr>
+<td>bank</td>
+<td><em>bakk</em></td>
+</tr>
+<tr>
+<td>to bank</td>
+<td><em>hulan</em></td>
+</tr>
+<tr>
+<td>the bare stick</td>
+<td><em>Tumtán</em></td>
+</tr>
+<tr>
+<td>to bark</td>
+<td><em>géyan</em></td>
+</tr>
+<tr>
+<td>barley</td>
+<td><em>búgra</em></td>
+</tr>
+<tr>
+<td>to be</td>
+<td><em>wésan</em></td>
+</tr>
+<tr>
+<td>to be able</td>
+<td><em>mágan</em></td>
+</tr>
+<tr>
+<td>to be born</td>
+<td><em>bérnan</em></td>
+</tr>
+<tr>
+<td>beach</td>
+<td><em>strind</em></td>
+</tr>
+<tr>
+<td>bear</td>
+<td><em>bérs</em></td>
+</tr>
+<tr>
+<td>to bear</td>
+<td><em>béran</em></td>
+</tr>
+<tr>
+<td>bearer</td>
+<td><em>béro</em></td>
+</tr>
+<tr>
+<td>beast</td>
+<td><em>dír</em></td>
+</tr>
+<tr>
+<td>beautiful</td>
+<td><em>fégra</em></td>
+</tr>
+<tr>
+<td>before</td>
+<td><em>fúr</em></td>
+</tr>
+<tr>
+<td>beggar</td>
+<td><em>bétho</em></td>
+</tr>
+<tr>
+<td>to believe</td>
+<td><em>trúwan</em></td>
+</tr>
+<tr>
+<td>bellows</td>
+<td><em>bélga</em></td>
+</tr>
+<tr>
+<td>belly</td>
+<td><em>kwid</em></td>
+</tr>
+<tr>
+<td>bench</td>
+<td><em>benka</em></td>
+</tr>
+<tr>
+<td>between</td>
+<td><em>twíska</em></td>
+</tr>
+<tr>
+<td>big</td>
+<td><em>mikel</em></td>
+</tr>
+<tr>
+<td>birch</td>
+<td><em>bérk</em></td>
+</tr>
+<tr>
+<td>black</td>
+<td><em>svart</em></td>
+</tr>
+<tr>
+<td>blade</td>
+<td><em>bléd</em></td>
+</tr>
+<tr>
+<td>blanc</td>
+<td><em>hwéting</em></td>
+</tr>
+<tr>
+<td>to blaze</td>
+<td><em>brandan</em></td>
+</tr>
+<tr>
+<td>blazing fire</td>
+<td><em>brand</em></td>
+</tr>
+<tr>
+<td>blood</td>
+<td><em>drúr</em></td>
+</tr>
+<tr>
+<td>blue</td>
+<td><em>blaw</em></td>
+</tr>
+<tr>
+<td>boast</td>
+<td><em>hrús</em></td>
+</tr>
+<tr>
+<td>to boast</td>
+<td><em>hrúsan</em></td>
+</tr>
+<tr>
+<td>boat</td>
+<td><em>bark</em></td>
+</tr>
+<tr>
+<td>bone</td>
+<td><em>bén</em></td>
+</tr>
+<tr>
+<td>bonfire</td>
+<td><em>élda</em></td>
+</tr>
+<tr>
+<td>book</td>
+<td><em>bókla</em></td>
+</tr>
+<tr>
+<td>borderland</td>
+<td><em>mark</em></td>
+</tr>
+<tr>
+<td>bottom</td>
+<td><em>bútn</em></td>
+</tr>
+<tr>
+<td>bottomless</td>
+<td><em>bútnlaus</em></td>
+</tr>
+<tr>
+<td>boundary stone</td>
+<td><em>markstén</em></td>
+</tr>
+<tr>
+<td>bowl</td>
+<td><em>skúla</em></td>
+</tr>
+<tr>
+<td>brave</td>
+<td><em>darv</em></td>
+</tr>
+<tr>
+<td>bread</td>
+<td><em>hléf</em></td>
+</tr>
+<tr>
+<td>to break</td>
+<td><em>brékan</em></td>
+</tr>
+<tr>
+<td>brooch</td>
+<td><em>nála</em></td>
+</tr>
+<tr>
+<td>brother</td>
+<td><em>bróth</em></td>
+</tr>
+<tr>
+<td>to build</td>
+<td><em>búgan</em></td>
+</tr>
+<tr>
+<td>to burn</td>
+<td><em>brannan</em></td>
+</tr>
+<tr>
+<td>but</td>
+<td><em>wan</em></td>
+</tr>
+<tr>
+<td>byname</td>
+<td><em>ékenémn</em></td>
+</tr>
+<tr>
+<td>byre</td>
+<td><em>fjúsa</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="c">C</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>to call</td>
+<td><em>hrúpan</em></td>
+</tr>
+<tr>
+<td>calm</td>
+<td><em>kýra</em></td>
+</tr>
+<tr>
+<td>candle</td>
+<td><em>kéra</em></td>
+</tr>
+<tr>
+<td>captive</td>
+<td><em>bendo</em></td>
+</tr>
+<tr>
+<td>to carry</td>
+<td><em>béran</em></td>
+</tr>
+<tr>
+<td>cauldron</td>
+<td><em>ketl</em></td>
+</tr>
+<tr>
+<td>to chain</td>
+<td><em>hlekan</em></td>
+</tr>
+<tr>
+<td>charcoal</td>
+<td><em>kolv</em></td>
+</tr>
+<tr>
+<td>cheese</td>
+<td><em>osta</em></td>
+</tr>
+<tr>
+<td>chest</td>
+<td><em>kesta</em></td>
+</tr>
+<tr>
+<td>child</td>
+<td><em>barn</em></td>
+</tr>
+<tr>
+<td>the children</td>
+<td><em>lítlar</em></td>
+</tr>
+<tr>
+<td>chilly</td>
+<td><em>swél</em></td>
+</tr>
+<tr>
+<td>circle</td>
+<td><em>kring</em></td>
+</tr>
+<tr>
+<td>clan</td>
+<td><em>kyn</em></td>
+</tr>
+<tr>
+<td>the clan book</td>
+<td><em>kynbókla</em></td>
+</tr>
+<tr>
+<td>clan chief</td>
+<td><em>jarl</em></td>
+</tr>
+<tr>
+<td>clean</td>
+<td><em>hrén</em></td>
+</tr>
+<tr>
+<td>to climb</td>
+<td><em>upfáran</em></td>
+</tr>
+<tr>
+<td>to close</td>
+<td><em>lókan</em></td>
+</tr>
+<tr>
+<td>cloud</td>
+<td><em>skýa</em></td>
+</tr>
+<tr>
+<td>cock</td>
+<td><em>hán</em></td>
+</tr>
+<tr>
+<td>coin</td>
+<td><em>skéva</em></td>
+</tr>
+<tr>
+<td>cold</td>
+<td><em>keld</em></td>
+</tr>
+<tr>
+<td>to come</td>
+<td><em>kéman</em></td>
+</tr>
+<tr>
+<td>to contradict</td>
+<td><em>andmalan</em></td>
+</tr>
+<tr>
+<td>copper</td>
+<td><em>kupar</em></td>
+</tr>
+<tr>
+<td>counsel</td>
+<td><em>réd</em></td>
+</tr>
+<tr>
+<td>count</td>
+<td><em>tál</em></td>
+</tr>
+<tr>
+<td>to count</td>
+<td><em>tálan</em></td>
+</tr>
+<tr>
+<td>country</td>
+<td><em>lend</em></td>
+</tr>
+<tr>
+<td>couple</td>
+<td><em>twíla</em></td>
+</tr>
+<tr>
+<td>courage</td>
+<td><em>húg</em></td>
+</tr>
+<tr>
+<td>cove</td>
+<td><em>vik</em></td>
+</tr>
+<tr>
+<td>cow</td>
+<td><em>kuo</em></td>
+</tr>
+<tr>
+<td>coward</td>
+<td><em>bláth</em></td>
+</tr>
+<tr>
+<td>cowardly</td>
+<td><em>bláth</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="d-1">D</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>danger</td>
+<td><em>hásk</em></td>
+</tr>
+<tr>
+<td>dark</td>
+<td><em>dékk</em></td>
+</tr>
+<tr>
+<td>daughter</td>
+<td><em>dótt</em></td>
+</tr>
+<tr>
+<td>dawn</td>
+<td><em>lýs</em></td>
+</tr>
+<tr>
+<td>day</td>
+<td><em>deg</em></td>
+</tr>
+<tr>
+<td>dead</td>
+<td><em>dauth</em></td>
+</tr>
+<tr>
+<td>death</td>
+<td><em>deyth</em></td>
+</tr>
+<tr>
+<td>deer</td>
+<td><em>hért</em></td>
+</tr>
+<tr>
+<td>depths</td>
+<td><em>bútn</em></td>
+</tr>
+<tr>
+<td>to die</td>
+<td><em>déan</em></td>
+</tr>
+<tr>
+<td>to do</td>
+<td><em>gíran</em></td>
+</tr>
+<tr>
+<td>dog</td>
+<td><em>húnd</em></td>
+</tr>
+<tr>
+<td>door</td>
+<td><em>dúra</em></td>
+</tr>
+<tr>
+<td>to draw</td>
+<td><em>drágan</em></td>
+</tr>
+<tr>
+<td>to drink</td>
+<td><em>drékan</em></td>
+</tr>
+<tr>
+<td>drinking horn</td>
+<td><em>hurn</em></td>
+</tr>
+<tr>
+<td>to drive</td>
+<td><em>skýfan</em></td>
+</tr>
+<tr>
+<td>drunk</td>
+<td><em>drukk</em></td>
+</tr>
+<tr>
+<td>duel</td>
+<td><em>kringbárd</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="e-1">E</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>each</td>
+<td><em>kwer</em></td>
+</tr>
+<tr>
+<td>eagle</td>
+<td><em>arn</em></td>
+</tr>
+<tr>
+<td>earth</td>
+<td><em>erd</em></td>
+</tr>
+<tr>
+<td>earthen pot</td>
+<td><em>krúk</em></td>
+</tr>
+<tr>
+<td>east</td>
+<td><em>ústr</em></td>
+</tr>
+<tr>
+<td>to eat</td>
+<td><em>átan</em></td>
+</tr>
+<tr>
+<td>eel</td>
+<td><em>él</em></td>
+</tr>
+<tr>
+<td>eight</td>
+<td><em>ótt</em></td>
+</tr>
+<tr>
+<td>eleven</td>
+<td><em>éntég</em></td>
+</tr>
+<tr>
+<td>elsewhere</td>
+<td><em>éllar</em></td>
+</tr>
+<tr>
+<td>ember</td>
+<td><em>glod</em></td>
+</tr>
+<tr>
+<td>empty</td>
+<td><em>tum</em></td>
+</tr>
+<tr>
+<td>Empty-Hands</td>
+<td><em>Tumhend</em></td>
+</tr>
+<tr>
+<td>enclosure</td>
+<td><em>gard</em></td>
+</tr>
+<tr>
+<td>end</td>
+<td><em>énda</em></td>
+</tr>
+<tr>
+<td>enemy</td>
+<td><em>fíand</em></td>
+</tr>
+<tr>
+<td>enough</td>
+<td><em>gnúg</em></td>
+</tr>
+<tr>
+<td>-est</td>
+<td><em>-ust</em></td>
+</tr>
+<tr>
+<td>even</td>
+<td><em>éfen</em></td>
+</tr>
+<tr>
+<td>evening</td>
+<td><em>efta</em></td>
+</tr>
+<tr>
+<td>every</td>
+<td><em>kwer</em></td>
+</tr>
+<tr>
+<td>eye</td>
+<td><em>óga</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="f-1">F</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fair</td>
+<td><em>fégra</em></td>
+</tr>
+<tr>
+<td>fall</td>
+<td><em>fell</em></td>
+</tr>
+<tr>
+<td>to fall</td>
+<td><em>fellan</em></td>
+</tr>
+<tr>
+<td>far</td>
+<td><em>férra</em></td>
+</tr>
+<tr>
+<td>farm</td>
+<td><em>gard</em></td>
+</tr>
+<tr>
+<td>farmer</td>
+<td><em>gardo</em></td>
+</tr>
+<tr>
+<td>fasting</td>
+<td><em>fásta</em></td>
+</tr>
+<tr>
+<td>father</td>
+<td><em>far</em></td>
+</tr>
+<tr>
+<td>fear</td>
+<td><em>útta</em></td>
+</tr>
+<tr>
+<td>feast</td>
+<td><em>weisla</em></td>
+</tr>
+<tr>
+<td>feast fire</td>
+<td><em>élda</em></td>
+</tr>
+<tr>
+<td>to feed</td>
+<td><em>fóthran</em></td>
+</tr>
+<tr>
+<td>fever</td>
+<td><em>sútt</em></td>
+</tr>
+<tr>
+<td>few</td>
+<td><em>lít</em></td>
+</tr>
+<tr>
+<td>field</td>
+<td><em>akra</em></td>
+</tr>
+<tr>
+<td>fight</td>
+<td><em>bárd</em></td>
+</tr>
+<tr>
+<td>to fight</td>
+<td><em>bárdan</em></td>
+</tr>
+<tr>
+<td>to fill</td>
+<td><em>fóllan</em></td>
+</tr>
+<tr>
+<td>to find</td>
+<td><em>fínan</em></td>
+</tr>
+<tr>
+<td>the Fire-Wheel</td>
+<td><em>Brandhwél</em></td>
+</tr>
+<tr>
+<td>fish</td>
+<td><em>fesk</em></td>
+</tr>
+<tr>
+<td>to fish</td>
+<td><em>feskan</em></td>
+</tr>
+<tr>
+<td>fisher</td>
+<td><em>fesko</em></td>
+</tr>
+<tr>
+<td>fishing net</td>
+<td><em>nóta</em></td>
+</tr>
+<tr>
+<td>five</td>
+<td><em>fíma</em></td>
+</tr>
+<tr>
+<td>fjord</td>
+<td><em>ferth</em></td>
+</tr>
+<tr>
+<td>flame</td>
+<td><em>brand</em></td>
+</tr>
+<tr>
+<td>flax</td>
+<td><em>línn</em></td>
+</tr>
+<tr>
+<td>to flee</td>
+<td><em>flían</em></td>
+</tr>
+<tr>
+<td>to fly</td>
+<td><em>flúgan</em></td>
+</tr>
+<tr>
+<td>folk</td>
+<td><em>lýd</em></td>
+</tr>
+<tr>
+<td>to follow</td>
+<td><em>fylgan</em></td>
+</tr>
+<tr>
+<td>food</td>
+<td><em>metta</em></td>
+</tr>
+<tr>
+<td>foot</td>
+<td><em>fóta</em></td>
+</tr>
+<tr>
+<td>for</td>
+<td><em>fór</em></td>
+</tr>
+<tr>
+<td>ford</td>
+<td><em>wéd</em></td>
+</tr>
+<tr>
+<td>forest</td>
+<td><em>wald</em></td>
+</tr>
+<tr>
+<td>forge</td>
+<td><em>smidhal</em></td>
+</tr>
+<tr>
+<td>to forge</td>
+<td><em>smidan</em></td>
+</tr>
+<tr>
+<td>to forget</td>
+<td><em>glýman</em></td>
+</tr>
+<tr>
+<td>four</td>
+<td><em>fír</em></td>
+</tr>
+<tr>
+<td>free</td>
+<td><em>frial</em></td>
+</tr>
+<tr>
+<td>free folk's knot</td>
+<td><em>frialknót</em></td>
+</tr>
+<tr>
+<td>to freeze</td>
+<td><em>frésan</em></td>
+</tr>
+<tr>
+<td>fresh</td>
+<td><em>swél</em></td>
+</tr>
+<tr>
+<td>friend</td>
+<td><em>wenna</em></td>
+</tr>
+<tr>
+<td>from</td>
+<td><em>fró</em></td>
+</tr>
+<tr>
+<td>full</td>
+<td><em>fóll</em></td>
+</tr>
+<tr>
+<td>fur</td>
+<td><em>pella</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="g-1">G</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>to get up</td>
+<td><em>réysan</em></td>
+</tr>
+<tr>
+<td>gift</td>
+<td><em>géf</em></td>
+</tr>
+<tr>
+<td>to give</td>
+<td><em>gévan</em></td>
+</tr>
+<tr>
+<td>to give a name</td>
+<td><em>nevan</em></td>
+</tr>
+<tr>
+<td>to give back</td>
+<td><em>skílan</em></td>
+</tr>
+<tr>
+<td>given to the gods</td>
+<td><em>wih</em></td>
+</tr>
+<tr>
+<td>to gnaw</td>
+<td><em>gnágan</em></td>
+</tr>
+<tr>
+<td>to go</td>
+<td><em>fáran</em></td>
+</tr>
+<tr>
+<td>to go out</td>
+<td><em>slúkan</em></td>
+</tr>
+<tr>
+<td>goad</td>
+<td><em>gadda</em></td>
+</tr>
+<tr>
+<td>goat</td>
+<td><em>gét</em></td>
+</tr>
+<tr>
+<td>god</td>
+<td><em>gúth</em></td>
+</tr>
+<tr>
+<td>gold</td>
+<td><em>goll</em></td>
+</tr>
+<tr>
+<td>good</td>
+<td><em>dúg</em></td>
+</tr>
+<tr>
+<td>goose</td>
+<td><em>gós</em></td>
+</tr>
+<tr>
+<td>grain</td>
+<td><em>karn</em></td>
+</tr>
+<tr>
+<td>granary</td>
+<td><em>karnhal</em></td>
+</tr>
+<tr>
+<td>grandchild</td>
+<td><em>barnsbarn</em></td>
+</tr>
+<tr>
+<td>grandfather</td>
+<td><em>aldfar</em></td>
+</tr>
+<tr>
+<td>grandmother</td>
+<td><em>aldmóra</em></td>
+</tr>
+<tr>
+<td>grass</td>
+<td><em>gres</em></td>
+</tr>
+<tr>
+<td>great</td>
+<td><em>mikel</em></td>
+</tr>
+<tr>
+<td>the <a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-02-le-kring.html#the-great-kring" target="_top" class="lex" data-def="The Great Kring: the assembly of all the clans, which makes the law and elects the king.">Great Kring</a></td>
+<td><em>Mikelkring</em></td>
+</tr>
+<tr>
+<td>green</td>
+<td><em>gréon</em></td>
+</tr>
+<tr>
+<td>grey</td>
+<td><em>gré</em></td>
+</tr>
+<tr>
+<td>to grow</td>
+<td><em>wóksan</em></td>
+</tr>
+<tr>
+<td>to growl</td>
+<td><em>gnýan</em></td>
+</tr>
+<tr>
+<td>guest</td>
+<td><em>gésto</em></td>
+</tr>
+<tr>
+<td>to guide</td>
+<td><em>leydan</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="h-1">H</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hail</td>
+<td><em>hégl</em></td>
+</tr>
+<tr>
+<td>hair</td>
+<td><em>faks</em></td>
+</tr>
+<tr>
+<td>half</td>
+<td><em>hálv</em></td>
+</tr>
+<tr>
+<td>hall</td>
+<td><em>hal</em></td>
+</tr>
+<tr>
+<td>hand</td>
+<td><em>hend</em></td>
+</tr>
+<tr>
+<td>hard</td>
+<td><em>hérd</em></td>
+</tr>
+<tr>
+<td>to harden</td>
+<td><em>hérdan</em></td>
+</tr>
+<tr>
+<td>hare</td>
+<td><em>hára</em></td>
+</tr>
+<tr>
+<td>to have</td>
+<td><em>ógan</em></td>
+</tr>
+<tr>
+<td>he</td>
+<td><em>sá</em></td>
+</tr>
+<tr>
+<td>head</td>
+<td><em>hóvd</em></td>
+</tr>
+<tr>
+<td>health</td>
+<td><em>heyl</em></td>
+</tr>
+<tr>
+<td>heap</td>
+<td><em>hlóth</em></td>
+</tr>
+<tr>
+<td>to hear</td>
+<td><em>hýran</em></td>
+</tr>
+<tr>
+<td>heart</td>
+<td><em>herta</em></td>
+</tr>
+<tr>
+<td>hearth</td>
+<td><em>harth</em></td>
+</tr>
+<tr>
+<td>heavy</td>
+<td><em>thúng</em></td>
+</tr>
+<tr>
+<td>hedge</td>
+<td><em>hégga</em></td>
+</tr>
+<tr>
+<td>heel</td>
+<td><em>hél</em></td>
+</tr>
+<tr>
+<td>hen</td>
+<td><em>hén</em></td>
+</tr>
+<tr>
+<td>here</td>
+<td><em>hír</em></td>
+</tr>
+<tr>
+<td>herring</td>
+<td><em>seld</em></td>
+</tr>
+<tr>
+<td>hide</td>
+<td><em>pella</em></td>
+</tr>
+<tr>
+<td>high</td>
+<td><em>hóa</em></td>
+</tr>
+<tr>
+<td>hill</td>
+<td><em>berg</em></td>
+</tr>
+<tr>
+<td>hoarfrost</td>
+<td><em>hrim</em></td>
+</tr>
+<tr>
+<td>to hold</td>
+<td><em>heldan</em></td>
+</tr>
+<tr>
+<td>holy</td>
+<td><em>halg</em></td>
+</tr>
+<tr>
+<td>holy waters</td>
+<td><em>wihmar</em></td>
+</tr>
+<tr>
+<td>home</td>
+<td><em>heim</em></td>
+</tr>
+<tr>
+<td>homecoming</td>
+<td><em>heimferd</em></td>
+</tr>
+<tr>
+<td>hook</td>
+<td><em>hak</em></td>
+</tr>
+<tr>
+<td>horse</td>
+<td><em>hest</em></td>
+</tr>
+<tr>
+<td>hot</td>
+<td><em>hét</em></td>
+</tr>
+<tr>
+<td>hour</td>
+<td><em>stúnd</em></td>
+</tr>
+<tr>
+<td>house</td>
+<td><em>hal</em></td>
+</tr>
+<tr>
+<td>household folk</td>
+<td><em>heimgomar</em></td>
+</tr>
+<tr>
+<td>hundred</td>
+<td><em>hundel</em></td>
+</tr>
+<tr>
+<td>hunger</td>
+<td><em>hunga</em></td>
+</tr>
+<tr>
+<td>the Hungry Ones</td>
+<td><em>Hungar</em></td>
+</tr>
+<tr>
+<td>husband</td>
+<td><em>hálva</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="i-1">I</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I</td>
+<td><em>eth</em></td>
+</tr>
+<tr>
+<td>ice</td>
+<td><em>ísa</em></td>
+</tr>
+<tr>
+<td>if</td>
+<td><em>íba</em></td>
+</tr>
+<tr>
+<td>in</td>
+<td><em>ín</em></td>
+</tr>
+<tr>
+<td>ink</td>
+<td><em>blúk</em></td>
+</tr>
+<tr>
+<td>inside</td>
+<td><em>ínnar</em></td>
+</tr>
+<tr>
+<td>iron</td>
+<td><em>érn</em></td>
+</tr>
+<tr>
+<td>island</td>
+<td><em>eyl</em></td>
+</tr>
+<tr>
+<td>it</td>
+<td><em>sá</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="j-1">J</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>journey</td>
+<td><em>ferd</em></td>
+</tr>
+<tr>
+<td>joy</td>
+<td><em>gléth</em></td>
+</tr>
+<tr>
+<td>to judge</td>
+<td><em>dýman</em></td>
+</tr>
+<tr>
+<td>judgement</td>
+<td><em>dým</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="k-1">K</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>to keep</td>
+<td><em>gétan</em></td>
+</tr>
+<tr>
+<td>to keep silent</td>
+<td><em>thégan</em></td>
+</tr>
+<tr>
+<td>to keep watch</td>
+<td><em>wókan</em></td>
+</tr>
+<tr>
+<td>keeper of the keys</td>
+<td><em>lukelkwéna</em></td>
+</tr>
+<tr>
+<td>key</td>
+<td><em>lukel</em></td>
+</tr>
+<tr>
+<td>to kill</td>
+<td><em>drápan</em></td>
+</tr>
+<tr>
+<td>to kindle</td>
+<td><em>kwékan</em></td>
+</tr>
+<tr>
+<td>king</td>
+<td><em>Harthvald</em></td>
+</tr>
+<tr>
+<td>kinsman</td>
+<td><em>sibba</em></td>
+</tr>
+<tr>
+<td>kinswoman</td>
+<td><em>sibba</em></td>
+</tr>
+<tr>
+<td>knife</td>
+<td><em>kníf</em></td>
+</tr>
+<tr>
+<td>knoll</td>
+<td><em>hol</em></td>
+</tr>
+<tr>
+<td>knot</td>
+<td><em>knót</em></td>
+</tr>
+<tr>
+<td>to know</td>
+<td><em>wiskan</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="l-1">L</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lake</td>
+<td><em>wáten</em></td>
+</tr>
+<tr>
+<td>lamp</td>
+<td><em>kéra</em></td>
+</tr>
+<tr>
+<td>land</td>
+<td><em>erd</em></td>
+</tr>
+<tr>
+<td>land</td>
+<td><em>lend</em></td>
+</tr>
+<tr>
+<td>last</td>
+<td><em>hind</em></td>
+</tr>
+<tr>
+<td>the Last Child</td>
+<td><em>Hindbarn</em></td>
+</tr>
+<tr>
+<td>to laugh</td>
+<td><em>hlán</em></td>
+</tr>
+<tr>
+<td>law</td>
+<td><em>log</em></td>
+</tr>
+<tr>
+<td>law-speaker</td>
+<td><em>logmal</em></td>
+</tr>
+<tr>
+<td>to lay</td>
+<td><em>légan</em></td>
+</tr>
+<tr>
+<td>to lead</td>
+<td><em>leydan</em></td>
+</tr>
+<tr>
+<td>leaf of skin</td>
+<td><em>bléth</em></td>
+</tr>
+<tr>
+<td>lean</td>
+<td><em>mjúra</em></td>
+</tr>
+<tr>
+<td>to leap</td>
+<td><em>hlúpan</em></td>
+</tr>
+<tr>
+<td>to learn</td>
+<td><em>léran</em></td>
+</tr>
+<tr>
+<td>to leave</td>
+<td><em>fáran</em></td>
+</tr>
+<tr>
+<td>to leave</td>
+<td><em>leyfan</em></td>
+</tr>
+<tr>
+<td>to lengthen</td>
+<td><em>lángan</em></td>
+</tr>
+<tr>
+<td>less</td>
+<td><em>lítra</em></td>
+</tr>
+<tr>
+<td>letter</td>
+<td><em>strékel</em></td>
+</tr>
+<tr>
+<td>letter that is sent</td>
+<td><em>férramal</em></td>
+</tr>
+<tr>
+<td>to lie</td>
+<td><em>lúgan</em></td>
+</tr>
+<tr>
+<td>to lift</td>
+<td><em>hefan</em></td>
+</tr>
+<tr>
+<td>light</td>
+<td><em>léht</em></td>
+</tr>
+<tr>
+<td>to light</td>
+<td><em>kwékan</em></td>
+</tr>
+<tr>
+<td>like</td>
+<td><em>swó</em></td>
+</tr>
+<tr>
+<td>line</td>
+<td><em>ingar</em></td>
+</tr>
+<tr>
+<td>line</td>
+<td><em>réwa</em></td>
+</tr>
+<tr>
+<td>linen</td>
+<td><em>línn</em></td>
+</tr>
+<tr>
+<td>little</td>
+<td><em>lítel</em></td>
+</tr>
+<tr>
+<td>little</td>
+<td><em>lít</em></td>
+</tr>
+<tr>
+<td>the little ones</td>
+<td><em>lítlar</em></td>
+</tr>
+<tr>
+<td>to live</td>
+<td><em>líban</em></td>
+</tr>
+<tr>
+<td>living</td>
+<td><em>kwik</em></td>
+</tr>
+<tr>
+<td>long</td>
+<td><em>lang</em></td>
+</tr>
+<tr>
+<td>longhouse</td>
+<td><em>langhal</em></td>
+</tr>
+<tr>
+<td>loom</td>
+<td><em>wefstel</em></td>
+</tr>
+<tr>
+<td>to lose</td>
+<td><em>lúsan</em></td>
+</tr>
+<tr>
+<td>lot-stick</td>
+<td><em>tán</em></td>
+</tr>
+<tr>
+<td>to love</td>
+<td><em>wennan</em></td>
+</tr>
+<tr>
+<td>low</td>
+<td><em>nýth</em></td>
+</tr>
+<tr>
+<td>low tide</td>
+<td><em>ebb</em></td>
+</tr>
+<tr>
+<td>to lower</td>
+<td><em>nýthan</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="m-1">M</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>maille</td>
+<td><em>kupri</em></td>
+</tr>
+<tr>
+<td>to make</td>
+<td><em>gíran</em></td>
+</tr>
+<tr>
+<td>man</td>
+<td><em>gom</em></td>
+</tr>
+<tr>
+<td>many</td>
+<td><em>mik</em></td>
+</tr>
+<tr>
+<td>march</td>
+<td><em>mark</em></td>
+</tr>
+<tr>
+<td>married</td>
+<td><em>hálvin</em></td>
+</tr>
+<tr>
+<td>marsh</td>
+<td><em>mosa</em></td>
+</tr>
+<tr>
+<td>mask</td>
+<td><em>grím</em></td>
+</tr>
+<tr>
+<td>master</td>
+<td><em>valda</em></td>
+</tr>
+<tr>
+<td>master of a farm</td>
+<td><em>gardo</em></td>
+</tr>
+<tr>
+<td>me</td>
+<td><em>eth</em></td>
+</tr>
+<tr>
+<td>mead</td>
+<td><em>mjad</em></td>
+</tr>
+<tr>
+<td>meadow</td>
+<td><em>weng</em></td>
+</tr>
+<tr>
+<td>meal</td>
+<td><em>metta</em></td>
+</tr>
+<tr>
+<td>meat</td>
+<td><em>fléska</em></td>
+</tr>
+<tr>
+<td>to melt</td>
+<td><em>thíthan</em></td>
+</tr>
+<tr>
+<td>mere</td>
+<td><em>mar</em></td>
+</tr>
+<tr>
+<td>middle</td>
+<td><em>médd</em></td>
+</tr>
+<tr>
+<td>midst</td>
+<td><em>médd</em></td>
+</tr>
+<tr>
+<td>Midwinter</td>
+<td><em>Hálvwitr</em></td>
+</tr>
+<tr>
+<td>mighty</td>
+<td><em>rík</em></td>
+</tr>
+<tr>
+<td>milk</td>
+<td><em>mjúl</em></td>
+</tr>
+<tr>
+<td>to milk</td>
+<td><em>mjúlan</em></td>
+</tr>
+<tr>
+<td>to mingle</td>
+<td><em>bléndan</em></td>
+</tr>
+<tr>
+<td>mist</td>
+<td><em>mista</em></td>
+</tr>
+<tr>
+<td>mistress</td>
+<td><em>valda</em></td>
+</tr>
+<tr>
+<td>moment</td>
+<td><em>stúnd</em></td>
+</tr>
+<tr>
+<td>month</td>
+<td><em>mén</em></td>
+</tr>
+<tr>
+<td>moor</td>
+<td><em>heid</em></td>
+</tr>
+<tr>
+<td>more</td>
+<td><em>méra</em></td>
+</tr>
+<tr>
+<td>morning</td>
+<td><em>morg</em></td>
+</tr>
+<tr>
+<td>the morsel</td>
+<td><em>bítel</em></td>
+</tr>
+<tr>
+<td>the most</td>
+<td><em>-ust</em></td>
+</tr>
+<tr>
+<td>mother</td>
+<td><em>móra</em></td>
+</tr>
+<tr>
+<td>mound</td>
+<td><em>hóg</em></td>
+</tr>
+<tr>
+<td>mountain</td>
+<td><em>berg</em></td>
+</tr>
+<tr>
+<td>mourning</td>
+<td><em>surg</em></td>
+</tr>
+<tr>
+<td>mouth</td>
+<td><em>mun</em></td>
+</tr>
+<tr>
+<td>to move</td>
+<td><em>hréran</em></td>
+</tr>
+<tr>
+<td>much</td>
+<td><em>mik</em></td>
+</tr>
+<tr>
+<td>mud</td>
+<td><em>aura</em></td>
+</tr>
+<tr>
+<td>murder</td>
+<td><em>murth</em></td>
+</tr>
+<tr>
+<td>mute</td>
+<td><em>tónglaus</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="n-1">N</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>name</td>
+<td><em>némn</em></td>
+</tr>
+<tr>
+<td>to name</td>
+<td><em>nevan</em></td>
+</tr>
+<tr>
+<td>near</td>
+<td><em>nér</em></td>
+</tr>
+<tr>
+<td>neighbour</td>
+<td><em>nébúr</em></td>
+</tr>
+<tr>
+<td>neither</td>
+<td><em>nekéna</em></td>
+</tr>
+<tr>
+<td>never</td>
+<td><em>nekéwa</em></td>
+</tr>
+<tr>
+<td>new</td>
+<td><em>nýa</em></td>
+</tr>
+<tr>
+<td>night</td>
+<td><em>nóth</em></td>
+</tr>
+<tr>
+<td>nine</td>
+<td><em>nýn</em></td>
+</tr>
+<tr>
+<td>nobody</td>
+<td><em>nekgom</em></td>
+</tr>
+<tr>
+<td>none</td>
+<td><em>nekéna</em></td>
+</tr>
+<tr>
+<td>north</td>
+<td><em>nurth</em></td>
+</tr>
+<tr>
+<td>not</td>
+<td><em>nek</em></td>
+</tr>
+<tr>
+<td>nothing</td>
+<td><em>nekt</em></td>
+</tr>
+<tr>
+<td>now</td>
+<td><em>nau</em></td>
+</tr>
+<tr>
+<td>number</td>
+<td><em>tál</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="o-1">O</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>oak</td>
+<td><em>ék</em></td>
+</tr>
+<tr>
+<td>oar</td>
+<td><em>ára</em></td>
+</tr>
+<tr>
+<td>oath</td>
+<td><em>eyth</em></td>
+</tr>
+<tr>
+<td>oath-helper</td>
+<td><em>eytho</em></td>
+</tr>
+<tr>
+<td>offering</td>
+<td><em>wihgéf</em></td>
+</tr>
+<tr>
+<td>old</td>
+<td><em>ald</em></td>
+</tr>
+<tr>
+<td>old man</td>
+<td><em>aldo</em></td>
+</tr>
+<tr>
+<td>old woman</td>
+<td><em>aldo</em></td>
+</tr>
+<tr>
+<td>omen</td>
+<td><em>forbóth</em></td>
+</tr>
+<tr>
+<td>on</td>
+<td><em>ufar</em></td>
+</tr>
+<tr>
+<td>one</td>
+<td><em>sá</em></td>
+</tr>
+<tr>
+<td>one</td>
+<td><em>én</em></td>
+</tr>
+<tr>
+<td>one who holds</td>
+<td><em>vald</em></td>
+</tr>
+<tr>
+<td>one who holds</td>
+<td><em>valda</em></td>
+</tr>
+<tr>
+<td>one who writes</td>
+<td><em>wréto</em></td>
+</tr>
+<tr>
+<td>to open</td>
+<td><em>upnan</em></td>
+</tr>
+<tr>
+<td>or</td>
+<td><em>of</em></td>
+</tr>
+<tr>
+<td>other</td>
+<td><em>ónnar</em></td>
+</tr>
+<tr>
+<td>outside</td>
+<td><em>útnar</em></td>
+</tr>
+<tr>
+<td>outside the peace</td>
+<td><em>fridlaus</em></td>
+</tr>
+<tr>
+<td>to overcome</td>
+<td><em>sigan</em></td>
+</tr>
+<tr>
+<td>to owe</td>
+<td><em>skyldan</em></td>
+</tr>
+<tr>
+<td>ox</td>
+<td><em>uks</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="p-1">P</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>page</td>
+<td><em>bléth</em></td>
+</tr>
+<tr>
+<td>pair</td>
+<td><em>twíla</em></td>
+</tr>
+<tr>
+<td>pale</td>
+<td><em>bléik</em></td>
+</tr>
+<tr>
+<td>partition</td>
+<td><em>thil</em></td>
+</tr>
+<tr>
+<td>to pay</td>
+<td><em>geldan</em></td>
+</tr>
+<tr>
+<td>peace</td>
+<td><em>frid</em></td>
+</tr>
+<tr>
+<td>peat</td>
+<td><em>tyrf</em></td>
+</tr>
+<tr>
+<td>peat bog</td>
+<td><em>mosa</em></td>
+</tr>
+<tr>
+<td>people</td>
+<td><em>lýd</em></td>
+</tr>
+<tr>
+<td>person</td>
+<td><em>gom</em></td>
+</tr>
+<tr>
+<td>pig</td>
+<td><em>swén</em></td>
+</tr>
+<tr>
+<td>pile</td>
+<td><em>hlóth</em></td>
+</tr>
+<tr>
+<td>pin</td>
+<td><em>nála</em></td>
+</tr>
+<tr>
+<td>pine</td>
+<td><em>furra</em></td>
+</tr>
+<tr>
+<td>place</td>
+<td><em>stédi</em></td>
+</tr>
+<tr>
+<td>to plough</td>
+<td><em>éran</em></td>
+</tr>
+<tr>
+<td>to plunge</td>
+<td><em>dúfan</em></td>
+</tr>
+<tr>
+<td>pocket</td>
+<td><em>punga</em></td>
+</tr>
+<tr>
+<td>poem</td>
+<td><em>ljód</em></td>
+</tr>
+<tr>
+<td>poet</td>
+<td><em>wordo</em></td>
+</tr>
+<tr>
+<td>poor</td>
+<td><em>fátek</em></td>
+</tr>
+<tr>
+<td>porridge</td>
+<td><em>grúd</em></td>
+</tr>
+<tr>
+<td>to press</td>
+<td><em>thrústan</em></td>
+</tr>
+<tr>
+<td>price</td>
+<td><em>wurd</em></td>
+</tr>
+<tr>
+<td>the price owed</td>
+<td><em>skyld</em></td>
+</tr>
+<tr>
+<td>to pull</td>
+<td><em>drágan</em></td>
+</tr>
+<tr>
+<td>pupil</td>
+<td><em>léro</em></td>
+</tr>
+<tr>
+<td>to push</td>
+<td><em>skýfan</em></td>
+</tr>
+<tr>
+<td>to put</td>
+<td><em>légan</em></td>
+</tr>
+<tr>
+<td>pyre</td>
+<td><em>brandhol</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="q">Q</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>quickly</td>
+<td><em>snér</em></td>
+</tr>
+<tr>
+<td>quill</td>
+<td><em>féthra</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="r-1">R</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rain</td>
+<td><em>rign</em></td>
+</tr>
+<tr>
+<td>to raise</td>
+<td><em>hefan</em></td>
+</tr>
+<tr>
+<td>ram</td>
+<td><em>wíthra</em></td>
+</tr>
+<tr>
+<td>rank</td>
+<td><em>réwa</em></td>
+</tr>
+<tr>
+<td>raven</td>
+<td><em>hrafn</em></td>
+</tr>
+<tr>
+<td>to read</td>
+<td><em>lískan</em></td>
+</tr>
+<tr>
+<td>to reap</td>
+<td><em>skéran</em></td>
+</tr>
+<tr>
+<td>red</td>
+<td><em>róth</em></td>
+</tr>
+<tr>
+<td>to refuse</td>
+<td><em>nékan</em></td>
+</tr>
+<tr>
+<td>remainder</td>
+<td><em>leyfa</em></td>
+</tr>
+<tr>
+<td>renown</td>
+<td><em>hród</em></td>
+</tr>
+<tr>
+<td>rich</td>
+<td><em>rík</em></td>
+</tr>
+<tr>
+<td>rime</td>
+<td><em>hrim</em></td>
+</tr>
+<tr>
+<td>to rise</td>
+<td><em>upfáran</em></td>
+</tr>
+<tr>
+<td>to rise</td>
+<td><em>réysan</em></td>
+</tr>
+<tr>
+<td>river</td>
+<td><em>strém</em></td>
+</tr>
+<tr>
+<td>road</td>
+<td><em>wég</em></td>
+</tr>
+<tr>
+<td>road</td>
+<td><em>ferd</em></td>
+</tr>
+<tr>
+<td>road travelled together</td>
+<td><em>sinn</em></td>
+</tr>
+<tr>
+<td>to roll</td>
+<td><em>hwélan</em></td>
+</tr>
+<tr>
+<td>roof</td>
+<td><em>thak</em></td>
+</tr>
+<tr>
+<td>to row</td>
+<td><em>rúan</em></td>
+</tr>
+<tr>
+<td>rumble</td>
+<td><em>throm</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="s-1">S</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sack of grain</td>
+<td><em>karnpunga</em></td>
+</tr>
+<tr>
+<td>sacred grove</td>
+<td><em>halgwald</em></td>
+</tr>
+<tr>
+<td>sail</td>
+<td><em>sagl</em></td>
+</tr>
+<tr>
+<td>sail-ship</td>
+<td><em>saglbark</em></td>
+</tr>
+<tr>
+<td>sail-ship</td>
+<td><em>flúghal</em></td>
+</tr>
+<tr>
+<td>same</td>
+<td><em>sóm</em></td>
+</tr>
+<tr>
+<td>to say</td>
+<td><em>kwéthan</em></td>
+</tr>
+<tr>
+<td>the sea</td>
+<td><em>brimm</em></td>
+</tr>
+<tr>
+<td>the sea</td>
+<td><em>barkwég</em></td>
+</tr>
+<tr>
+<td>to see</td>
+<td><em>sían</em></td>
+</tr>
+<tr>
+<td>to seek</td>
+<td><em>sékan</em></td>
+</tr>
+<tr>
+<td>seeress</td>
+<td><em>wisa</em></td>
+</tr>
+<tr>
+<td>serpent</td>
+<td><em>orm</em></td>
+</tr>
+<tr>
+<td>seven</td>
+<td><em>sjú</em></td>
+</tr>
+<tr>
+<td>shame</td>
+<td><em>skem</em></td>
+</tr>
+<tr>
+<td>she</td>
+<td><em>sá</em></td>
+</tr>
+<tr>
+<td>sheep</td>
+<td><em>sauth</em></td>
+</tr>
+<tr>
+<td>shepherd</td>
+<td><em>herdo</em></td>
+</tr>
+<tr>
+<td>shield</td>
+<td><em>skeld</em></td>
+</tr>
+<tr>
+<td>shore</td>
+<td><em>strind</em></td>
+</tr>
+<tr>
+<td>the Shore Kring</td>
+<td><em>Strindkring</em></td>
+</tr>
+<tr>
+<td>short</td>
+<td><em>skámm</em></td>
+</tr>
+<tr>
+<td>shoulders</td>
+<td><em>hérthar</em></td>
+</tr>
+<tr>
+<td>sign</td>
+<td><em>tákel</em></td>
+</tr>
+<tr>
+<td>silver</td>
+<td><em>selfr</em></td>
+</tr>
+<tr>
+<td>to sing</td>
+<td><em>sángan</em></td>
+</tr>
+<tr>
+<td>to sink</td>
+<td><em>nýthan</em></td>
+</tr>
+<tr>
+<td>sister</td>
+<td><em>systa</em></td>
+</tr>
+<tr>
+<td>to sit down</td>
+<td><em>sétan</em></td>
+</tr>
+<tr>
+<td>six</td>
+<td><em>sés</em></td>
+</tr>
+<tr>
+<td>sky</td>
+<td><em>hemen</em></td>
+</tr>
+<tr>
+<td>to sleep</td>
+<td><em>sweban</em></td>
+</tr>
+<tr>
+<td>small</td>
+<td><em>lítel</em></td>
+</tr>
+<tr>
+<td>small purse</td>
+<td><em>punga</em></td>
+</tr>
+<tr>
+<td>smith</td>
+<td><em>smido</em></td>
+</tr>
+<tr>
+<td>smoke</td>
+<td><em>rúk</em></td>
+</tr>
+<tr>
+<td>to smother</td>
+<td><em>kwéfan</em></td>
+</tr>
+<tr>
+<td>snow</td>
+<td><em>snéw</em></td>
+</tr>
+<tr>
+<td>so-and-so</td>
+<td><em>swógom</em></td>
+</tr>
+<tr>
+<td>someone not named</td>
+<td><em>swógom</em></td>
+</tr>
+<tr>
+<td>son</td>
+<td><em>sónn</em></td>
+</tr>
+<tr>
+<td>song</td>
+<td><em>sáng</em></td>
+</tr>
+<tr>
+<td>south</td>
+<td><em>súth</em></td>
+</tr>
+<tr>
+<td>to sow</td>
+<td><em>séwan</em></td>
+</tr>
+<tr>
+<td>to speak</td>
+<td><em>malan</em></td>
+</tr>
+<tr>
+<td>spear</td>
+<td><em>gér</em></td>
+</tr>
+<tr>
+<td>speech</td>
+<td><em>mal</em></td>
+</tr>
+<tr>
+<td>to spin</td>
+<td><em>snáldan</em></td>
+</tr>
+<tr>
+<td>spindle</td>
+<td><em>snáld</em></td>
+</tr>
+<tr>
+<td>spring</td>
+<td><em>wár</em></td>
+</tr>
+<tr>
+<td>staff</td>
+<td><em>stáf</em></td>
+</tr>
+<tr>
+<td>stag</td>
+<td><em>hért</em></td>
+</tr>
+<tr>
+<td>to stay</td>
+<td><em>blíban</em></td>
+</tr>
+<tr>
+<td>to steal</td>
+<td><em>stilan</em></td>
+</tr>
+<tr>
+<td>step</td>
+<td><em>skréfa</em></td>
+</tr>
+<tr>
+<td>to stick together</td>
+<td><em>líman</em></td>
+</tr>
+<tr>
+<td>still</td>
+<td><em>ént</em></td>
+</tr>
+<tr>
+<td>still water</td>
+<td><em>mar</em></td>
+</tr>
+<tr>
+<td>stone</td>
+<td><em>stén</em></td>
+</tr>
+<tr>
+<td>to stop</td>
+<td><em>stéman</em></td>
+</tr>
+<tr>
+<td>store</td>
+<td><em>horda</em></td>
+</tr>
+<tr>
+<td>storm</td>
+<td><em>stúrma</em></td>
+</tr>
+<tr>
+<td>story</td>
+<td><em>ságe</em></td>
+</tr>
+<tr>
+<td>straight</td>
+<td><em>ríht</em></td>
+</tr>
+<tr>
+<td>stranger</td>
+<td><em>unkúd</em></td>
+</tr>
+<tr>
+<td>to stress</td>
+<td><em>thrústan</em></td>
+</tr>
+<tr>
+<td>stride</td>
+<td><em>skréfa</em></td>
+</tr>
+<tr>
+<td>to strike</td>
+<td><em>slán</em></td>
+</tr>
+<tr>
+<td>strong</td>
+<td><em>strenk</em></td>
+</tr>
+<tr>
+<td>summer</td>
+<td><em>somar</em></td>
+</tr>
+<tr>
+<td>the Summer Fires</td>
+<td><em>Somarbrandar</em></td>
+</tr>
+<tr>
+<td>to swear</td>
+<td><em>eythan</em></td>
+</tr>
+<tr>
+<td>sword</td>
+<td><em>swerd</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="t-1">T</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>table</td>
+<td><em>bjúd</em></td>
+</tr>
+<tr>
+<td>to take</td>
+<td><em>tákan</em></td>
+</tr>
+<tr>
+<td>tale</td>
+<td><em>ságe</em></td>
+</tr>
+<tr>
+<td>to tell</td>
+<td><em>ságan</em></td>
+</tr>
+<tr>
+<td>ten</td>
+<td><em>tég</em></td>
+</tr>
+<tr>
+<td>than</td>
+<td><em>thén</em></td>
+</tr>
+<tr>
+<td>that</td>
+<td><em>sé</em></td>
+</tr>
+<tr>
+<td>to thaw</td>
+<td><em>thíthan</em></td>
+</tr>
+<tr>
+<td>them</td>
+<td><em>thar</em></td>
+</tr>
+<tr>
+<td>then</td>
+<td><em>sitha</em></td>
+</tr>
+<tr>
+<td>there</td>
+<td><em>thart</em></td>
+</tr>
+<tr>
+<td>they</td>
+<td><em>thar</em></td>
+</tr>
+<tr>
+<td>thin</td>
+<td><em>mjúra</em></td>
+</tr>
+<tr>
+<td>thing</td>
+<td><em>hlút</em></td>
+</tr>
+<tr>
+<td>to think</td>
+<td><em>húgan</em></td>
+</tr>
+<tr>
+<td>thirst</td>
+<td><em>thurst</em></td>
+</tr>
+<tr>
+<td>thirteen</td>
+<td><em>thrítég</em></td>
+</tr>
+<tr>
+<td>those one comes from</td>
+<td><em>ingar</em></td>
+</tr>
+<tr>
+<td>thousand</td>
+<td><em>thúsen</em></td>
+</tr>
+<tr>
+<td>thread</td>
+<td><em>thréd</em></td>
+</tr>
+<tr>
+<td>three</td>
+<td><em>thrí</em></td>
+</tr>
+<tr>
+<td>threshold</td>
+<td><em>threskel</em></td>
+</tr>
+<tr>
+<td>throne</td>
+<td><em>hóbenka</em></td>
+</tr>
+<tr>
+<td>through</td>
+<td><em>thýr</em></td>
+</tr>
+<tr>
+<td>to throw</td>
+<td><em>kástan</em></td>
+</tr>
+<tr>
+<td>throw of the dice</td>
+<td><em>kást</em></td>
+</tr>
+<tr>
+<td>thunder</td>
+<td><em>throm</em></td>
+</tr>
+<tr>
+<td>time</td>
+<td><em>hwerf</em></td>
+</tr>
+<tr>
+<td>tongue</td>
+<td><em>tóng</em></td>
+</tr>
+<tr>
+<td>too much</td>
+<td><em>ufmik</em></td>
+</tr>
+<tr>
+<td>torch</td>
+<td><em>kindel</em></td>
+</tr>
+<tr>
+<td>torque</td>
+<td><em>hring</em></td>
+</tr>
+<tr>
+<td>to touch</td>
+<td><em>snértan</em></td>
+</tr>
+<tr>
+<td>towards</td>
+<td><em>tel</em></td>
+</tr>
+<tr>
+<td>track</td>
+<td><em>spúr</em></td>
+</tr>
+<tr>
+<td>traveller taken in</td>
+<td><em>gésto</em></td>
+</tr>
+<tr>
+<td>tree</td>
+<td><em>tréw</em></td>
+</tr>
+<tr>
+<td>true</td>
+<td><em>sánn</em></td>
+</tr>
+<tr>
+<td>to turn back</td>
+<td><em>wéndan</em></td>
+</tr>
+<tr>
+<td>twelve</td>
+<td><em>twétég</em></td>
+</tr>
+<tr>
+<td>twenty</td>
+<td><em>twétál</em></td>
+</tr>
+<tr>
+<td>two</td>
+<td><em>twé</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="u-1">U</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>un-</td>
+<td><em>un-</em></td>
+</tr>
+<tr>
+<td>under</td>
+<td><em>undar</em></td>
+</tr>
+<tr>
+<td>unknown</td>
+<td><em>unkúd</em></td>
+</tr>
+<tr>
+<td>until</td>
+<td><em>tel</em></td>
+</tr>
+<tr>
+<td>urn</td>
+<td><em>krúk</em></td>
+</tr>
+<tr>
+<td>us</td>
+<td><em>wem</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="v-1">V</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>valley</td>
+<td><em>déla</em></td>
+</tr>
+<tr>
+<td>verse</td>
+<td><em>ljód</em></td>
+</tr>
+<tr>
+<td>verse-joust</td>
+<td><em>hrúsbárd</em></td>
+</tr>
+<tr>
+<td>village</td>
+<td><em>thurp</em></td>
+</tr>
+<tr>
+<td>voice</td>
+<td><em>rúd</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="w-1">W</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>wager</td>
+<td><em>kást</em></td>
+</tr>
+<tr>
+<td>the Wagon</td>
+<td><em>Kárr</em></td>
+</tr>
+<tr>
+<td>wagon</td>
+<td><em>kárr</em></td>
+</tr>
+<tr>
+<td>to wait</td>
+<td><em>wartan</em></td>
+</tr>
+<tr>
+<td>to wake</td>
+<td><em>wakan</em></td>
+</tr>
+<tr>
+<td>the Wanderer</td>
+<td><em>Wendo</em></td>
+</tr>
+<tr>
+<td>wanderer</td>
+<td><em>wendo</em></td>
+</tr>
+<tr>
+<td>to want</td>
+<td><em>wélan</em></td>
+</tr>
+<tr>
+<td>war</td>
+<td><em>unfrid</em></td>
+</tr>
+<tr>
+<td>war-leader</td>
+<td><em>herfar</em></td>
+</tr>
+<tr>
+<td>to warm</td>
+<td><em>hétan</em></td>
+</tr>
+<tr>
+<td>warm</td>
+<td><em>hét</em></td>
+</tr>
+<tr>
+<td>warmth</td>
+<td><em>heyl</em></td>
+</tr>
+<tr>
+<td>watchdog</td>
+<td><em>gardhúnd</em></td>
+</tr>
+<tr>
+<td>water</td>
+<td><em>wéta</em></td>
+</tr>
+<tr>
+<td>wave</td>
+<td><em>bulg</em></td>
+</tr>
+<tr>
+<td>way</td>
+<td><em>wég</em></td>
+</tr>
+<tr>
+<td>we</td>
+<td><em>wem</em></td>
+</tr>
+<tr>
+<td>weak</td>
+<td><em>wék</em></td>
+</tr>
+<tr>
+<td>weapon</td>
+<td><em>wépa</em></td>
+</tr>
+<tr>
+<td>to weave</td>
+<td><em>wéfan</em></td>
+</tr>
+<tr>
+<td>week</td>
+<td><em>wéka</em></td>
+</tr>
+<tr>
+<td>to weep</td>
+<td><em>grútan</em></td>
+</tr>
+<tr>
+<td>to weigh</td>
+<td><em>wígan</em></td>
+</tr>
+<tr>
+<td>well</td>
+<td><em>brúna</em></td>
+</tr>
+<tr>
+<td>west</td>
+<td><em>westa</em></td>
+</tr>
+<tr>
+<td>what is left</td>
+<td><em>leyfa</em></td>
+</tr>
+<tr>
+<td>what is woven</td>
+<td><em>wef</em></td>
+</tr>
+<tr>
+<td>what one knows</td>
+<td><em>wis</em></td>
+</tr>
+<tr>
+<td>what?</td>
+<td><em>kwé</em></td>
+</tr>
+<tr>
+<td>wheel</td>
+<td><em>hwél</em></td>
+</tr>
+<tr>
+<td>when?</td>
+<td><em>kwen</em></td>
+</tr>
+<tr>
+<td>where?</td>
+<td><em>kwar</em></td>
+</tr>
+<tr>
+<td>which</td>
+<td><em>sé</em></td>
+</tr>
+<tr>
+<td>white</td>
+<td><em>hwét</em></td>
+</tr>
+<tr>
+<td>who</td>
+<td><em>sé</em></td>
+</tr>
+<tr>
+<td>who?</td>
+<td><em>kwó</em></td>
+</tr>
+<tr>
+<td>why?</td>
+<td><em>kwí</em></td>
+</tr>
+<tr>
+<td>wife</td>
+<td><em>hálva</em></td>
+</tr>
+<tr>
+<td>to win</td>
+<td><em>sigan</em></td>
+</tr>
+<tr>
+<td>wind</td>
+<td><em>blás</em></td>
+</tr>
+<tr>
+<td>wing</td>
+<td><em>wénga</em></td>
+</tr>
+<tr>
+<td>winter</td>
+<td><em>witr</em></td>
+</tr>
+<tr>
+<td>Winter Night</td>
+<td><em>Witrnóth</em></td>
+</tr>
+<tr>
+<td>with</td>
+<td><em>méd</em></td>
+</tr>
+<tr>
+<td>without</td>
+<td><em>laus</em></td>
+</tr>
+<tr>
+<td>without</td>
+<td><em>un-</em></td>
+</tr>
+<tr>
+<td>witness</td>
+<td><em>witen</em></td>
+</tr>
+<tr>
+<td>wolf</td>
+<td><em>ulv</em></td>
+</tr>
+<tr>
+<td>woman</td>
+<td><em>kwéna</em></td>
+</tr>
+<tr>
+<td>wood</td>
+<td><em>wald</em></td>
+</tr>
+<tr>
+<td>wood</td>
+<td><em>tréw</em></td>
+</tr>
+<tr>
+<td>wooden wall</td>
+<td><em>thil</em></td>
+</tr>
+<tr>
+<td>wool</td>
+<td><em>wola</em></td>
+</tr>
+<tr>
+<td>word</td>
+<td><em>órd</em></td>
+</tr>
+<tr>
+<td>word spoken aloud</td>
+<td><em>mal</em></td>
+</tr>
+<tr>
+<td>work</td>
+<td><em>wérka</em></td>
+</tr>
+<tr>
+<td>worth</td>
+<td><em>wurd</em></td>
+</tr>
+<tr>
+<td>to write</td>
+<td><em>wrétan</em></td>
+</tr>
+<tr>
+<td>writing pupil</td>
+<td><em>wrétléro</em></td>
+</tr>
+<tr>
+<td>writing skin</td>
+<td><em>wrétpella</em></td>
+</tr>
+<tr>
+<td>writing-master</td>
+<td><em>wrétvalda</em></td>
+</tr>
+<tr>
+<td>writing-mistress</td>
+<td><em>wrétvalda</em></td>
+</tr>
+<tr>
+<td>written agreement</td>
+<td><em>witenbléth</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="y-1">Y</h3>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>Harthmal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>yellow</td>
+<td><em>gol</em></td>
+</tr>
+<tr>
+<td>yes</td>
+<td><em>jé</em></td>
+</tr>
+<tr>
+<td>you</td>
+<td><em>thó</em></td>
+</tr>
+<tr>
+<td>you</td>
+<td><em>ír</em></td>
+</tr>
+<tr>
+<td>young</td>
+<td><em>ýng</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="nights-winters-and-numbers">Nights, winters and numbers</h2>
+<p>The Harthings count <strong>in nights</strong> rather than days, and <strong>in winters</strong> rather than years. <em>Witr</em> means both &quot;winter&quot; and &quot;year&quot;: no other word is needed. One says <em>thrí nóthar</em> &quot;three nights&quot; for &quot;in three days&quot;, and of an old man that he has <em>sjútál witrar</em>, seventy winters.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 <em>én</em></td>
+<td>2 <em>twé</em></td>
+<td>3 <em>thrí</em></td>
+<td>4 <em>fír</em></td>
+</tr>
+<tr>
+<td>5 <em>fíma</em></td>
+<td>6 <em>sés</em></td>
+<td>7 <em>sjú</em></td>
+<td>8 <em>ótt</em></td>
+</tr>
+<tr>
+<td>9 <em>nýn</em></td>
+<td>10 <em>tég</em></td>
+<td>100 <em>hundel</em></td>
+<td>1,000 <em>thúsen</em></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>From eleven to nineteen</strong>, <em>tég</em> is stuck after the number: <em>éntég</em> 11, <em>twétég</em> 12, <em>thrítég</em> 13, up to <em>nýntég</em> 19.</li>
+<li><strong>The tens</strong> are counted with <em>tál</em> &quot;count&quot;: <em>twétál</em> 20, <em>thrítál</em> 30, <em>fírtál</em> 40, up to <em>nýntál</em> 90.</li>
+<li><strong>In between</strong>, the numbers are linked with <em>a</em> &quot;and&quot;, the bigger first: <em>twétál a én</em> 21, <em>hundel a fíma</em> 105.</li>
+<li>The number goes <strong>before</strong> what it counts, and what it counts takes <strong>-ar</strong>: <em>thrí hestar</em> &quot;three horses&quot;, <em>tég barnar</em> &quot;ten children&quot;. After <em>én</em>, nothing changes: <em>én hest</em>.</li>
+<li>People do not like counting people aloud, nor a neighbour's beasts. To say how many cows another has is already to envy them.</li>
+</ul>
+<h2 id="the-twelve-months">The twelve months</h2>
+<p>The months follow the moon. The year opens at <strong>Winter Night</strong>, and each month bears the name of what is done or seen in it. They are named with <em>mén</em> &quot;month&quot;, stuck on behind.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Month</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><em>Tálmén</em></td>
+<td>The month of reckoning: the first of the year, which opens at Winter Night.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><em>Svartmén</em></td>
+<td>The black month: Midwinter falls in it.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><em>Ísamén</em></td>
+<td>The month of ice.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><em>Snéwmén</em></td>
+<td>The month of snow.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><em>Lýsmén</em></td>
+<td>The month of dawn: the end of winter, when one may leave one's chief.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><em>Fridwamén</em></td>
+<td><a href="../../../../../en/harthings-337ef13ead6d-wiki-religion-05-ferdo-throm-fridwa.html#fridwa-the-lady-of-the-wagon" target="_top" class="lex" data-def="Fridwa, the Lady of the Wagon: the earth and peace.">Fridwa</a>'s month: the Wagon.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><em>Séwmén</em></td>
+<td>The month of sowing.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><em>Brandmén</em></td>
+<td>The month of the Summer Fires.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><em>Wengmén</em></td>
+<td>The month of hay.</td>
+</tr>
+<tr>
+<td>10</td>
+<td><em>Skérmén</em></td>
+<td>The month of harvest.</td>
+</tr>
+<tr>
+<td>11</td>
+<td><em>Smidmén</em></td>
+<td>The month of the forge.</td>
+</tr>
+<tr>
+<td>12</td>
+<td><em>Hóstmén</em></td>
+<td>The month of autumn.</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong><a href="../../../../../en/harthings-337ef13ead6d-wiki-societe-02-le-kring.html#the-great-kring" target="_top" class="lex" data-def="The Great Kring: the assembly of all the clans, which makes the law and elects the king.">Great Kring</a></strong> is held twice a year: in <em>Tálmén</em>, at the onset of winter, and in <em>Fridwamén</em>, in spring. To give a date, one counts the nights since the last full moon: <em>fíma nóthar ín Snéwmén</em>, &quot;the fifth night of the month of snow&quot;.</p>
+<h2 id="to-play">To play</h2>
+<ul>
+<li>Nobody expects a Harthing to speak Harthmal from start to finish. <strong>One word per sentence</strong> is enough: &quot;Pass me the <em>skúla</em>&quot;, &quot;He's gone down to the <em>wéd</em>&quot;.</li>
+<li><strong>Count in nights</strong>: &quot;in three nights&quot;, &quot;ten nights ago&quot;. Never give an age in years: a Harthing is twenty winters old.</li>
+<li>A missing word is made by sticking two words from the list together. If nobody round the fire understands it, it was badly made.</li>
+<li>Names of people and places have their own page: <a href="../../../../../en/harthings-337ef13ead6d-wiki-langue-05-noms-de-gens-et-de-lieux.html" target="_top">Names of people and places</a>.</li>
+</ul>
+
+</main>
+<nav class="pager"><a class="prev" href="../../../../../en/harthings-337ef13ead6d-wiki-langue-03-assembler-les-mots.html" target="_top"><span class="label">‹ Previous page</span><span class="title">Putting words together</span></a><a class="next" href="../../../../../en/harthings-337ef13ead6d-wiki-langue-05-noms-de-gens-et-de-lieux.html" target="_top"><span class="label">Next page ›</span><span class="title">Names of people and places</span></a></nav>
+<footer><div class="chevrons"></div><div class="bricks"></div></footer>
+</div>
+<script>
+(function () {
+  var tip = document.createElement("div");
+  tip.className = "lex-tip";
+  tip.setAttribute("role", "tooltip");
+  document.body.appendChild(tip);
+  function show(a) {
+    tip.textContent = a.getAttribute("data-def");
+    tip.classList.add("show");
+    var r = a.getBoundingClientRect(), t = tip.getBoundingClientRect(), m = 8;
+    var x = Math.min(Math.max(r.left + r.width / 2 - t.width / 2, m), window.innerWidth - t.width - m);
+    var y = r.top - t.height - m;
+    if (y < m) y = r.bottom + m;
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+  }
+  function hide() { tip.classList.remove("show"); }
+  document.addEventListener("mouseover", function (e) { var a = e.target.closest("a.lex"); if (a) show(a); });
+  document.addEventListener("mouseout", function (e) { if (e.target.closest("a.lex")) hide(); });
+  document.addEventListener("focusin", function (e) { var a = e.target.closest("a.lex"); if (a) show(a); });
+  document.addEventListener("focusout", hide);
+  window.addEventListener("scroll", hide, { passive: true });
+})();
+</script>
+</body></html>
